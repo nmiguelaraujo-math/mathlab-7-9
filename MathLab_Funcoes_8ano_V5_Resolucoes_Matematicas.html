@@ -304,7 +304,18 @@ function getTargetedQ(kind){
  case 'linear_grafico':return mk(`Observa o gráfico de uma função linear. Qual é o seu declive?`,slope,[`A reta passa pela origem.`,`A variação de y por unidade de x é ${exactFraction(slope)}.`],{diagram:{type:'line',a:slope,b:0}});
  case 'linear_problema':{let price=pick([2,3,4,5,8,12]),qty=pick([2,3,4,6,7]);return mk(`Numa papelaria, cada caderno custa ${price} €. Não há custos fixos. Qual é o preço de ${qty} cadernos?`,price*qty,[`A função é p(x)=${price}x.`,`p(${qty})=${price}×${qty}=${price*qty} €.`]);}
  case 'afim_identificar':return mk(`A função ${math(line(slope,intercept))} é afim?`,'Sim',[`Tem a forma f(x)=ax+b.`],{answerType:'choice',choices:['Sim','Não']});
- case 'afim_declive':{let v=ri(0,3),x1=pick([-3,-2,-1,0,1]),x2=x1+pick([1,2,3,4]);return mk(v===0?`Determina o declive da função ${math(line(slope,intercept))}.`:v===1?`Observa o gráfico da função afim. Determina o declive.`:v===2?`Observa a tabela da função afim. Determina o declive.`:`A reta passa por A(${x1};${exactFraction(slope*x1+intercept)}) e B(${x2};${exactFraction(slope*x2+intercept)}). Determina o declive.`,slope,[`O declive é a variação de y dividida pela variação de x.`,`a=${exactFraction(slope)}.`],v===1?{diagram:{type:'line',a:slope,b:intercept}}:v===2?{table:tab(slope,intercept)}:{});}
+ case 'afim_declive':{
+ const v=L===1?ri(0,3):L===2?ri(1,3):ri(2,5);
+ const x1=pick([-4,-3,-2,-1,1]),x2=x1+pick([2,3,4,5]),y1=slope*x1+intercept,y2=slope*x2+intercept;
+ const pt=(n,x,y)=>math(n+'('+geoTex(x)+';'+geoTex(y)+')');
+ const steps=[`Calcula a razão entre a variação das ordenadas e a variação das abcissas.`,math('a=\\frac{'+geoTex(y2)+'-('+geoTex(y1)+')}{'+geoTex(x2)+'-('+geoTex(x1)+')}='+geoTex(slope))];
+ if(v===0)return mk(`Determina o declive da função ${math('f(x)='+geoExpr(slope,intercept))}.`,slope,[`O declive é o coeficiente de x: ${exactMath(slope)}.`]);
+ if(v===1)return mk('Observa o gráfico da função afim. Determina o declive.',slope,[`O declive é ${exactMath(slope)}.`],{diagram:{type:'line',a:slope,b:intercept}});
+ if(v===2)return mk('Observa a tabela da função afim. Determina o declive.',slope,steps,{table:table([x1,x2],[y1,y2])});
+ if(v===3)return mk(`A reta passa pelos pontos ${pt('A',x1,y1)} e ${pt('B',x2,y2)}. Determina o declive.`,slope,steps);
+ if(v===4)return mk(`Uma função afim verifica ${math('f('+x1+')='+geoTex(y1))} e ${math('f('+x2+')='+geoTex(y2))}. Determina o declive da reta que representa a função.`,slope,steps);
+ return mk(`Uma função afim verifica ${math('f('+x2+')-f('+x1+')='+geoTex(y2-y1))}. Determina o declive.`,slope,[math('a=\\frac{'+geoTex(y2-y1)+'}{'+(x2-x1)+'}='+geoTex(slope))]);
+ }
  case 'afim_ordenada':{let v=ri(0,3);return mk(v===0?`Qual é a ordenada na origem da função ${math(line(slope,intercept))}?`:v===1?`Observa o gráfico de uma função afim. Determina a ordenada na origem.`:v===2?`Observa a tabela da função afim. Determina a ordenada na origem.`:`Uma função afim tem declive ${exactFraction(slope)} e passa por P(${xx};${exactFraction(yy)}). Determina a ordenada na origem.`,intercept,[`Na expressão f(x)=ax+b, b=f(0).`,`Logo, b=${exactFraction(intercept)}.`],v===1?{diagram:{type:'line',a:slope,b:intercept}}:v===2?{table:tab(slope,intercept)}:{});}
  case 'afim_ambos':{let v=ri(0,2);return mk(v===0?`Observa a tabela da função afim. Determina o declive e a ordenada na origem.`:v===1?`Observa o gráfico da função afim. Determina o declive e a ordenada na origem.`:`Uma reta passa pelos pontos A(0;${intercept}) e B(${xx};${exactFraction(yy)}). Determina o declive e a ordenada na origem.`,`${exactFraction(slope)};${intercept}`,[`O declive é a=${exactFraction(slope)}.`,`A ordenada na origem é b=${intercept}.`],{answerType:'choice',choices:[...new Set([`${exactFraction(slope)};${intercept}`,`${intercept};${exactFraction(slope)}`,`${exactFraction(-slope)};${intercept}`,`${exactFraction(slope)};${intercept+2}`,`${exactFraction(slope+1)};${intercept}`])],...(v===0?{table:tab(slope,intercept)}:v===1?{diagram:{type:'line',a:slope,b:intercept}}:{})});}
  case 'afim_expressao_nova':{let v=ri(0,2);return mk(v===0?`Uma função afim tem declive ${exactFraction(slope)} e ordenada na origem ${intercept}. Determina a expressão algébrica.`:v===1?`A função afim f verifica f(0)=${intercept} e f(${xx})=${exactFraction(yy)}. Determina a expressão algébrica.`:`A função afim f tem declive ${exactFraction(slope)} e passa por P(${xx};${exactFraction(yy)}). Determina a expressão algébrica.`,slope,[`O declive é ${exactFraction(slope)} e a ordenada na origem é ${intercept}.`,`Logo, ${line(slope,intercept)}.`],{answerType:'affine',rate:slope,fixed:intercept,expressionText:line(slope,intercept)});}
@@ -491,7 +502,7 @@ function validQuestion(item,lvl){
  if(lvl===3 && item.kind==='dominio')return false;
  return true;
 }
-function generateOne(kind){for(let i=0;i<100;i++){const item=getQ8(kind);if(validQuestion(item,level))return item;}throw Error('Não foi possível gerar uma questão válida: '+kind)}
+function generateOne(kind){for(let i=0;i<100;i++){const item=getQ8(kind);if(validQuestion(item,level)){item.prompt=displayFractions(item.prompt);return item;}}throw Error('Não foi possível gerar uma questão válida: '+kind)}
 function batch(n){
  const filtered=eligible().filter(k=>level===3||!k.startsWith('triangulo_')),kinds=filtered.length?filtered:['intersecao_afim'],out=[],seen=new Set(),counts={};
  for(let i=0;i<n;i++){
@@ -613,7 +624,7 @@ function graphSvg(g){
  s+=`<defs><clipPath id="plotClip"><rect x="15" y="12" width="490" height="278"/></clipPath></defs><g clip-path="url(#plotClip)"><line x1="15" y1="${cy-(a*((15-cx)/scale)+b)*scale}" x2="505" y2="${cy-(a*((505-cx)/scale)+b)*scale}" stroke="#315ee7" stroke-width="3"/></g></svg>`;
  return s;
 }
-function tableHtml(t,print=false){return `<table class="function-table"><tr><th>${math("x")}</th>${t.xs.map(v=>`<td>${fmt(v)}</td>`).join('')}</tr><tr><th>${math("f(x)")}</th>${t.ys.map((v,i)=>`<td class="${t.hide?.includes(i)?'missing':''}">${t.hide?.includes(i)?(print?'________':'?'):fmt(v)}</td>`).join('')}</tr></table>`}
+function tableHtml(t,print=false){return `<table class="function-table"><tr><th>${math("x")}</th>${t.xs.map(v=>`<td>${exactMath(v)}</td>`).join('')}</tr><tr><th>${math("f(x)")}</th>${t.ys.map((v,i)=>`<td class="${t.hide?.includes(i)?'missing':''}">${t.hide?.includes(i)?(print?'________':'?'):exactMath(v)}</td>`).join('')}</tr></table>`}
 function visual(item,print=false){return (item.diagram?graphSvg(item.diagram):'')+(item.table?tableHtml(item.table,print):'')}
 // Tipografia matemática uniforme: converter apenas fragmentos algébricos em texto
 // sem alterar HTML, SVG, campos de resposta ou expressões já delimitadas por MathJax.
@@ -670,8 +681,10 @@ function correct(item,v){
  if(!v)return false;
  return eq(item.answerType==='expression'?parseExpression(v):num(v),item.answer);
 }
-function polishMathSpacing(html){return String(html).replace(/(\\\))(?=[\p{L}])/gu,'$1 ').replace(/(\d)(é\b)/gu,'$1 $2').replace(/(\d)(e\s+um\b)/gu,'$1 $2');}
-function nextQ(){current=batch(1)[0];$('#qtag').textContent='Treino · '+levels[level];$('#familytag').textContent=(current.kind.startsWith('triangulo_')?'Geometria com funções':current.kind)+(current.extra?' · Aprofundamento':'');$('#question').innerHTML=polishMathSpacing(current.prompt);$('#graphbox').innerHTML=visual(current);$('#response').innerHTML=inputHtml(current,'ans');$('#feedback').className='hidden feedback';$('#feedback').innerHTML='';typeset($('#train'))}
+function displayFractions(html){return String(html).split(/(\\\([\s\S]*?\\\)|<[^>]*>)/g).map((part,i)=>i%2?part:part.replace(/\b([A-Z])\((-?\d+(?:\/\d+)?);(-?\d+(?:\/\d+)?)\)/g,(_,n,x,y)=>math(n+'('+geoTex(num(x))+';'+geoTex(num(y))+')')).replace(/(?<![\w/])(-?\d+)\/(\d+)(?![\w/])/g,(_,a,b)=>exactMath(Number(a)/Number(b)))).join('');}
+function polishMathSpacing(html){return displayFractions(html).replace(/(\\\))(?=[\p{L}])/gu,'$1 ').replace(/(\d)(é\b)/gu,'$1 $2').replace(/(\d)(e\s+um\b)/gu,'$1 $2');}
+function familyLabel(k){if(k.startsWith('triangulo_')||/trapezio|paralelogramo|regiao|quadrilatero/.test(k))return 'Geometria com funções';return ({afim_declive:'Declive de uma reta',afim_ordenada:'Ordenada na origem',afim_ambos:'Declive e ordenada na origem',linear_coeficiente:'Constante de proporcionalidade'})[k]||(k.startsWith('afim_')?'Função afim':k.startsWith('linear_')?'Função linear':k.startsWith('const_')?'Função constante':'Funções');}
+function nextQ(){current=batch(1)[0];$('#qtag').textContent='Treino · '+levels[level];$('#familytag').textContent=familyLabel(current.kind)+(current.extra?' · Aprofundamento':'');$('#question').innerHTML=polishMathSpacing(current.prompt);$('#graphbox').innerHTML=visual(current);$('#response').innerHTML=inputHtml(current,'ans');$('#feedback').className='hidden feedback';$('#feedback').innerHTML='';typeset($('#train'))}
 function showSolution(){let e=$('#feedback');e.className='feedback';e.innerHTML='<span>Resolução</span><ol>'+current.steps.map(x=>'<li>'+formatSolutionStep(x)+'</li>').join('')+'</ol>';typeset(e)}
 $('#check').onclick=()=>{let v=response(current,'ans'),ok=correct(current,v),e=$('#feedback');e.className='feedback'+(ok?'':' bad');e.textContent=ok?'Correto! Muito bem.':'Ainda não está correto. Revê o raciocínio ou consulta a resolução.'};
 $('#solution').onclick=showSolution;$('#next').onclick=nextQ;
@@ -845,7 +858,7 @@ function renderTest(){
   $('#restart').onclick=startTest;return;
  }
  if(testState==='review'){
-  $('#testarea').innerHTML=`<h2>Revisão das respostas</h2>`+test.map((v,i)=>{let ok=correct(v,answers[i]||'');return `<div class="review-card ${ok?'ok':''}"><div>Questão ${i+1} · ${v.kind.startsWith('triangulo_')?'Geometria com funções':v.kind}</div><div class="statement">${v.prompt}</div>${visual(v)}<div class="review-answer">A tua resposta: ${answers[i]||'Sem resposta'}</div><div>${ok?'Resposta correta.':'Confirma os procedimentos e verifica o resultado.'}</div><div class="review-correct">Resposta correta: ${v.expressionText|| (v.answerType==='expression'?'f(x)='+exactFraction(v.answer)+'x':typeof v.answer==='number'?exactFraction(v.answer):v.answer)}</div><ol class="review-steps">${v.steps.map(x=>`<li>${formatSolutionStep(x)}</li>`).join('')}</ol></div>`}).join('')+`<div class="actions"><button id="backresult">Voltar ao resultado</button></div>`;
+  $('#testarea').innerHTML=`<h2>Revisão das respostas</h2>`+test.map((v,i)=>{let ok=correct(v,answers[i]||'');return `<div class="review-card ${ok?'ok':''}"><div>Questão ${i+1} · ${familyLabel(v.kind)}</div><div class="statement">${v.prompt}</div>${visual(v)}<div class="review-answer">A tua resposta: ${answers[i]||'Sem resposta'}</div><div>${ok?'Resposta correta.':'Confirma os procedimentos e verifica o resultado.'}</div><div class="review-correct">Resposta correta: ${v.expressionText|| (v.answerType==='expression'?'f(x)='+exactFraction(v.answer)+'x':typeof v.answer==='number'?exactFraction(v.answer):v.answer)}</div><ol class="review-steps">${v.steps.map(x=>`<li>${formatSolutionStep(x)}</li>`).join('')}</ol></div>`}).join('')+`<div class="actions"><button id="backresult">Voltar ao resultado</button></div>`;
   $('#backresult').onclick=()=>{testState='result';renderTest()};typeset($('#testarea'));return;
  }
  if(testState==='errors'){
