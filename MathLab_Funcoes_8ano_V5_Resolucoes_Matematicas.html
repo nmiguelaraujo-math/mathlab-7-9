@@ -88,14 +88,14 @@ body{font-size:16px;line-height:1.55;letter-spacing:0}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let trainSkill='todas';let level=2,mode='misto',tab='treino',current=null,history=[],sheet=[],test=[],ti=0,answers=[];
 const modes7={misto:['dominio','imagem','objeto','tabela','constante','ponto','expressao','expr_tabela','expr_dois_pontos','proporcao','comparar','grafico','geometria','geom_duas','geom_base','geom_inverso','grafico_comparar','funcao_finita','contexto','modelo_afim','tabela_afim','interpretar_funcao','comparar_tabelas','erro','diagrama','quadrado'],conceitos:['dominio','imagem','objeto','tabela','constante','ponto','expressao','expr_tabela','expr_dois_pontos','proporcao','comparar','modelo_afim','tabela_afim','interpretar_funcao','comparar_tabelas','erro','diagrama','expr_dois_pontos','expr_tabela','quadrado'],graficos:['grafico','geometria','geom_duas','geom_base','geom_inverso','grafico_comparar','funcao_finita','contexto','modelo_afim','tabela_afim','interpretar_funcao','ponto','comparar','diagrama']};
-const modes={misto:['afim_expressao','afim_tabela','afim_pontos','afim_grafico','parametros','classificar','modelacao','comparar_custos','inverter','justificar_afim','erro_afim','variacao','intersecao_afim','triangulo_afim','paralelas_afim'],conceitos:['afim_expressao','afim_tabela','afim_pontos','parametros','classificar','inverter','justificar_afim','erro_afim','variacao','paralelas_afim'],graficos:['afim_grafico','afim_tabela','modelacao','comparar_custos','parametros','justificar_afim','intersecao_afim','triangulo_afim','paralelas_afim']};
+const modes={misto:['afim_expressao','afim_tabela','afim_pontos','afim_grafico','parametros','classificar','modelacao','comparar_custos','inverter','justificar_afim','erro_afim','variacao','intersecao_afim','triangulo_afim','triangulo_eixo_x','triangulo_tres_retas','triangulo_area_parametro','triangulo_eixos','triangulo_trapezio','triangulo_paralelogramo','triangulo_quadrilatero','triangulo_composta','triangulo_comparacao','paralelas_afim'],conceitos:['afim_expressao','afim_tabela','afim_pontos','parametros','classificar','inverter','justificar_afim','erro_afim','variacao','paralelas_afim'],graficos:['afim_grafico','afim_tabela','modelacao','comparar_custos','parametros','justificar_afim','intersecao_afim','triangulo_afim','triangulo_eixo_x','triangulo_tres_retas','triangulo_area_parametro','triangulo_eixos','triangulo_trapezio','triangulo_paralelogramo','triangulo_quadrilatero','triangulo_composta','triangulo_comparacao','paralelas_afim']};
 // Seleção pedagógica por família e competência, sem alterar os geradores anteriores.
 const targeted={
  constante:{identificar:['const_identificar','classificar'],valor:['const_valor'],grafico:['const_grafico'],tabela:['const_tabela'],problemas:['const_problema']},
  linear:{identificar:['linear_identificar'],coeficiente:['linear_coeficiente'],expressao:['linear_expressao'],imagens:['linear_imagens'],grafico:['linear_grafico'],problemas:['linear_problema']},
- afim:{identificar:['classificar','afim_identificar'],declive:['afim_declive'],ordenada:['afim_ordenada'],ambos:['afim_ambos'],expressao:['afim_pontos','afim_tabela','afim_expressao_nova'],representacoes:['afim_grafico','afim_tabela','afim_associar'],problemas:['modelacao','comparar_custos','afim_problema_novo','paralelas_afim','intersecao_afim']}
+ afim:{identificar:['classificar','afim_identificar'],declive:['afim_declive'],ordenada:['afim_ordenada'],ambos:['afim_ambos'],expressao:['afim_pontos','afim_tabela','afim_expressao_nova'],representacoes:['afim_grafico','afim_tabela','afim_associar'],problemas:['modelacao','comparar_custos','afim_problema_novo','paralelas_afim','intersecao_afim','triangulo_afim','triangulo_eixo_x','triangulo_tres_retas','triangulo_area_parametro','triangulo_eixos','triangulo_trapezio','triangulo_paralelogramo','triangulo_quadrilatero','triangulo_composta','triangulo_comparacao'],geometria:['triangulo_afim','triangulo_eixo_x','triangulo_tres_retas','triangulo_area_parametro','triangulo_eixos','triangulo_trapezio','triangulo_paralelogramo','triangulo_quadrilatero','triangulo_composta','triangulo_comparacao']}
 };
-const skillLabels={todas:'Todas as competências',identificar:'Identificar e classificar',valor:'Determinar o valor constante',grafico:'Interpretar gráficos',tabela:'Interpretar e completar tabelas',problemas:'Resolver problemas',coeficiente:'Determinar a constante de proporcionalidade',expressao:'Determinar a expressão algébrica',imagens:'Calcular imagens e objetos',declive:'Calcular apenas o declive',ordenada:'Determinar apenas a ordenada na origem',ambos:'Declive e ordenada na origem',representacoes:'Gráficos, tabelas e representações'};
+const skillLabels={todas:'Todas as competências',identificar:'Identificar e classificar',valor:'Determinar o valor constante',grafico:'Interpretar gráficos',tabela:'Interpretar e completar tabelas',problemas:'Resolver problemas',coeficiente:'Determinar a constante de proporcionalidade',expressao:'Determinar a expressão algébrica',imagens:'Calcular imagens e objetos',declive:'Calcular apenas o declive',ordenada:'Determinar apenas a ordenada na origem',ambos:'Declive e ordenada na origem',representacoes:'Gráficos, tabelas e representações',geometria:'Problemas de geometria com funções'};
 function kindsFor(family,skill='todas'){
  if(family==='misto')return modes.misto.concat(...Object.values(targeted).flatMap(group=>Object.values(group).flat()));
  const group=targeted[family]||targeted.afim;
@@ -313,6 +313,9 @@ function getTargetedQ(kind){
  }
  return null;
 }
+function geoTex(n){const t=exactFraction(Math.abs(n));return (n<0?'-':'')+(t.includes('/')?'\\frac{'+t.replace('/','}{')+'}':t);}
+function geoExpr(a,b){return a===0?geoTex(b):(a===1?'x':a===-1?'-x':geoTex(a)+'x')+(b===0?'':(b>0?'+':'')+geoTex(b));}
+function geoTriangle(){const topX=ri(-2,2),d=pick([1,2,3]),e=pick([1,2,3]),height=pick([1,2])*d*e;return {left:topX-d,right:topX+e,topX,height,m:height/d,n:-height/e};}
 function getQ8(kind){
  if(kind.startsWith("const_")||kind.startsWith("linear_")||["afim_identificar","afim_declive","afim_ordenada","afim_ambos","afim_expressao_nova","afim_associar","afim_problema_novo"].includes(kind))return getTargetedQ(kind);
  const L=level;
@@ -403,6 +406,56 @@ function getQ8(kind){
   const prompt=`No referencial estão representadas as funções ${math('f(x)='+linearText(m)+sg(ya))} e ${math('g(x)='+linearText(n)+sg(yd))}. A e D são as interseções com o eixo das ordenadas e B é o ponto de interseção das duas retas. Determina a área do triângulo [ABD].`;
   return q(kind,prompt,area,[`A=(0;${ya}) e D=(0;${yd}), pelo que AD=${ya-yd}.`,`Igualando as expressões: ${linearText(m)}${sg(ya)}=${linearText(n)}${sg(yd)}, obtém-se x=${xb}.`,`B=(${xb};${yb}); a distância de B ao eixo Oy é ${xb}.`,`Área = (${ya-yd}×${xb})/2 = ${exactFraction(area)} unidades quadradas.`],{diagram:{type:'affine-triangle',m,n,ya,yd,xb,yb},advanced:true,skill:'geometria_area_duas_afins'});
  }
+ case 'triangulo_eixo_x':{
+  // Dois zeros de funções afins e a interseção dos respetivos gráficos.
+  const {left,right,topX,height,m,n}=geoTriangle();
+  const area=(right-left)*height/2;
+  const fa=geoExpr(m,-m*left),ga=geoExpr(n,-n*right);
+  return q(kind,`Os gráficos das funções ${math('f(x)='+fa)} e ${math('g(x)='+ga)} intersetam o eixo das abcissas em A e B, respetivamente, e intersetam-se em C. Determina a área do triângulo [ABC].`,area,[`Os zeros das funções dão A=(${left};0) e B=(${right};0).`,`Igualando f(x)=g(x), obtém-se C=(${topX};${height}).`,`A base mede ${right-left} unidades e a altura ${height} unidades.`,`Área=(${right-left}×${height})/2=${exactFraction(area)} unidades quadradas.`],{diagram:{type:'geo-lines',points:[[left,0,'A'],[right,0,'B'],[topX,height,'C']],lines:[[m,-m*left,'f'],[n,-n*right,'g']]},advanced:true,skill:'geometria_zeros_intersecao'});
+ }
+ case 'triangulo_tres_retas':{
+  // Três retas distintas: f, g e h (o eixo Ox, função constante nula).
+  const {left,right,topX,height,m,n}=geoTriangle(),area=(right-left)*height/2,k=pick([-3,-2,1,2,3]);
+  return q(kind,`Considera as retas r, s e t, gráficos de ${math('f(x)='+geoExpr(m,k-m*left))}, ${math('g(x)='+geoExpr(n,k-n*right))} e ${math('h(x)='+k)}. As três retas determinam um triângulo. Calcula a sua área.`,area,[`A interseção de r com t é A=(${left};${k}).`,`A interseção de s com t é B=(${right};${k}).`,`Resolvendo f(x)=g(x), obtém-se C=(${topX};${height+k}).`,`Área=(${right-left}×${height})/2=${exactFraction(area)} unidades quadradas.`],{diagram:{type:'geo-lines',points:[[left,k,'A'],[right,k,'B'],[topX,height+k,'C']],lines:[[m,k-m*left,'r'],[n,k-n*right,'s'],[0,k,'t']]},advanced:true,skill:'geometria_tres_retas'});
+ }
+ case 'triangulo_area_parametro':{
+  const {left,right,topX,height,m,n}=geoTriangle(),area=(right-left)*height/2;
+  return q(kind,`Os gráficos de ${math('f(x)='+geoExpr(m,-m*left))} e ${math('g(x)='+geoExpr(n,-n*right))} encontram-se no ponto C. Os seus zeros são A e B. Sabendo que a área do triângulo [ABC] é ${exactFraction(area)} unidades quadradas, determina a ordenada de C.`,height,[`Os zeros são A=(${left};0) e B=(${right};0), logo AB=${right-left}.`,`Usando a área: ${exactFraction(area)}=(${right-left}×h)/2.`,`Assim, h=${height}; como C está acima de Ox, a sua ordenada é ${height}.`],{diagram:{type:'geo-lines',points:[[left,0,'A'],[right,0,'B'],[topX,height,'C']],lines:[[m,-m*left,'f'],[n,-n*right,'g']]},advanced:true,skill:'geometria_area_inversa'});
+ }
+ case 'triangulo_eixos':{
+  // Interseções de uma reta com os dois eixos; OAB é retângulo.
+  const xa=pick([2,3,4,5,6]),yb=xa*pick([1,2,3]),m=-yb/xa,area=xa*yb/2;
+  return q(kind,`O gráfico da função afim ${math('f(x)='+geoExpr(m,yb))} interseta o eixo Ox em A e o eixo Oy em B. Determina a área do triângulo [OAB], sendo O a origem do referencial.`,area,[`A ordenada na origem é ${yb}, pelo que B=(0;${yb}).`,`Resolvendo f(x)=0, obtém-se A=(${xa};0).`,`O triângulo é retângulo em O, com catetos ${xa} e ${yb}.`,`Área=(${xa}×${yb})/2=${exactFraction(area)} unidades quadradas.`],{diagram:{type:'geo-lines',points:[[0,0,'O'],[xa,0,'A'],[0,yb,'B']],lines:[[m,yb,'f']]},advanced:true,skill:'geometria_intersecoes_eixos'});
+ }
+ case 'triangulo_trapezio':
+ case 'triangulo_paralelogramo':
+ case 'triangulo_quadrilatero':
+ case 'triangulo_composta':
+ case 'triangulo_comparacao':{
+ const w=ri(3,6),h=ri(2,4),m=pick([-2,-1,1,2]),b=ri(1,4),n=kind==='triangulo_paralelogramo'?m:m+pick([1,2]);
+ let points,lines,answer,steps,prompt;
+ const F=(a,c)=>math(geoExpr(a,c)), P=(x,y)=>`(${x};${y})`;
+ if(kind==='triangulo_trapezio'||kind==='triangulo_paralelogramo'){
+  const d=kind==='triangulo_paralelogramo'?0:ri(1,2),k=ri(1,3),u=1,v=u+d;
+  points=[[0,0,'A'],[w,0,'B'],[w+v*k,k,'C'],[u*k,k,'D']];lines=[[1/u,0,'f'],[1/v,-w/v,'g'],[0,k,'h']];answer=(2*w+d*k)*k/2;
+  prompt=`A região sombreada é limitada pelo eixo Ox e pelos gráficos de ${math('f(x)='+geoExpr(1/u,0))}, ${math('g(x)='+geoExpr(1/v,-w/v))} e ${math('h(x)='+k)}. Determina a sua área.`;
+  steps=[`Fazendo f(x)=0 e g(x)=0, obtêm-se A=${P(0,0)} e B=${P(w,0)}.`,`Igualando f(x) e g(x) a ${k}, obtêm-se D=${P(u*k,k)} e C=${P(w+v*k,k)}.`,`As bases medem ${w} e ${w+d*k}; a altura é ${k}.`,`Área = ${exactMath(answer)} unidades quadradas.`];
+ }else if(kind==='triangulo_quadrilatero'){
+  const c=b+h, a=pick([1,2]);points=[[0,0,'O'],[w,0,'A'],[w,c+a*w,'B'],[0,c,'C']];lines=[[a,c,'f']];answer=w*(2*c+a*w)/2;
+  prompt=`A região sombreada é limitada pelos eixos coordenados, pela reta ${math('x='+w)} e pelo gráfico de ${math('f(x)='+geoExpr(a,c))}. Calcula a sua área.`;
+  steps=[`C=${P(0,c)}, pois f(0)=${c}.`,`B=${P(w,c+a*w)}, pois f(${w})=${c+a*w}.`,`Decompõe a figura num retângulo de área ${w*c} e num triângulo de área ${exactFraction(a*w*w/2)}.`,`Área total = ${exactMath(answer)} unidades quadradas.`];
+ }else if(kind==='triangulo_composta'){
+  const k=ri(2,4),c=ri(1,3);points=[[0,0,'O'],[2*k,0,'A'],[2*k,c,'B'],[k,c+k,'C'],[0,c,'D']];lines=[[1,c,'f'],[-1,c+2*k,'g']];answer=2*k*c+k*k;
+  prompt=`A região sombreada é limitada pelos eixos, pela reta ${math('x='+2*k)} e pelos gráficos de ${math('f(x)='+geoExpr(1,c))} e ${math('g(x)='+geoExpr(-1,c+2*k))}, como mostra a figura. Determina a área.`;
+  steps=[`Igualando f(x)=g(x), obtém-se x=${k} e C=${P(k,c+k)}.`,`D=${P(0,c)} e B=${P(2*k,c)}.`,`Área do retângulo = ${2*k*c}; área do triângulo superior = ${k*k}.`,`Área total = ${exactMath(answer)} unidades quadradas.`];
+ }else{
+  const k=ri(2,4),j=ri(1,k-1);points=[[0,j,'D'],[k-j,j,'E'],[0,k,'B']];lines=[[-1,k,'f'],[0,j,'g']];answer=(k*k-(k-j)*(k-j))/2;
+  points=[[0,0,'O'],[k,0,'A'],[k-j,j,'E'],[0,j,'D']];
+  prompt=`O gráfico de ${math('f(x)='+geoExpr(-1,k))} e os eixos delimitam um triângulo. Retira-se a região acima de ${math('y='+j)}. Calcula a área da região sombreada restante.`;
+  steps=[`O triângulo inicial tem catetos ${k} e ${k}.`,`A interseção com y=${j} é E=${P(k-j,j)}.`,`O triângulo retirado tem catetos ${k-j} e ${k-j}.`,`Área restante = ${exactMath(answer)} unidades quadradas.`];
+ }
+ return q(kind,prompt,answer,steps,{diagram:{type:'geo-lines',points,lines},advanced:true,skill:kind});
+ }
  case 'intersecao_afim':{
   const x0=pick([-3,-2,-1,1,2,3]),m=pick([-3,-2,-1,1,2,3]),n=pick([-3,-2,-1,1,2,3].filter(v=>v!==m));
   const c=pick([-3,-2,-1,0,1,2,3]),d=c+(m-n)*x0,y0=m*x0+c;
@@ -428,6 +481,7 @@ function getQ8(kind){
 
 function eligible(){if(mode!=="misto")return kindsFor(mode,trainSkill);const all=kindsFor("misto");if(level===1){const basics=['afim_expressao','afim_tabela','afim_grafico','classificar','modelacao','erro_afim'];const filtered=all.filter(k=>basics.includes(k));return filtered.length?filtered:all;}return all;}
 function validQuestion(item,lvl){
+ if(lvl<3&&item.kind.startsWith('triangulo_'))return false;
  if(!item||!item.prompt||!Array.isArray(item.steps)||!item.steps.length)return false;
  if(typeof item.answer==='number'&&!Number.isFinite(item.answer))return false;
  if(item.kind==='interpretar_funcao' && typeof item.answer==='number' && item.prompt.includes('vela') && item.prompt.includes('ao fim') && item.answer<=0)return false;
@@ -439,7 +493,7 @@ function validQuestion(item,lvl){
 }
 function generateOne(kind){for(let i=0;i<100;i++){const item=getQ8(kind);if(validQuestion(item,level))return item;}throw Error('Não foi possível gerar uma questão válida: '+kind)}
 function batch(n){
- const kinds=eligible(),out=[],seen=new Set(),counts={};
+ const filtered=eligible().filter(k=>level===3||!k.startsWith('triangulo_')),kinds=filtered.length?filtered:['intersecao_afim'],out=[],seen=new Set(),counts={};
  for(let i=0;i<n;i++){
   let sorted=[...kinds].sort((a,b)=>(counts[a]||0)-(counts[b]||0));
   let low=counts[sorted[0]]||0,candidates=sorted.filter(k=>(counts[k]||0)===low);
@@ -451,6 +505,23 @@ function batch(n){
  return out;
 }
 function graphSvg(g){
+ if(g.type==='geo-lines'){
+  const W=520,H=340,pad=34,coords=g.points;
+  const xs=coords.map(p=>p[0]),ys=coords.map(p=>p[1]);
+  const minX=Math.min(-1,...xs)-1,maxX=Math.max(1,...xs)+1,minY=Math.min(-1,...ys)-1,maxY=Math.max(1,...ys)+1;
+  const scale=Math.min((W-2*pad)/(maxX-minX),(H-2*pad)/(maxY-minY),32);
+  const X=x=>W/2+(x-(minX+maxX)/2)*scale,Y=y=>H/2-(y-(minY+maxY)/2)*scale;
+  const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  let out=`<svg class="graph" viewBox="0 0 ${W} ${H}" role="img" aria-label="Retas e região sombreada no referencial cartesiano"><defs><clipPath id="geoClip"><rect x="10" y="10" width="500" height="320"/></clipPath></defs>`;
+  for(let i=Math.ceil(minX);i<=Math.floor(maxX);i++)out+=`<line x1="${X(i)}" y1="10" x2="${X(i)}" y2="330" stroke="#e9edf3"/>`;
+  for(let i=Math.ceil(minY);i<=Math.floor(maxY);i++)out+=`<line x1="10" y1="${Y(i)}" x2="510" y2="${Y(i)}" stroke="#e9edf3"/>`;
+  out+=`<line x1="10" y1="${Y(0)}" x2="510" y2="${Y(0)}" stroke="#475569" stroke-width="1.6"/><line x1="${X(0)}" y1="330" x2="${X(0)}" y2="10" stroke="#475569" stroke-width="1.6"/><text x="498" y="${Y(0)-7}">x</text><text x="${X(0)+9}" y="21">y</text>`;
+  out+=`<polygon points="${coords.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="#f3ca77" fill-opacity=".34" stroke="#b67a23" stroke-width="1.5"/>`;
+  const colors=['#2563eb','#e05252','#16a085'];
+  g.lines.forEach(([a,b,label],i)=>{out+=`<line clip-path="url(#geoClip)" x1="${X(minX-2)}" y1="${Y(a*(minX-2)+b)}" x2="${X(maxX+2)}" y2="${Y(a*(maxX+2)+b)}" stroke="${colors[i%3]}" stroke-width="2.4"/>`;});
+  coords.forEach(([x,y,label])=>{out+=`<circle cx="${X(x)}" cy="${Y(y)}" r="4.5" fill="#1e40af"/><text x="${X(x)+8}" y="${Y(y)-9}" font-size="15" font-weight="600">${esc(label)}</text>`;});
+  return out+'</svg>';
+ }
  if(g.type==='affine-triangle'||g.type==='affine-pair'){
   const W=520,H=330,ox=240,oy=165,sc=19;
   const X=v=>ox+v*sc,Y=v=>oy-v*sc;
@@ -600,7 +671,7 @@ function correct(item,v){
  return eq(item.answerType==='expression'?parseExpression(v):num(v),item.answer);
 }
 function polishMathSpacing(html){return String(html).replace(/(\\\))(?=[\p{L}])/gu,'$1 ').replace(/(\d)(é\b)/gu,'$1 $2').replace(/(\d)(e\s+um\b)/gu,'$1 $2');}
-function nextQ(){current=batch(1)[0];$('#qtag').textContent='Treino · '+levels[level];$('#familytag').textContent=current.kind+(current.extra?' · Aprofundamento':'');$('#question').innerHTML=polishMathSpacing(current.prompt);$('#graphbox').innerHTML=visual(current);$('#response').innerHTML=inputHtml(current,'ans');$('#feedback').className='hidden feedback';$('#feedback').innerHTML='';typeset($('#train'))}
+function nextQ(){current=batch(1)[0];$('#qtag').textContent='Treino · '+levels[level];$('#familytag').textContent=(current.kind.startsWith('triangulo_')?'Geometria com funções':current.kind)+(current.extra?' · Aprofundamento':'');$('#question').innerHTML=polishMathSpacing(current.prompt);$('#graphbox').innerHTML=visual(current);$('#response').innerHTML=inputHtml(current,'ans');$('#feedback').className='hidden feedback';$('#feedback').innerHTML='';typeset($('#train'))}
 function showSolution(){let e=$('#feedback');e.className='feedback';e.innerHTML='<span>Resolução</span><ol>'+current.steps.map(x=>'<li>'+formatSolutionStep(x)+'</li>').join('')+'</ol>';typeset(e)}
 $('#check').onclick=()=>{let v=response(current,'ans'),ok=correct(current,v),e=$('#feedback');e.className='feedback'+(ok?'':' bad');e.textContent=ok?'Correto! Muito bem.':'Ainda não está correto. Revê o raciocínio ou consulta a resolução.'};
 $('#solution').onclick=showSolution;$('#next').onclick=nextQ;
@@ -608,7 +679,7 @@ $$('#levels .choice').forEach(b=>b.onclick=()=>{level=+b.dataset.level;$$('#leve
 $$('#families .choice').forEach(b=>b.onclick=()=>{mode=b.dataset.family;trainSkill='todas';updateSkills('#trainskill',mode);$$('#families .choice').forEach(x=>x.classList.toggle('active',x===b));nextQ()});
 updateSkills('#trainskill',mode);$('#trainskill').onchange=()=>{trainSkill=$('#trainskill').value;nextQ()};
 $('#extra').disabled=true;$('#extra').onchange=nextQ;
-$$('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;$$('.tabs button').forEach(x=>x.classList.toggle('active',x===b));$('#train').classList.toggle('hidden',tab!=='treino');$('#test').classList.toggle('hidden',tab!=='teste');$('#sheet').classList.toggle('hidden',tab!=='ficha');$('#worksheet').classList.toggle('hidden',tab!=='ficha'||$('#sheetpreview').classList.contains('hidden'))});
+$$('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;$$('.tabs button').forEach(x=>x.classList.toggle('active',x===b));$('#config').classList.toggle('hidden',tab!=='treino');$('#train').classList.toggle('hidden',tab!=='treino');$('#test').classList.toggle('hidden',tab!=='teste');$('#sheet').classList.toggle('hidden',tab!=='ficha');$('#worksheet').classList.toggle('hidden',tab!=='ficha'||$('#sheetpreview').classList.contains('hidden'))});
 
 const sheetGroups=[
  {id:'constante',name:'Função constante',desc:'Identificação, valor, gráficos, tabelas e problemas.',items:[
@@ -622,13 +693,13 @@ const sheetGroups=[
  {id:'afim',name:'Função afim',desc:'Declive, ordenada, expressões e problemas.',items:[
  ['afim_decl','Declive e ordenada na origem',['afim_declive','afim_ordenada','afim_ambos']],
  ['afim_expr','Expressões e representações',['afim_pontos','afim_tabela','afim_expressao_nova','afim_grafico','afim_associar','classificar']],
- ['afim_prob','Problemas e raciocínio',['modelacao','comparar_custos','afim_problema_novo','paralelas_afim','intersecao_afim','triangulo_afim','justificar_afim','erro_afim']]]}
+ ['afim_prob','Problemas e geometria',['modelacao','comparar_custos','afim_problema_novo','paralelas_afim','intersecao_afim','triangulo_afim','triangulo_eixo_x','triangulo_tres_retas','triangulo_area_parametro','triangulo_eixos','triangulo_trapezio','triangulo_paralelogramo','triangulo_quadrilatero','triangulo_composta','triangulo_comparacao','justificar_afim','erro_afim']]]}
 ];
 let activeGroups=new Set(['constante','linear','afim']),sheetCounts=Object.fromEntries(sheetGroups.flatMap(g=>g.items.map(it=>[it[0],0]))),showSheetSolutions=false;
 function sheetEligible(kind){return kind!=='geometria'||+$('#sheetlevel').value>=2}
 function sheetTotal(){return sheetGroups.reduce((n,g)=>n+(activeGroups.has(g.id)?g.items.reduce((z,it)=>z+(sheetEligible(it[0])?(sheetCounts[it[0]]||0):0),0):0),0)}
 function chooseSheetFamily(kinds,seen){
- const eligible=kinds.filter(k=>k!=='triangulo_afim'||+$('#sheetlevel').value===3);
+ const eligible=kinds.filter(k=>!k.startsWith('triangulo_')||+$('#sheetlevel').value===3);
  const pool=eligible.length?eligible:kinds;
  const min=Math.min(...pool.map(k=>seen.get(k)||0));
  const least=pool.filter(k=>(seen.get(k)||0)===min);
@@ -661,10 +732,10 @@ function structureCountLimit(fingerprint,structures,levelNow){return (structures
 function selectBalancedQuestion(kinds,used,structures,families,recent,levelNow){
  const geom=['geometria','geom_duas','geom_base','geom_inverso'];
  let pool=kinds.slice();
-  if(levelNow===2)pool=pool.filter(k=>k!=='triangulo_afim');
+  if(levelNow<3)pool=pool.filter(k=>!k.startsWith('triangulo_'));
   if(levelNow===1 && !pool.some(k=>k.startsWith('const_')||k.startsWith('linear_')||k.startsWith('afim_'))){const simple=['afim_expressao','afim_tabela','afim_grafico','classificar','modelacao','erro_afim'];const filtered=pool.filter(k=>simple.includes(k));if(filtered.length)pool=filtered;}
   if(false&&levelNow===1)pool=pool.filter(k=>!['modelo_afim','tabela_afim','comparar_tabelas','comparar_modelos','decidir_modelo','justificar'].includes(k));
-  if(levelNow===3 && !pool.some(k=>k.startsWith('const_')||k.startsWith('linear_')||k.startsWith('afim_'))){const demanding=pool.filter(k=>['afim_pontos','parametros','comparar_custos','justificar_afim','variacao','inverter','modelacao','triangulo_afim','intersecao_afim','paralelas_afim'].includes(k));if(demanding.length)pool=demanding;}
+  if(levelNow===3 && !pool.some(k=>k.startsWith('const_')||k.startsWith('linear_')||k.startsWith('afim_'))){const demanding=pool.filter(k=>k.startsWith('triangulo_')||['afim_pontos','parametros','comparar_custos','justificar_afim','variacao','inverter','modelacao','triangulo_afim','intersecao_afim','paralelas_afim'].includes(k));if(demanding.length)pool=demanding;}
  if(!pool.length && levelNow===1)pool=['afim_expressao','afim_tabela'];
  if(!pool.length)pool=['afim_expressao','modelacao'];
  const advanced=['expr_dois_pontos','expr_tabela','comparar','modelo_afim','tabela_afim','interpretar_funcao','comparar_tabelas','proporcao','grafico_comparar','geom_duas','geom_base','geom_inverso','geometria'];
@@ -681,7 +752,7 @@ function selectBalancedQuestion(kinds,used,structures,families,recent,levelNow){
    let penalty=familyCount*1900+structureCount*3600+(structureCount>=2?9000*(structureCount-1):0);
    if(levelNow===3 && !item.advanced && !['geom_duas','geom_base','geom_inverso','geometria'].includes(family))penalty+=3000;
    if(recent.slice(-5).includes(family))penalty+=1400;
-   if(levelNow===3 && !['afim_pontos','parametros','comparar_custos','justificar_afim','variacao','inverter','triangulo_afim','intersecao_afim','paralelas_afim'].includes(family))penalty+=1100;
+   if(levelNow===3 && !family.startsWith('triangulo_') && !['afim_pontos','parametros','comparar_custos','justificar_afim','variacao','inverter','triangulo_afim','intersecao_afim','paralelas_afim'].includes(family))penalty+=1100;
    // Prefer genuinely multi-step specialist work, without excluding requested subtopics.
    if(levelNow===3 && item.steps.length<2)penalty+=700;
    const candidateScore=-penalty+Math.random()*8;
@@ -774,7 +845,7 @@ function renderTest(){
   $('#restart').onclick=startTest;return;
  }
  if(testState==='review'){
-  $('#testarea').innerHTML=`<h2>Revisão das respostas</h2>`+test.map((v,i)=>{let ok=correct(v,answers[i]||'');return `<div class="review-card ${ok?'ok':''}"><div>Questão ${i+1} · ${v.kind}</div><div class="statement">${v.prompt}</div>${visual(v)}<div class="review-answer">A tua resposta: ${answers[i]||'Sem resposta'}</div><div>${ok?'Resposta correta.':'Confirma os procedimentos e verifica o resultado.'}</div><div class="review-correct">Resposta correta: ${v.expressionText|| (v.answerType==='expression'?'f(x)='+exactFraction(v.answer)+'x':typeof v.answer==='number'?exactFraction(v.answer):v.answer)}</div><ol class="review-steps">${v.steps.map(x=>`<li>${formatSolutionStep(x)}</li>`).join('')}</ol></div>`}).join('')+`<div class="actions"><button id="backresult">Voltar ao resultado</button></div>`;
+  $('#testarea').innerHTML=`<h2>Revisão das respostas</h2>`+test.map((v,i)=>{let ok=correct(v,answers[i]||'');return `<div class="review-card ${ok?'ok':''}"><div>Questão ${i+1} · ${v.kind.startsWith('triangulo_')?'Geometria com funções':v.kind}</div><div class="statement">${v.prompt}</div>${visual(v)}<div class="review-answer">A tua resposta: ${answers[i]||'Sem resposta'}</div><div>${ok?'Resposta correta.':'Confirma os procedimentos e verifica o resultado.'}</div><div class="review-correct">Resposta correta: ${v.expressionText|| (v.answerType==='expression'?'f(x)='+exactFraction(v.answer)+'x':typeof v.answer==='number'?exactFraction(v.answer):v.answer)}</div><ol class="review-steps">${v.steps.map(x=>`<li>${formatSolutionStep(x)}</li>`).join('')}</ol></div>`}).join('')+`<div class="actions"><button id="backresult">Voltar ao resultado</button></div>`;
   $('#backresult').onclick=()=>{testState='result';renderTest()};typeset($('#testarea'));return;
  }
  if(testState==='errors'){
