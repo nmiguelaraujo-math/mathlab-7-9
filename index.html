@@ -98,7 +98,7 @@ main[data-math-scene="9"] .math-symbols{color:#087b83}
  <section class="how" aria-label="Como utilizar o MathLab"><div><b>1</b><span>Escolhe um tema</span></div><div><b>2</b><span>Seleciona o nível</span></div><div><b>3</b><span>Treina e consulta a resolução</span></div></section>
  <section class="tools" aria-label="Pesquisar e filtrar temas">
   <div class="field"><label for="moduleSearch">Procurar um tema</label><input id="moduleSearch" type="search" placeholder="Ex.: frações, equações, raízes…" autocomplete="off"></div>
-  <div class="field"><label for="domainFilter">Filtrar por domínio</label><select id="domainFilter"><option value="all">Todos os domínios</option><option value="Números">Números</option><option value="Álgebra">Álgebra</option><option value="Geometria">Geometria</option><option value="Dados">Dados</option></select></div>
+  <div class="field"><label for="domainFilter">Filtrar por domínio</label><select id="domainFilter"><option value="all">Todos os domínios</option><option value="Números">Números</option><option value="Álgebra">Álgebra</option></select></div>
  </section>
  <div class="results-head"><div><h2 id="yearTitle">Temas do 7.º ano</h2><p>Escolhe o que queres praticar hoje.</p></div><span class="count" id="moduleCount" aria-live="polite"></span></div>
  <section class="grid" id="modules">
@@ -109,7 +109,7 @@ main[data-math-scene="9"] .math-symbols{color:#087b83}
   <article class="module" data-years="8" data-domain="Números"><div class="module-top"><div class="module-icon">0,(3)</div></div><h3>Dízimas</h3><p>Dízimas finitas e periódicas, conversão em fração e problemas.</p><div class="meta"><span class="pill domain">Números</span><span class="pill calc">Sem calculadora</span></div><a class="practice" href="dizimas-v1.1.html">Começar a treinar <span>→</span></a></article>
   <article class="module" data-years="8" data-domain="Números"><div class="module-top"><div class="module-icon">√ ∛</div></div><h3>Raízes quadradas e cúbicas</h3><p>Quadrados e cubos perfeitos, cálculo, aproximações e problemas.</p><div class="meta"><span class="pill domain">Números</span><span class="pill calc">Com e sem calculadora</span></div><a class="practice" href="raizes-quadradas-cubicas-v1.0.html">Começar a treinar <span>→</span></a></article>
   <article class="module" data-years="7 8 9" data-domain="Álgebra"><div class="module-top"><div class="module-icon">x=</div></div><h3>Equações do 1.º grau</h3><p>Equações, parênteses, problemas e prática orientada pelos erros.</p><div class="meta"><span class="pill domain">Álgebra</span><span class="pill calc">Sem calculadora</span></div><a class="practice" href="equacoes-v1.5.html">Começar a treinar <span>→</span></a></article>
-  <article class="module" data-years="7" data-domain="Álgebra"><div class="module-top"><div class="module-icon">f(x)</div></div><h3>Funções — 7.º ano</h3><p>Conceito de função, tabelas, gráficos, proporcionalidade direta e problemas.</p><div class="meta"><span class="pill domain">Álgebra</span><span class="pill calc">Sem calculadora</span></div><a class="practice" href="MathLab_Funcoes_7ano_V18_1_fechamento.html">Começar a treinar <span>→</span></a></article>
+  <article class="module" data-years="7" data-domain="Álgebra"><div class="module-top"><div class="module-icon">f(x)</div></div><h3>Funções — 7.º ano</h3><p>Conceito de função, representações, proporcionalidade direta e problemas.</p><div class="meta"><span class="pill domain">Álgebra</span><span class="pill calc">Sem calculadora</span></div><a class="practice" href="MathLab_Funcoes_7ano_V18_1_fechamento.html">Começar a treinar <span>→</span></a></article>
   <article class="module" data-years="8" data-domain="Álgebra"><div class="module-top"><div class="module-icon">mx+b</div></div><h3>Funções — 8.º ano</h3><p>Funções afins, imagens e objetos, representações gráficas e aplicações.</p><div class="meta"><span class="pill domain">Álgebra</span><span class="pill calc">Sem calculadora</span></div><a class="practice" href="MathLab_Funcoes_8ano_V5_Resolucoes_Matematicas.html">Começar a treinar <span>→</span></a></article>
   <article class="module" data-years="9" data-domain="Álgebra"><div class="module-top"><div class="module-icon">x²</div></div><h3>Equações do 2.º grau</h3><p>Equações completas e incompletas, casos notáveis e completamento do quadrado.</p><div class="meta"><span class="pill domain">Álgebra</span><span class="pill calc">Sem calculadora</span></div><a class="practice" href="equacoes-2-grau.html">Começar a treinar <span>→</span></a></article>
   <article class="module" data-years="7 8 9" data-domain="Álgebra"><div class="module-top"><div class="module-icon">2x+3</div></div><h3>Expressões algébricas</h3><p>Linguagem algébrica, polinómios, casos notáveis e fatorização.</p><div class="meta"><span class="pill domain">Álgebra</span><span class="pill calc">Sem calculadora</span></div><a class="practice" href="expressoes-algebricas-v1.0.html">Começar a treinar <span>→</span></a></article>
@@ -147,30 +147,26 @@ main[data-math-scene="9"] .math-symbols{color:#087b83}
 </script>
 
 <script>
-/* Exemplos editoriais ilustrativos; substituir por opiniões reais autorizadas quando existirem. */
+/* Sugestões de utilização. Só publicar testemunhos quando forem reais e autorizados. */
 (()=>{
- const voices=[
-  {name:'Inês',city:'Braga',role:'Aluna do 8.º ano',quote:'Quando erro um exercício, vejo como se resolve e depois tento outro parecido. Ajuda-me a perceber onde me enganei.'},
-  {name:'Rita',city:'Coimbra',role:'Professora de Matemática',quote:'Poder escolher os conteúdos e gerar uma ficha em poucos minutos dá imenso jeito para preparar trabalho para a turma.'},
-  {name:'Miguel',city:'Aveiro',role:'Explicador',quote:'Nas explicações é útil ter exercícios diferentes sem andar sempre à procura de mais fichas. Dá para adaptar o treino a cada aluno.'},
-  {name:'Beatriz',city:'Porto',role:'Aluna do 9.º ano',quote:'Gosto de poder escolher o nível. Começo pelos mais fáceis e, quando já percebo, passo aos mais difíceis.'},
-  {name:'Joana',city:'Viseu',role:'Mãe de aluno',quote:'É uma ajuda cá em casa. Ele pode praticar sozinho e consultar a resolução quando fica bloqueado.'},
-  {name:'Diogo',city:'Guimarães',role:'Aluno do 7.º ano',quote:'Às vezes faço mais um ou dois exercícios só para ver se já consigo sem ajuda. É fácil de usar.'},
-  {name:'Ana',city:'Leiria',role:'Professora de Matemática',quote:'Gosto de ter vários níveis de dificuldade. Assim consigo propor exercícios diferentes conforme as necessidades.'},
-  {name:'Tiago',city:'Setúbal',role:'Explicador',quote:'O modo teste é uma boa forma de perceber o que ainda precisa de ser trabalhado antes de uma avaliação.'},
-  {name:'Mariana',city:'Évora',role:'Aluna do 8.º ano',quote:'A parte das resoluções ajuda muito porque consigo comparar com aquilo que fiz no caderno.'},
-  {name:'Sofia',city:'Faro',role:'Mãe de aluna',quote:'O melhor é não ser preciso criar conta. Entramos, escolhemos o tema e ela começa logo a praticar.'},
-  {name:'Pedro',city:'Viana do Castelo',role:'Professor de Matemática',quote:'As fichas personalizadas podem ser uma boa ajuda para preparar atividades de consolidação.'},
-  {name:'Carolina',city:'Santarém',role:'Aluna do 7.º ano',quote:'É bom ter exercícios diferentes porque posso continuar a treinar até me sentir mais segura.'}
+ const ideas=[
+  {who:'Alunos',text:'Erra um exercício, consulta a resolução e tenta outro parecido até perceber onde estava a dificuldade.'},
+  {who:'Alunos',text:'Antes de uma avaliação, usa o Modo teste e depois treina apenas os erros.'},
+  {who:'Alunos',text:'Começa no nível Principiante e avança quando te sentires seguro.'},
+  {who:'Professores',text:'Gere uma ficha com os tipos de exercício trabalhados na aula e imprima-a com ou sem soluções.'},
+  {who:'Professores',text:'Proponha níveis de dificuldade diferentes conforme as necessidades de cada aluno.'},
+  {who:'Explicadores',text:'Use o treino livre para obter exercícios novos sobre a dúvida de cada aluno.'},
+  {who:'Famílias',text:'Sem registo: basta escolher o ano e o tema para praticar em casa.'},
+  {who:'Famílias',text:'Quando houver um bloqueio, abram juntos a resolução e comparem com o caderno.'}
  ];
  const el=document.getElementById('voicesList'),btn=document.getElementById('voicesRefresh');
  if(!el||!btn)return;
  let last=[];
  function render(){
-  const available=voices.map((_,i)=>i).filter(i=>!last.includes(i));
+  const available=ideas.map((_,i)=>i).filter(i=>!last.includes(i));
   for(let i=available.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[available[i],available[j]]=[available[j],available[i]];}
   last=available.slice(0,2);
-  el.replaceChildren(...last.map(i=>{const v=voices[i],article=document.createElement('article'),quote=document.createElement('p'),author=document.createElement('div'),meta=document.createElement('span');article.className='voice';quote.textContent='“'+v.quote+'”';author.className='author';author.textContent=v.name+' · '+v.city+' ';meta.textContent='— '+v.role;author.appendChild(meta);article.append(quote,author);return article;}));
+  el.replaceChildren(...last.map(i=>{const v=ideas[i],article=document.createElement('article'),text=document.createElement('p'),who=document.createElement('div');article.className='voice';text.textContent=v.text;who.className='author';who.textContent='Para '+v.who.toLowerCase();article.append(text,who);return article;}));
  }
  btn.addEventListener('click',render);render();
 })();
