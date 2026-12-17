@@ -77,10 +77,20 @@ body{font-size:16px;line-height:1.55;letter-spacing:0}
 .worksheet .function-table th,.worksheet .function-table td{font-size:13px}
 .worksheet .solution-item li{line-height:1.8;margin:5px 0}
 @media print{.worksheet .item{margin:15px 0 18px}.worksheet .blank{height:44px}.worksheet .item,.worksheet .solution-item{break-inside:avoid;page-break-inside:avoid}}
-.skill-select{margin:10px 0 18px;padding:15px 18px;border:1px solid #dce5f5;border-radius:14px;background:#f8faff}.skill-select label{display:block;font-weight:600;margin-bottom:7px}.skill-select select{width:100%;max-width:510px;padding:10px;border:1px solid #cbd6ea;border-radius:9px;background:white}.skill-select p{margin:8px 0 0}</style></head><body><div class="nav"><span>MathLab · 7–9</span><span>Pratica hoje. Supera-te amanhã.</span></div><div class="hero"><h1>Funções</h1><p>Funções afins — 8.º ano · Progressão a partir do 7.º ano</p></div><main class="wrap"><nav class="return-nav print-hide" aria-label="Navegação MathLab"><a id="backToMathlab" href="index.html#ano-8">← Regressar ao MathLab · 8.º ano</a></nav><div class="notice print-hide" style="margin-bottom:14px"><a href="funcoes-7ano.html" style="font-weight:600;color:#2448ad">↶ Recorda — Funções do 7.º ano</a><p class="muted small" style="margin:5px 0 0">Revê o conceito de função, as funções lineares, a proporcionalidade direta, tabelas e gráficos. Depois regressa a esta página.</p></div><div class="tabs print-hide"><button class="active" data-tab="treino">Treino livre</button><button data-tab="ficha">Criar ficha</button><button data-tab="teste">Modo teste</button></div>
-<section id="config" class="panel print-hide"><div class="notice"><span>8.º ano · Funções afins e progressão</span><div class="muted small">Funções afins, declive, ordenada na origem, representações, parâmetros, modelos e argumentação. Usa «Recorda» para rever o 7.º ano.</div></div><h2>1. Escolhe o nível</h2><div class="choices" id="levels"><button class="choice" data-level="1"><strong>Principiante</strong><small>Reconhecer e calcular</small></button><button class="choice active" data-level="2"><strong>Intermédio</strong><small>Relacionar representações</small></button><button class="choice" data-level="3"><strong>Especialista</strong><small>Raciocínio e várias etapas</small></button></div><h3>2. Escolhe a família de funções</h3><div class="choices" id="families"><button class="choice active" data-family="misto"><strong>Treino variado</strong><small>Todas as famílias e competências</small></button><button class="choice" data-family="constante"><strong>Função constante</strong><small>Identificar, representar e interpretar</small></button><button class="choice" data-family="linear"><strong>Função linear</strong><small>Proporcionalidade direta e coeficiente</small></button><button class="choice" data-family="afim"><strong>Função afim</strong><small>Declive, ordenada na origem e expressão</small></button></div><h3>3. O que queres treinar?</h3><div class="skill-select"><label for="trainskill">Competência</label><select id="trainskill"></select><p class="muted small">As questões variam automaticamente entre expressões, tabelas, pontos, gráficos e problemas, sempre que aplicável.</p></div><div class="sectionline"><label><input type="checkbox" id="extra"> Incluir desafios de aprofundamento</label><p class="muted small">Opcional e desativado por predefinição. Apenas no nível Especialista. O conteúdo extra surge identificado.</p></div></section>
+.skill-select{margin:10px 0 18px;padding:15px 18px;border:1px solid #dce5f5;border-radius:14px;background:#f8faff}.skill-select label{display:block;font-weight:600;margin-bottom:7px}.skill-select select{width:100%;max-width:510px;padding:10px;border:1px solid #cbd6ea;border-radius:9px;background:white}.skill-select p{margin:8px 0 0}</style><style>
+/* Correções de apresentação em ecrãs pequenos */
+#response label:not(.test-choice),.test-body>label{flex-wrap:wrap;max-width:100%}
+#response input[type=text],.test-body input[type=text]{min-width:0;max-width:100%}
+.hint{display:block;margin-top:6px}
+@media(max-width:700px){#response label:not(.test-choice){display:flex;flex-direction:column;align-items:stretch}#response input[type=text]{width:100%}}
+.sheet-options{margin:8px 0 0 22px;line-height:1.9}
+.worksheet .graph.plot{max-height:250px}
+@media print{.worksheet .graph.plot{max-height:230px}}
+</style>
+</head><body><div class="nav"><span>MathLab · 7–9</span><span>Pratica hoje. Supera-te amanhã.</span></div><div class="hero"><h1>Funções</h1><p>Funções afins — 8.º ano · Progressão a partir do 7.º ano</p></div><main class="wrap"><nav class="return-nav print-hide" aria-label="Navegação MathLab"><a id="backToMathlab" href="index.html#ano-8">← Regressar ao MathLab · 8.º ano</a></nav><div class="notice print-hide" style="margin-bottom:14px"><a href="MathLab_Funcoes_7ano_V18_1_fechamento.html" style="font-weight:600;color:#2448ad">↶ Recorda — Funções do 7.º ano</a><p class="muted small" style="margin:5px 0 0">Revê o conceito de função, as funções lineares, a proporcionalidade direta, tabelas e gráficos. Depois regressa a esta página.</p></div><div class="tabs print-hide"><button class="active" data-tab="treino">Treino livre</button><button data-tab="ficha">Criar ficha</button><button data-tab="teste">Modo teste</button></div>
+<section id="config" class="panel print-hide"><div class="notice"><span>8.º ano · Funções afins e progressão</span><div class="muted small">Funções afins, declive, ordenada na origem, representações, parâmetros, modelos e argumentação. Usa «Recorda» para rever o 7.º ano.</div></div><h2>1. Escolhe o nível</h2><div class="choices" id="levels"><button class="choice" data-level="1"><strong>Principiante</strong><small>Reconhecer e calcular</small></button><button class="choice active" data-level="2"><strong>Intermédio</strong><small>Relacionar representações</small></button><button class="choice" data-level="3"><strong>Especialista</strong><small>Raciocínio e várias etapas</small></button></div><h3>2. Escolhe a família de funções</h3><div class="choices" id="families"><button class="choice active" data-family="misto"><strong>Treino variado</strong><small>Todas as famílias e competências</small></button><button class="choice" data-family="constante"><strong>Função constante</strong><small>Identificar, representar e interpretar</small></button><button class="choice" data-family="linear"><strong>Função linear</strong><small>Proporcionalidade direta e coeficiente</small></button><button class="choice" data-family="afim"><strong>Função afim</strong><small>Declive, ordenada na origem e expressão</small></button></div><h3>3. O que queres treinar?</h3><div class="skill-select"><label for="trainskill">Competência</label><select id="trainskill"></select><p class="muted small">As questões variam automaticamente entre expressões, tabelas, pontos, gráficos e problemas, sempre que aplicável.</p></div><div class="sectionline hidden"><label><input type="checkbox" id="extra"> Incluir desafios de aprofundamento</label><p class="muted small">Opcional e desativado por predefinição. Apenas no nível Especialista. O conteúdo extra surge identificado.</p></div></section>
 <section id="train" class="panel print-hide"><div class="settings"><span class="pill" id="qtag">Treino · Intermédio</span><span class="muted small" id="familytag"></span></div><div id="question" class="statement"></div><div id="graphbox"></div><div id="response"></div><div class="actions"><button class="primary" id="check">Verificar</button><button id="solution">Ver resolução</button><button id="next">Novo exercício</button></div><div id="feedback" class="hidden feedback" aria-live="polite"></div></section>
-<section id="test" class="panel print-hide hidden"><div id="testintro"><h2>Modo teste</h2><p class="muted">Configura o teste de 10 questões. Podes navegar livremente e rever as respostas antes de terminar.</p><div class="sheet-controls"><label>Nível de dificuldade<select id="testlevel"><option value="1">Principiante</option><option value="2" selected>Intermédio</option><option value="3">Especialista</option></select></label><label>Conteúdos<select id="testmode"><option value="misto">Todos os conteúdos</option><option value="constante">Função constante</option><option value="linear">Função linear</option><option value="afim">Função afim</option></select></label><label>Competência<select id="testskill"></select></label><label>Desafios de aprofundamento<select id="testextra" disabled><option value="no">Não incluir</option><option value="yes">Incluir (Especialista)</option></select></label></div><div class="actions"><button class="primary" id="teststart">Iniciar teste</button></div></div><div id="testarea"></div></section>
+<section id="test" class="panel print-hide hidden"><div id="testintro"><h2>Modo teste</h2><p class="muted">Configura o teste de 10 questões. Podes navegar livremente e rever as respostas antes de terminar.</p><div class="sheet-controls"><label>Nível de dificuldade<select id="testlevel"><option value="1">Principiante</option><option value="2" selected>Intermédio</option><option value="3">Especialista</option></select></label><label>Conteúdos<select id="testmode"><option value="misto">Todos os conteúdos</option><option value="constante">Função constante</option><option value="linear">Função linear</option><option value="afim">Função afim</option></select></label><label>Competência<select id="testskill"></select></label><label class="hidden">Desafios de aprofundamento<select id="testextra" disabled><option value="no">Não incluir</option><option value="yes">Incluir (Especialista)</option></select></label></div><div class="actions"><button class="primary" id="teststart">Iniciar teste</button></div></div><div id="testarea"></div></section>
 <section id="sheet" class="panel print-hide hidden"><div id="sheetconfig"><h2 style="text-align:center">Criar ficha de trabalho</h2><p>Define a composição da ficha. Os exercícios usam os mesmos geradores do treino livre.</p><div class="sheet-controls"><label>Ano<select disabled><option>8.º ano</option></select></label><label>Grau de dificuldade<select id="sheetlevel"><option value="1">Principiante</option><option value="2" selected>Intermédio</option><option value="3">Especialista</option></select></label><label>Organização<select id="sheetorder"><option value="mix">Misturar exercícios</option></select></label></div><h3>1. Tipos de exercício</h3><div id="sheetgroups" class="choices"></div><h3>2. Número de questões</h3><div id="sheetcounts"></div><div class="sheet-total" id="sheettotal"></div><label class="small"><input id="withanswers" type="checkbox"> Incluir soluções na impressão</label><div class="actions"><button class="primary" id="make">Gerar ficha</button></div></div><div id="sheetpreview" class="hidden"><div class="sheet-toolbar"><button id="reconfigure">Alterar configuração</button><button id="regenerate">Gerar outra ficha</button><button id="togglesolutions">Ver soluções</button><button class="primary" id="print">Imprimir / Guardar PDF</button></div></div></section>
 <section id="worksheet" class="panel worksheet hidden"></section></main>
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},chtml:{scale:0.95}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><script>
@@ -102,7 +112,7 @@ function kindsFor(family,skill='todas'){
  return skill!=='todas'&&group[skill]?group[skill].slice():[...new Set(Object.values(group).flat())];
 }
 function updateSkills(id,family){const el=$(id);if(!el)return;const keys=Object.keys(targeted[family]||{});el.innerHTML='<option value="todas">Todas as competências</option>'+keys.map(k=>`<option value="${k}">${skillLabels[k]}</option>`).join('');el.disabled=family==='misto';}
-const ri=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,pick=a=>a[ri(0,a.length-1)],fmt=n=>Number.isInteger(n)?String(n):String(+n.toFixed(5)).replace('.',','),num=v=>{let t=String(v).trim().replace(',','.');if(/^[-+]?\d+(?:\.\d+)?\/[-+]?\d+(?:\.\d+)?$/.test(t)){let [a,b]=t.split('/').map(Number);return b?a/b:NaN}return Number(t)},eq=(a,b)=>Number.isFinite(a)&&Math.abs(a-b)<1e-4;
+const ri=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,pick=a=>a[ri(0,a.length-1)],fmt=n=>Number.isInteger(n)?String(n):String(+n.toFixed(5)).replace('.',','),num=v=>{let t=cleanInput(v).replace(',','.');if(/^[-+]?\d+(?:\.\d+)?\/[-+]?\d+(?:\.\d+)?$/.test(t)){let [a,b]=t.split('/').map(Number);return b?a/b:NaN}return Number(t)},eq=(a,b)=>Number.isFinite(a)&&Math.abs(a-b)<1e-4;
 const levels=['','Principiante','Intermédio','Especialista'];
 const math=x=>'\\('+x+'\\)',sg=n=>n<0?'-'+Math.abs(n):'+'+n;
 const coef=()=>pick(level===1?[1,2,3,4]:level===2?[-4,-3,-2,2,3,4]:[-4,-3,-2,-1.5,-0.5,0.5,1.5,2,2.5,3,4]);
@@ -110,7 +120,59 @@ const nonzero=(a,b)=>{let n=ri(a,b);while(!n)n=ri(a,b);return n};
 const differentFrom=(v,choices)=>pick(choices.filter(n=>n!==v));
 const linearText=k=>k===1?'x':k===-1?'-x':fmt(k)+'x';
 const nice=x=>String(x).replace('.',',');
-function q(kind,prompt,answer,steps,opts={}){return {kind,prompt,answer,steps,...opts,key:kind+'|'+prompt.replace(/\s/g,'')}}
+function q(kind,prompt,answer,steps,opts={}){return {kind,prompt,answer,steps,...opts,key:kind+'|'+prompt.replace(/\s/g,'')+JSON.stringify([opts.table,opts.diagram,answer])}}
+/* MathLab — utilitários de rigor e apresentação (comuns ao 7.º e 8.º anos) */
+const shuffle=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r};
+function tidyText(s){
+ return String(s).split(/(\\\([\s\S]*?\\\)|<[^>]*>)/g).map((p,i)=>{
+  if(i%2&&p[0]==='<')return p;
+  if(i%2)p=p.replace(/(?<![\d{])(\d+)\/(\d+)(?![\d}])/g,'\\frac{$1}{$2}');
+  p=p.replace(/(\d)\.(\d)/g,i%2?'$1{,}$2':'$1,$2');
+  return p.replace(/(^|[=(+\-−×\s{;])1(?=[xht](?![\p{L}_]))/gu,'$1');
+ }).join('');
+}
+function tidy(item){
+ item.prompt=tidyText(item.prompt);item.steps=item.steps.map(tidyText);
+ if(item.expressionText)item.expressionText=tidyText(item.expressionText);
+ if(item.choices){item.choices=shuffle(item.choices.map(tidyText));if(typeof item.answer==='string')item.answer=tidyText(item.answer)}
+ return item;
+}
+function cleanInput(v){return String(v).toLowerCase().replace(/\s/g,'').replace(/−/g,'-').replace(/€|euros?$/g,'').replace(/^[a-z](\([a-z0-9]\))?=/,'')}
+function hintFor(item,v){
+ if(item.answerType==='choice')return 'Lê de novo cada opção e confirma a definição envolvida.';
+ if(!String(v).trim())return 'Escreve uma resposta antes de verificar.';
+ if(typeof item.answer==='number'){
+  const n=item.answerType==='expression'?parseExpression(v):item.answerType==='affine'?NaN:num(v);
+  if(item.answer!==0&&eq(n,-item.answer))return 'Confirma o sinal.';
+  if(item.answer!==0&&Math.abs(item.answer)!==1&&eq(n,1/item.answer))return 'Confirma a ordem do quociente.';
+ }
+ return '';
+}
+/* Referencial com janela ajustada: a ordenada na origem e o ponto pedido ficam sempre visíveis. */
+function lineGraph(g){
+ const a=g.a,b=g.b,W=520,H=400,pad=26;
+ const ys=[0,b,a+b,-a+b,2*a+b];if(g.x!==undefined)ys.push(a*g.x+b);
+ const xmin=Math.min(-5,(g.x??0)-1),xmax=Math.max(5,(g.x??0)+1);
+ let ymin=Math.floor(Math.min(...ys))-1,ymax=Math.ceil(Math.max(...ys))+1;
+ while(ymax-ymin<10){ymax++;ymin--}
+ const X=v=>pad+(v-xmin)*(W-2*pad)/(xmax-xmin),Y=v=>H-pad-(v-ymin)*(H-2*pad)/(ymax-ymin);
+ const stepY=ymax-ymin>24?5:ymax-ymin>14?2:1;
+ let s=`<svg class="graph plot" viewBox="0 0 ${W} ${H}" role="img" aria-label="Referencial cartesiano com o gráfico de uma função">`;
+ for(let i=xmin;i<=xmax;i++)s+=`<line x1="${X(i)}" y1="${pad}" x2="${X(i)}" y2="${H-pad}" stroke="#e4eaf3"/>`;
+ for(let j=ymin;j<=ymax;j++)s+=`<line x1="${pad}" y1="${Y(j)}" x2="${W-pad}" y2="${Y(j)}" stroke="#e4eaf3"/>`;
+ s+=`<line x1="${pad}" y1="${Y(0)}" x2="${W-pad+8}" y2="${Y(0)}" stroke="#334155" stroke-width="1.6"/><line x1="${X(0)}" y1="${H-pad}" x2="${X(0)}" y2="${pad-8}" stroke="#334155" stroke-width="1.6"/><text x="${W-14}" y="${Y(0)-8}">x</text><text x="${X(0)+8}" y="16">y</text><text x="${X(0)-7}" y="${Y(0)+15}" text-anchor="end" font-size="12">O</text>`;
+ for(let i=xmin;i<=xmax;i++)if(i)s+=`<text x="${X(i)}" y="${Y(0)+15}" text-anchor="middle" font-size="12">${i}</text>`;
+ for(let j=Math.ceil(ymin/stepY)*stepY;j<=ymax;j+=stepY)if(j)s+=`<text x="${X(0)-7}" y="${Y(j)+4}" text-anchor="end" font-size="12">${j}</text>`;
+ const id='c'+Math.random().toString(36).slice(2,8);
+ s+=`<defs><clipPath id="${id}"><rect x="${pad}" y="${pad}" width="${W-2*pad}" height="${H-2*pad}"/></clipPath></defs><line clip-path="url(#${id})" x1="${X(xmin)}" y1="${Y(a*xmin+b)}" x2="${X(xmax)}" y2="${Y(a*xmax+b)}" stroke="#315ee7" stroke-width="3"/></svg>`;
+ return s;
+}
+/* Na ficha impressa, as perguntas de escolha múltipla levam as opções. */
+function sheetOptions(v){
+ if(v.answerType!=='choice'||v.choices.every(c=>/^(Sim|Não|Gráfico \d)$/.test(c)))return '';
+ return `<div class="sheet-options">${v.choices.map((c,i)=>`<div>☐ ${String.fromCharCode(65+i)}) ${c}</div>`).join('')}</div>`;
+}
+
 function table(xs,ys,hide=[]){return {xs,ys,hide}}
 function exactFraction(value){
  if(!Number.isFinite(value))return String(value);
@@ -281,6 +343,7 @@ function getQ(kind){
  }
 }
 
+const ab=(a,b)=>`a = ${exactFraction(a)} e b = ${exactFraction(b)}`;
 function getTargetedQ(kind){
  const L=level;
  const slope=pick(L===1?[-3,-2,-1,1,2,3]:L===2?[-4,-3,-2,-1,1,2,3,4]:[-3,-2,-1.5,-1,-0.5,0.5,1,1.5,2,3]);
@@ -292,7 +355,7 @@ function getTargetedQ(kind){
  const tab=(m,b)=>table([-2,0,2,4],[-2*m+b,b,2*m+b,4*m+b]);
  const mk=(prompt,answer,steps,extra={})=>q(kind,prompt,answer,steps,{skill:kind,...extra});
  switch(kind){
- case 'const_identificar':{let v=ri(0,2);return mk(v===0?`Qual das expressões define uma função constante?`:`Uma função com gráfico horizontal é constante?`,v===0?'B':'Sim',[`Uma função constante tem a forma f(x)=b, independentemente do valor de x.`],{answerType:'choice',choices:v===0?[`f(x)=${linearText(slope)}`,`f(x)=${val}`,`f(x)=${linearText(slope)}${sg(intercept)}`]:['Sim','Não']});}
+ case 'const_identificar':{let v=ri(0,2);return mk(v===0?`Qual das expressões define uma função constante?`:`Uma função com gráfico horizontal é constante?`,v===0?`f(x)=${val}`:'Sim',[`Uma função constante tem a forma f(x)=b, independentemente do valor de x.`],{answerType:'choice',choices:v===0?[`f(x)=${linearText(slope)}`,`f(x)=${val}`,`f(x)=${linearText(slope)}${sg(intercept||2)}`]:['Sim','Não']});}
  case 'const_valor':return mk(`A função f é constante e f(${xx})=${val}. Determina f(${xx+3}).`,val,[`Numa função constante, todos os objetos têm a mesma imagem.`,`Logo, f(${xx+3})=${val}.`]);
  case 'const_grafico':return mk(`Observa o gráfico. Qual é o valor constante de f?`,intercept,[`O gráfico é uma reta horizontal de equação y=${intercept}.`],{diagram:{type:'line',a:0,b:intercept}});
  case 'const_tabela':return mk(`A tabela representa uma função constante. Determina f(${xx+5}).`,intercept,[`Todas as imagens são iguais a ${intercept}.`],{table:tab(0,intercept)});
@@ -317,7 +380,7 @@ function getTargetedQ(kind){
  return mk(`Uma função afim verifica ${math('f('+x2+')-f('+x1+')='+geoTex(y2-y1))}. Determina o declive.`,slope,[math('a=\\frac{'+geoTex(y2-y1)+'}{'+(x2-x1)+'}='+geoTex(slope))]);
  }
  case 'afim_ordenada':{let v=ri(0,3);return mk(v===0?`Qual é a ordenada na origem da função ${math(line(slope,intercept))}?`:v===1?`Observa o gráfico de uma função afim. Determina a ordenada na origem.`:v===2?`Observa a tabela da função afim. Determina a ordenada na origem.`:`Uma função afim tem declive ${exactFraction(slope)} e passa por P(${xx};${exactFraction(yy)}). Determina a ordenada na origem.`,intercept,[`Na expressão f(x)=ax+b, b=f(0).`,`Logo, b=${exactFraction(intercept)}.`],v===1?{diagram:{type:'line',a:slope,b:intercept}}:v===2?{table:tab(slope,intercept)}:{});}
- case 'afim_ambos':{let v=ri(0,2);return mk(v===0?`Observa a tabela da função afim. Determina o declive e a ordenada na origem.`:v===1?`Observa o gráfico da função afim. Determina o declive e a ordenada na origem.`:`Uma reta passa pelos pontos A(0;${intercept}) e B(${xx};${exactFraction(yy)}). Determina o declive e a ordenada na origem.`,`${exactFraction(slope)};${intercept}`,[`O declive é a=${exactFraction(slope)}.`,`A ordenada na origem é b=${intercept}.`],{answerType:'choice',choices:[...new Set([`${exactFraction(slope)};${intercept}`,`${intercept};${exactFraction(slope)}`,`${exactFraction(-slope)};${intercept}`,`${exactFraction(slope)};${intercept+2}`,`${exactFraction(slope+1)};${intercept}`])],...(v===0?{table:tab(slope,intercept)}:v===1?{diagram:{type:'line',a:slope,b:intercept}}:{})});}
+ case 'afim_ambos':{let v=ri(0,2);return mk(v===0?`Observa a tabela da função afim. Determina o declive e a ordenada na origem.`:v===1?`Observa o gráfico da função afim. Determina o declive e a ordenada na origem.`:`Uma reta passa pelos pontos A(0;${intercept}) e B(${xx};${exactFraction(yy)}). Determina o declive e a ordenada na origem.`,ab(slope,intercept),[`O declive é a=${exactFraction(slope)}.`,`A ordenada na origem é b=${intercept}.`],{answerType:'choice',choices:[...new Set([ab(slope,intercept),ab(intercept,slope),ab(-slope,intercept),ab(slope,intercept+2),ab(slope+1,intercept)])],...(v===0?{table:tab(slope,intercept)}:v===1?{diagram:{type:'line',a:slope,b:intercept}}:{})});}
  case 'afim_expressao_nova':{let v=ri(0,2);return mk(v===0?`Uma função afim tem declive ${exactFraction(slope)} e ordenada na origem ${intercept}. Determina a expressão algébrica.`:v===1?`A função afim f verifica f(0)=${intercept} e f(${xx})=${exactFraction(yy)}. Determina a expressão algébrica.`:`A função afim f tem declive ${exactFraction(slope)} e passa por P(${xx};${exactFraction(yy)}). Determina a expressão algébrica.`,slope,[`O declive é ${exactFraction(slope)} e a ordenada na origem é ${intercept}.`,`Logo, ${line(slope,intercept)}.`],{answerType:'affine',rate:slope,fixed:intercept,expressionText:line(slope,intercept)});}
  case 'afim_associar':return mk(`Observa o gráfico da função afim. Qual é a expressão algébrica correspondente?`,line(slope,intercept),[`A reta tem declive ${exactFraction(slope)} e ordenada na origem ${intercept}.`,`A expressão é ${line(slope,intercept)}.`],{diagram:{type:'line',a:slope,b:intercept},answerType:'choice',choices:[line(slope,intercept),line(-slope,intercept),line(slope,intercept+2)]});
  case 'afim_problema_novo':{let rate=pick([2,3,4,5]),fixed=pick([6,8,10,12]),hours=pick([2,3,4,5]),v=ri(0,2);return v===0?mk(`Um técnico cobra ${fixed} € de deslocação e ${rate} € por hora. Qual é o custo de ${hours} horas de trabalho?`,fixed+rate*hours,[`C(h)=${rate}h+${fixed}.`,`C(${hours})=${fixed+rate*hours} €.`]):v===1?mk(`Um serviço de entregas cobra ${fixed} € de taxa fixa e ${rate} € por quilómetro. Qual é a ordenada na origem da função custo?`,fixed,[`A ordenada na origem representa a taxa fixa: ${fixed} €.`]):mk(`Uma oficina cobra ${fixed} € de taxa fixa e ${rate} € por hora. Quanto aumenta o custo quando o tempo aumenta ${hours} horas?`,rate*hours,[`O declive é ${rate} €/h.`,`A variação é ${rate}×${hours}=${rate*hours} €.`]);}
@@ -365,17 +428,17 @@ function getQ8(kind){
   const v=ri(0,2),g={type:'line',a,b};
   if(v===0)return q(kind,`Observa o gráfico da função afim. Determina a ordenada na origem.`,b,[`A reta intersecta o eixo das ordenadas no ponto (0;${b}).`,`Logo, f(0)=${b}.`],{diagram:g,skill:'grafico_intercecao'});
   if(v===1)return q(kind,`Observa o gráfico da função afim. Determina o declive da reta.`,a,[`Ao aumentar x uma unidade, y varia ${a}.`,`O declive é ${a}.`],{diagram:g,skill:'grafico_declive'});
-  return q(kind,`Observa o gráfico da função afim. Determina a imagem do objeto ${x}.`,f(x),[`O gráfico representa ${aff(a,b)}.`,`f(${x})=${a}×(${x})${b?sg(b):''}=${f(x)}.`],{diagram:g,skill:'grafico_imagem'});
+  return q(kind,`Observa o gráfico da função afim. Determina a imagem do objeto ${x}.`,f(x),[`O gráfico representa ${aff(a,b)}.`,`f(${x})=${a}×(${x})${b?sg(b):''}=${f(x)}.`],{diagram:{...g,x},skill:'grafico_imagem'});
  }
  case 'parametros':{
-  const d=pick([-3,-2,2,3]),v=ri(0,2);
+  let d=pick([-3,-2,2,3]);if(a+d===0)d=-d;const v=ri(0,2);
   if(v===0)return q(kind,`Considera f(x)=${expr(a,b)} e g(x)=${expr(a,b+d)}. Qual é a diferença g(0)−f(0)?`,d,[`f(0)=${b} e g(0)=${b+d}.`,`A diferença é ${d}; as retas são paralelas.`],{advanced:L>1,skill:'variar_b'});
   if(v===1)return q(kind,`Considera f(x)=${expr(a,b)} e g(x)=${expr(a+d,b)}. Qual é a diferença g(2)−f(2)?`,2*d,[`O termo independente é igual; os declives diferem ${d}.`,`Em x=2, a diferença é 2×(${d})=${2*d}.`],{advanced:L>1,skill:'variar_a'});
   return q(kind,`A reta de f(x)=${expr(a,b)} é deslocada verticalmente ${Math.abs(d)} unidades ${d>0?'para cima':'para baixo'}. Qual passa a ser a ordenada na origem?`,b+d,[`A ordenada na origem inicial é ${b}.`,`A nova ordenada é ${b}${sg(d)}=${b+d}.`],{skill:'translacao_vertical'});
  }
  case 'classificar':{
   const v=ri(0,2);
-  if(v===0)return q(kind,`A função ${withFormula(a,b)} é uma função de proporcionalidade direta?`,b===0?'Sim':'Não',[`Uma função linear tem a forma f(x)=kx e passa pela origem.`,`Como f(0)=${b}, ${b===0?'é':'não é'} de proporcionalidade direta.`],{answerType:'choice',choices:['Sim','Não'],skill:'classificar_proporcao'});
+  if(v===0)return q(kind,`A função ${withFormula(a,b)} é uma função linear?`,b===0?'Sim':'Não',[`Uma função linear tem a forma f(x)=kx e passa pela origem.`,`Como f(0)=${b}, ${b===0?'é':'não é'} linear.`],{answerType:'choice',choices:['Sim','Não'],skill:'classificar_proporcao'});
   if(v===1)return q(kind,`A função constante f(x)=${b||3} é um caso particular de função afim?`,'Sim',[`Uma função afim tem a forma f(x)=ax+b.`,`Para a=0, obtém-se uma função constante.`],{answerType:'choice',choices:['Sim','Não'],skill:'classificar_constante'});
   return q(kind,`Uma função afim com declive ${a} é ${a>0?'crescente':'decrescente'}?`,'Sim',[`O declive é ${a}.`,`Um declive ${a>0?'positivo':'negativo'} corresponde a uma função ${a>0?'crescente':'decrescente'}.`],{answerType:'choice',choices:['Sim','Não'],skill:'classificar_monotonia'});
  }
@@ -395,7 +458,7 @@ function getQ8(kind){
  case 'inverter':{
   const y=f(x),v=ri(0,1);
   if(v===0)return q(kind,`Na função ${withFormula(a,b)}, determina o objeto cuja imagem é ${y}.`,x,[`Resolver ${a}x${b?sg(b):''}=${y}.`,`x=(${y}−(${b}))/(${a})=${x}.`],{advanced:L>1,skill:'inverter_afim'});
-  const r=pick([2,3,4,5]),fix=pick([2,3,4,6]);return q(kind,`Um serviço tem preço p(h)=${r}h+${fix} euros. Quantas horas correspondem a ${fix+3*r} €?`,3,[`Resolver ${r}h+${fix}=${fix+3*r}.`,`h=3 horas.`],{skill:'inverter_contexto'});
+  const r=pick([2,3,4,5]),fix=pick([2,3,4,6]),n=ri(2,8);return q(kind,`Um serviço tem preço p(h)=${r}h+${fix} euros. Quantas horas correspondem a ${fix+n*r} €?`,n,[`Resolver ${r}h+${fix}=${fix+n*r}.`,`h=${n} horas.`],{skill:'inverter_contexto'});
  }
  case 'justificar_afim':{
   const v=ri(0,2),fix=pick([2,3,5,7]),r=pick([2,3,4]);
@@ -405,7 +468,7 @@ function getQ8(kind){
  }
  case 'erro_afim':{
   const wrong=a*x-b,correct=f(x),v=ri(0,1);
-  if(v===0 && b!==0)return q(kind,`Um aluno calculou f(${x})=${wrong} para f(x)=${expr(a,b)}, trocando o sinal do termo independente. Determina o valor correto.`,correct,[`É necessário adicionar ${b}, e não ${-b}.`,`f(${x})=${a}×(${x})${sg(b)}=${correct}.`],{skill:'erro_sinal'});
+  if(b!==0&&(v===0||a===b))return q(kind,`Um aluno calculou f(${x})=${wrong} para f(x)=${expr(a,b)}, trocando o sinal do termo independente. Determina o valor correto.`,correct,[`É necessário adicionar ${b}, e não ${-b}.`,`f(${x})=${a}×(${x})${sg(b)}=${correct}.`],{skill:'erro_sinal'});
   return q(kind,`Um aluno afirma que f(x)=${expr(a,b)} tem declive ${b} e ordenada na origem ${a}. Qual é o declive correto?`,a,[`Em f(x)=ax+b, o declive é o coeficiente de x.`,`Logo, o declive é ${a}.`],{skill:'erro_parametros'});
  }
  case 'triangulo_afim':{
@@ -502,7 +565,7 @@ function validQuestion(item,lvl){
  if(lvl===3 && item.kind==='dominio')return false;
  return true;
 }
-function generateOne(kind){for(let i=0;i<100;i++){const item=getQ8(kind);if(validQuestion(item,level)){item.prompt=displayFractions(item.prompt);return item;}}throw Error('Não foi possível gerar uma questão válida: '+kind)}
+function generateOne(kind){for(let i=0;i<100;i++){const item=getQ8(kind);if(validQuestion(item,level)){tidy(item);item.prompt=displayFractions(item.prompt);if(item.choices){const m=c=>/^f\(x\)=/.test(c)?math(c):c;item.choices=item.choices.map(m);item.answer=m(item.answer)}return item;}}throw Error('Não foi possível gerar uma questão válida: '+kind)}
 function batch(n){
  const filtered=eligible().filter(k=>level===3||!k.startsWith('triangulo_')),kinds=filtered.length?filtered:['intersecao_afim'],out=[],seen=new Set(),counts={};
  for(let i=0;i<n;i++){
@@ -615,14 +678,7 @@ function graphSvg(g){
   g.xs.forEach((v,i)=>{let y=45+i*75;s+=`<text x="130" y="${y+5}" font-size="18" text-anchor="middle">${v}</text><path d="M155,${y} Q255,${y} 370,${yy(g.ys[i])}" fill="none" stroke="#34435b" stroke-width="1.7"/><path d="M363,${yy(g.ys[i])-4} L370,${yy(g.ys[i])} L362,${yy(g.ys[i])+4}" fill="none" stroke="#34435b"/>`});
   uniq.forEach(v=>s+=`<text x="400" y="${yy(v)+5}" font-size="18" text-anchor="middle">${v}</text>`);return s+'</svg>';
  }
- let a=g.a,b=g.b,s=`<svg class="graph" viewBox="0 0 ${width} ${height}" role="img" aria-label="Referencial cartesiano com gráfico de função">`;
- for(let i=-10;i<=10;i++)s+=`<line x1="${cx+i*scale}" y1="12" x2="${cx+i*scale}" y2="290" stroke="#e8edf5"/>`;
- for(let i=-10;i<=10;i++)s+=`<line x1="15" y1="${cy-i*scale}" x2="505" y2="${cy-i*scale}" stroke="#e8edf5"/>`;
- s+=`<line x1="15" y1="${cy}" x2="505" y2="${cy}" stroke="#475569" stroke-width="1.6"/><line x1="${cx}" y1="12" x2="${cx}" y2="290" stroke="#475569" stroke-width="1.6"/><text x="495" y="${cy-8}">x</text><text x="${cx+7}" y="23">y</text>`;
- for(let i=-8;i<=8;i+=2){if(i)s+=`<text x="${cx+i*scale}" y="${cy+17}" text-anchor="middle" font-size="10">${i}</text>`}
- for(let i=-1;i<=9;i+=2){if(i)s+=`<text x="${cx-8}" y="${cy-i*scale+4}" text-anchor="end" font-size="10">${i}</text>`}
- s+=`<defs><clipPath id="plotClip"><rect x="15" y="12" width="490" height="278"/></clipPath></defs><g clip-path="url(#plotClip)"><line x1="15" y1="${cy-(a*((15-cx)/scale)+b)*scale}" x2="505" y2="${cy-(a*((505-cx)/scale)+b)*scale}" stroke="#315ee7" stroke-width="3"/></g></svg>`;
- return s;
+ return lineGraph(g);
 }
 function tableHtml(t,print=false){return `<table class="function-table"><tr><th>${math("x")}</th>${t.xs.map(v=>`<td>${exactMath(v)}</td>`).join('')}</tr><tr><th>${math("f(x)")}</th>${t.ys.map((v,i)=>`<td class="${t.hide?.includes(i)?'missing':''}">${t.hide?.includes(i)?(print?'________':'?'):exactMath(v)}</td>`).join('')}</tr></table>`}
 function visual(item,print=false){return (item.diagram?graphSvg(item.diagram):'')+(item.table?tableHtml(item.table,print):'')}
@@ -663,9 +719,9 @@ function typeset(el){
 }
 function inputHtml(item,id){if(item.answerType==='choice')return `<div class="options">${item.choices.map((v,i)=>`<label class="test-choice"><input type="radio" name="${id}" value="${v}" class="visually-hidden"><span class="letter">${String.fromCharCode(65+i)}</span><span>${v}</span></label>`).join('')}</div>`;return `<label for="${id}">${['expression','affine'].includes(item.answerType)?'Expressão algébrica:':'Resposta numérica:'} <input id="${id}" type="text" autocomplete="off" placeholder="${['expression','affine'].includes(item.answerType)?'Ex.: f(x)=3x+5':'Escreve a resposta'}"></label>`}
 function response(item,id){if(item.answerType==='choice')return document.querySelector(`input[name="${id}"]:checked`)?.value||'';return $('#'+id)?.value?.trim()||''}
-function parseExpression(v){let s=v.toLowerCase().replace(/\s/g,'').replace(/,/g,'.').replace(/−/g,'-');s=s.replace(/^(?:f\(x\)|p\(x\))=/,'').replace(/^y=/,'').replace(/\\frac\{(-?\d+)\}\{(\d+)\}x$/,'$1/$2x');if(!s.endsWith('x'))return NaN;s=s.slice(0,-1);if(s===''||s==='+')return 1;if(s==='-')return -1;if(s.includes('/')){let [a,b]=s.split('/').map(Number);return b? a/b:NaN}return Number(s)}
+function parseExpression(v){let s=cleanInput(v).replace(/,/g,'.');s=s.replace(/^(?:f\(x\)|p\(x\))=/,'').replace(/^y=/,'').replace(/\\frac\{(-?\d+)\}\{(\d+)\}x$/,'$1/$2x');if(!s.endsWith('x'))return NaN;s=s.slice(0,-1);if(s===''||s==='+')return 1;if(s==='-')return -1;if(s.includes('/')){let [a,b]=s.split('/').map(Number);return b? a/b:NaN}return Number(s)}
 function parseAffineAnswer(raw){
- let t=String(raw).toLowerCase().replace(/\s/g,'').replace(/,/g,'.').replace(/−/g,'-').replace(/^(?:f\(x\)|g\(x\)|p\(h\)|y)=/,'');
+ let t=cleanInput(raw).replace(/,/g,'.');
  t=t.replace(/\*/g,'');
  const parts=t.match(/[+-]?[^+-]+/g)||[];let a=0,b=0,seenX=false;
  for(const part of parts){if(part.includes('x')||part.includes('h')){
@@ -686,7 +742,7 @@ function polishMathSpacing(html){return displayFractions(html).replace(/(\\\))(?
 function familyLabel(k){if(k.startsWith('triangulo_')||/trapezio|paralelogramo|regiao|quadrilatero/.test(k))return 'Geometria com funções';return ({afim_declive:'Declive de uma reta',afim_ordenada:'Ordenada na origem',afim_ambos:'Declive e ordenada na origem',linear_coeficiente:'Constante de proporcionalidade'})[k]||(k.startsWith('afim_')?'Função afim':k.startsWith('linear_')?'Função linear':k.startsWith('const_')?'Função constante':'Funções');}
 function nextQ(){current=batch(1)[0];$('#qtag').textContent='Treino · '+levels[level];$('#familytag').textContent=familyLabel(current.kind)+(current.extra?' · Aprofundamento':'');$('#question').innerHTML=polishMathSpacing(current.prompt);$('#graphbox').innerHTML=visual(current);$('#response').innerHTML=inputHtml(current,'ans');$('#feedback').className='hidden feedback';$('#feedback').innerHTML='';typeset($('#train'))}
 function showSolution(){let e=$('#feedback');e.className='feedback';e.innerHTML='<span>Resolução</span><ol>'+current.steps.map(x=>'<li>'+formatSolutionStep(x)+'</li>').join('')+'</ol>';typeset(e)}
-$('#check').onclick=()=>{let v=response(current,'ans'),ok=correct(current,v),e=$('#feedback');e.className='feedback'+(ok?'':' bad');e.textContent=ok?'Correto! Muito bem.':'Ainda não está correto. Revê o raciocínio ou consulta a resolução.'};
+$('#check').onclick=()=>{let v=response(current,'ans'),ok=correct(current,v),e=$('#feedback');e.className='feedback'+(ok?'':' bad');e.textContent=ok?'Correto! Muito bem.':'Ainda não está correto. '+(hintFor(current,v)||'Revê o raciocínio ou consulta a resolução.')};
 $('#solution').onclick=showSolution;$('#next').onclick=nextQ;
 $$('#levels .choice').forEach(b=>b.onclick=()=>{level=+b.dataset.level;$$('#levels .choice').forEach(x=>x.classList.toggle('active',x===b));$('#extra').disabled=level!==3;if(level!==3)$('#extra').checked=false;nextQ()});
 $$('#families .choice').forEach(b=>b.onclick=()=>{mode=b.dataset.family;trainSkill='todas';updateSkills('#trainskill',mode);$$('#families .choice').forEach(x=>x.classList.toggle('active',x===b));nextQ()});
@@ -836,7 +892,7 @@ function formatSolutionStep(step){
 
 function renderWorksheet(){
  let grouped=$('#sheetorder').value==='group',last='';
- let sections=sheet.map((v,i)=>{let heading=grouped&&v.group!==last?`<div class="section-title">${v.group}</div>`:'';last=v.group;return `${heading}<div class="item"><span class="itemnum">${i+1}.</span>${polishMathSpacing(v.prompt)}${visual(v,true)}<div class="blank"></div></div>`}).join('');
+ let sections=sheet.map((v,i)=>{let heading=grouped&&v.group!==last?`<div class="section-title">${v.group}</div>`:'';last=v.group;return `${heading}<div class="item"><span class="itemnum">${i+1}.</span>${polishMathSpacing(v.prompt)}${visual(v,true)}${sheetOptions(v)}<div class="blank"></div></div>`}).join('');
  let solutions=`<div class="sheet-solutions ${showSheetSolutions?'':'hidden-print'}"><h2>Soluções</h2>${sheet.map((v,i)=>`<div class="solution-item"><p>${i+1}. ${v.answerType==='affine'?math(v.expressionText):v.answerType==='expression'?math((v.kind==='contexto'?'p':'f')+'(x)='+linearText(v.answer)):typeof v.answer==='number'?exactMath(v.answer):v.answer}</p><ol>${v.steps.map(step=>`<li>${formatSolutionStep(step)}</li>`).join('')}</ol></div>`).join('')}</div>`;
  $('#worksheet').innerHTML=`<header><h2>Ficha de trabalho — Funções</h2><p>8.º ano · ${levels[+$('#sheetlevel').value]}</p></header><div class="meta"><span>Nome: __________________________</span><span>Turma: ______</span><span>Data: ____ / ____ / ______</span></div>${sections}${solutions}<footer>© 2026 — Nuno Araújo · MathLab 7–9</footer>`;
  typeset($('#worksheet'));
@@ -869,7 +925,7 @@ function renderTest(){
   $('#errornext').onclick=()=>{ti++;if(ti>=errorPractice.length)testState='result';renderTest()};typeset($('#testarea'));return;
  }
  let v=test[ti],answered=answers.filter(x=>String(x||'').trim()).length;
- $('#testarea').innerHTML=`<div class="test-head"><span class="pill">8.º ano · ${levels[testLevel]} · ${testMode==='misto'?'Todos os conteúdos':testMode==='conceitos'?'Conceitos e Cálculo':'Gráficos e Aplicações'}</span><span>Questão ${ti+1} de 10</span></div><div class="progress"><div style="width:${(ti+1)*10}%"></div></div><div class="test-body"><p class="statement">${polishMathSpacing(v.prompt)}</p>${visual(v)}${inputHtml(v,'testans')}</div><div class="test-nav">${test.map((x,i)=>`<button class="${i===ti?'active':''} ${answers[i]?'answered':''}" data-jump="${i}" aria-label="Ir para a questão ${i+1}">${i+1}</button>`).join('')}</div><div class="test-actions"><button id="testprev" ${ti===0?'disabled':''}>Anterior</button><button id="testnext" ${ti===9?'disabled':''}>Seguinte</button><button class="primary" id="testfinish">Terminar teste</button></div>`;
+ $('#testarea').innerHTML=`<div class="test-head"><span class="pill">8.º ano · ${levels[testLevel]} · ${testMode==='misto'?'Todos os conteúdos':testMode==='constante'?'Função constante':testMode==='linear'?'Função linear':'Função afim'}</span><span>Questão ${ti+1} de 10</span></div><div class="progress"><div style="width:${(ti+1)*10}%"></div></div><div class="test-body"><p class="statement">${polishMathSpacing(v.prompt)}</p>${visual(v)}${inputHtml(v,'testans')}</div><div class="test-nav">${test.map((x,i)=>`<button class="${i===ti?'active':''} ${answers[i]?'answered':''}" data-jump="${i}" aria-label="Ir para a questão ${i+1}">${i+1}</button>`).join('')}</div><div class="test-actions"><button id="testprev" ${ti===0?'disabled':''}>Anterior</button><button id="testnext" ${ti===9?'disabled':''}>Seguinte</button><button class="primary" id="testfinish">Terminar teste</button></div>`;
  if(v.answerType==='choice'){let selected=answers[ti]||'';$$('#testarea input[name=testans]').forEach(el=>{el.checked=el.value===selected;el.closest('label').classList.toggle('selected',el.checked);el.onchange=()=>{$$('#testarea input[name=testans]').forEach(x=>x.closest('label').classList.toggle('selected',x.checked))}})}
  else $('#testans').value=answers[ti]||'';
  const save=()=>{answers[ti]=response(v,'testans')};
