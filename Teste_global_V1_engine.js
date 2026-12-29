@@ -63,14 +63,13 @@ function status(i){const q=S.qs[i],a=S.ans[i];
  if(a===undefined||a==='')return 'blank';if(typedOk(q,a))return 'ok';
  if(S.self[i]==='ok')return 'ok';if(S.self[i]==='bad')return 'bad';return 'pend'}
 function score(){let t=0,pend=0,ok=0,bad=0,blank=0;S.qs.forEach((q,i)=>{const s=status(i);if(s==='ok'){t+=S.b.slots[i].marks;ok++}else if(s==='pend')pend++;else if(s==='bad')bad++;else blank++});return {t,pend,ok,bad,blank}}
-function level(p){return p>=90?5:p>=70?4:p>=50?3:p>=20?2:1}
 function corr(q){const r=rc(q.modId);if(q.inputKind==='choice'&&q.mc){const j=q.mcOrder.indexOf(q.mc.correct);return `${letters[j]}) ${r.optHtml(q,q.mc.options[q.mc.correct])}`}return r.ansHtml(q)}
 function submit(auto){if(!S.running)return;
  if(!auto){const un=S.qs.length-answered();if(un>0&&!confirm(`Tens ${un} exercício${un>1?'s':''} sem resposta. Queres mesmo entregar?`))return}
  S.running=false;clearInterval(S.timer);S.spent=Math.round((Date.now()-S.t0)/1000);S.auto=!!auto;
  $('#testScreen').classList.add('hidden');$('#resScreen').classList.remove('hidden');renderRes();window.scrollTo(0,0)}
 function renderRes(){const sc=score(),p=sc.t;
- $('#resHead').innerHTML=`${S.auto?'<p class="warn">O tempo terminou e o teste foi entregue automaticamente.</p>':''}<div class="big">${p} / 100</div><div><span class="lvl">Nível indicativo ${level(p)}</span></div><div class="bd"><span>✓ ${sc.ok} certas</span><span>✗ ${sc.bad} erradas</span><span>— ${sc.blank} em branco</span>${sc.pend?`<span>? ${sc.pend} por avaliar</span>`:''}<span>⏱ ${fmt(S.spent)}${S.limit?` de ${fmt(S.limit)}`:''}</span></div>${sc.pend?'<p class="muted">Nos exercícios «por avaliar», compara a tua resposta com a solução e indica se acertaste: a nota atualiza-se.</p>':''}`;
+ $('#resHead').innerHTML=`${S.auto?'<p class="warn">O tempo terminou e o teste foi entregue automaticamente.</p>':''}<div class="big">${p} / 100</div><div><span class="lvl">${p}%</span></div><div class="bd"><span>✓ ${sc.ok} certas</span><span>✗ ${sc.bad} erradas</span><span>— ${sc.blank} em branco</span>${sc.pend?`<span>? ${sc.pend} por avaliar</span>`:''}<span>⏱ ${fmt(S.spent)}${S.limit?` de ${fmt(S.limit)}`:''}</span></div>${sc.pend?'<p class="muted">Nos exercícios «por avaliar», compara a tua resposta com a solução e indica se acertaste: a nota atualiza-se.</p>':''}`;
  $('#resTools').innerHTML=`<div class="resFilter">${[['all','Todos'],['bad','Só os que falhei'],['ok','Certos']].map(([k,l])=>`<button data-f="${k}" class="${S.filter===k?'primary':''}">${l}</button>`).join('')}</div><button id="rNew">Novo teste (mesmos temas)</button><button id="rBack">← Alterar pedido</button><button class="primary" id="rPrint">Imprimir resultado</button>`;
  $$('#resTools [data-f]').forEach(b=>b.onclick=()=>{S.filter=b.dataset.f;renderRes()});
  $('#rNew').onclick=start;$('#rBack').onclick=()=>{$('#resScreen').classList.add('hidden');$('#cfgScreen').classList.remove('hidden');window.scrollTo(0,0)};$('#rPrint').onclick=()=>window.print();
