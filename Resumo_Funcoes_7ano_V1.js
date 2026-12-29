@@ -39,7 +39,7 @@ const cards=[
  dyn:dy(['dominio','contradominio'])},
 {id:'imagem',ic:'🎯',t:'Imagens e objetos',short:'Imagens e objetos',
  key:T`A <b>imagem</b> do objeto \(a\) é \(f(a)\): substitui \(x\) por \(a\). Para achar o <b>objeto</b> cuja imagem é \(b\), resolve a equação \(f(x)=b\).`,
- formula:H.formula(T`imagem de \(a\): \(f(a)\)\qquad objeto com imagem \(b\): \(f(x)=b\)`),
+ formula:H.formula(T`imagem de \(a\): \(f(a)\)&emsp;objeto com imagem \(b\): \(f(x)=b\)`),
  ex:H.ex(T`Seja \(f(x)=3x-2\). Determina a imagem de \(4\) e o objeto cuja imagem é \(7\).`,[T`\(f(4)=3\times4-2=10\)`,T`\(3x-2=7\;\Leftrightarrow\;3x=9\;\Leftrightarrow\;x=3\)`],T`A imagem de \(4\) é \(10\); o objeto é \(3\).`),
  warn:T`\(f(4)=10\) quer dizer que \(4\) é o <b>objeto</b> e \(10\) é a <b>imagem</b>. Não os troques.`,
  dyn:dy(['imagem','objeto','expressao_imagem','expressao_objeto','imagem_diagrama'])},

@@ -23,7 +23,7 @@ const two=(a,b,c)=>`<div style="display:flex;gap:8px;justify-content:center;flex
 const cards=[
 {id:'recorda',ic:'↩️',t:'Recordar: função e proporcionalidade direta (7.º ano)',short:'Recordar o 7.º ano',
  key:T`Uma função faz corresponder a cada <b>objeto</b> uma só <b>imagem</b>. A proporcionalidade direta é \(f(x)=kx\), com gráfico numa reta que passa na origem. Se precisares, abre a página «Funções do 7.º ano».`,
- formula:H.formula(T`\(f(a)\) = imagem de \(a\)\qquad objeto com imagem \(b\): \(f(x)=b\)`),
+ formula:H.formula(T`\(f(a)\) = imagem de \(a\)&emsp;objeto com imagem \(b\): \(f(x)=b\)`),
  warn:T`Num ponto \((x;y)\) do gráfico, \(x\) é o objeto e \(y\) é a imagem.`},
 {id:'cons',ic:'➖',t:'Função constante',short:'Função constante',
  key:T`\(f(x)=b\): <b>todos os objetos têm a mesma imagem</b>. O gráfico é uma <b>reta horizontal</b> (paralela ao eixo \(Ox\)) que passa em \((0;b)\).`,
@@ -60,7 +60,7 @@ const cards=[
  dyn:dy(['afim_pontos','afim_expressao_nova','afim_tabela','linear_expressao','afim_grafico'])},
 {id:'rel',ic:'⚔️',t:'Retas paralelas e interseção de retas',short:'Paralelas e interseção',
  key:T`Duas retas não verticais são <b>paralelas</b> se e só se têm o <b>mesmo declive</b>. As coordenadas do ponto onde se <b>intersetam</b> obtêm-se resolvendo \(f(x)=g(x)\) e calculando depois a imagem.`,
- formula:H.formula(T`paralelas: \(a_f=a_g\)\qquad interseção: \(f(x)=g(x)\)`),
+ formula:H.formula(T`paralelas: \(a_f=a_g\)&emsp;interseção: \(f(x)=g(x)\)`),
  fig:H.fig(pPar,T`\(r\) e \(s\) são paralelas (declive \(-2\)); \(t\) interseta \(r\) em \(P\).`),
  ex:H.ex(T`As retas \(f(x)=-3x+3\) e \(g(x)=-x+5\) intersetam-se em \(P\). Determina \(P\).`,[T`\(-3x+3=-x+5\;\Leftrightarrow\;-2x=2\;\Leftrightarrow\;x=-1\)`,T`\(f(-1)=-3\times(-1)+3=6\)`],T`\(P=(-1;6)\)`),
  warn:T`Retas paralelas têm o mesmo declive, mas <b>ordenadas na origem diferentes</b>; se também forem iguais, as retas são coincidentes.`,

@@ -267,11 +267,11 @@ function qPopAmostra(level){const N=pick([240,300,450,600,800,1200]),n=pick([30,
 const CRIT=[
  {y:[7,8,9],q:'Um gráfico de barras tem o eixo vertical a começar em 50 em vez de 0, o que faz diferenças pequenas parecerem enormes. Qual é o problema?',a:'A escala truncada exagera as diferenças',w:['Os dados estão errados','O gráfico devia ser circular','Faltam as cores']},
  {y:[7,8,9],q:'Que tipo de gráfico é mais adequado para mostrar a evolução da temperatura ao longo dos meses de um ano?',a:'Gráfico de linhas',w:['Gráfico circular','Pictograma','Diagrama de caule-e-folhas']},
- {y:[7,8,9],q:'Que tipo de gráfico é mais adequado para comparar o número de alunos que preferem cada desporto?',a:'Gráfico de barras',w:['Gráfico de linhas','Histograma','Diagrama de extremos e quartis']},
+ {y:[7,8,9],q:'Que tipo de gráfico é mais adequado para comparar o número de alunos que preferem cada desporto?',a:'Gráfico de barras',w:['Gráfico de linhas','Gráfico circular','Pictograma']},
  {y:[7,8,9],q:'Num gráfico, o título não indica o que está a ser medido e os eixos não têm legendas. Qual é a consequência?',a:'Não é possível interpretar corretamente os dados',w:['O gráfico fica mais rigoroso','Os valores ficam mais pequenos','A média muda']},
- {y:[8,9],q:'Que representação resume cinco valores (mínimo, Q₁, mediana, Q₃ e máximo) de um conjunto de dados?',a:'Diagrama de extremos e quartis',w:['Gráfico de barras','Gráfico de linhas','Pictograma']},
+ {y:[8],q:'Que representação resume cinco valores (mínimo, Q₁, mediana, Q₃ e máximo) de um conjunto de dados?',a:'Diagrama de extremos e quartis',w:['Gráfico de barras','Gráfico de linhas','Pictograma']},
  {y:[9],q:'Que representação é a mais adequada para dados contínuos agrupados em classes?',a:'Histograma',w:['Gráfico de barras com espaços','Gráfico de linhas','Diagrama de Venn']},
- {y:[8,9],q:'Dois diagramas de extremos e quartis paralelos mostram que a caixa da turma B é mais comprida do que a da turma A. O que indica?',a:'Maior amplitude interquartil na turma B',w:['Maior mediana na turma B','Mais alunos na turma B','Média mais alta na turma B']},
+ {y:[8],q:'Dois diagramas de extremos e quartis paralelos mostram que a caixa da turma B é mais comprida do que a da turma A. O que indica?',a:'Maior amplitude interquartil na turma B',w:['Maior mediana na turma B','Mais alunos na turma B','Média mais alta na turma B']},
  {y:[7,8,9],q:'Um jornal conclui que “os jovens preferem futebol” ouvindo apenas 5 amigos do repórter. Que crítica se pode fazer?',a:'A amostra é pequena e pouco representativa',w:['A população é demasiado pequena','A amostra é demasiado grande','Os dados são qualitativos']}];
 function qCritGraf(level){const it=pick(CRIT.filter(c=>c.y.includes(CURYEAR)));return choiceQ({level,training:'concepts',family:'critgraf',familyLabel:'Análise crítica de gráficos',prompt:it.q,answer:`\\text{${it.a}}`,answerText:it.a,steps:[{t:'Resposta',m:[],text:it.a+'.'}],helps:['Pensa no tipo de dados e no que o gráfico pretende mostrar.'],mc:chooseText(it.a,it.w),tf:null,meta:{kind:'crit'}})}
 const TFB=[
@@ -282,10 +282,10 @@ const TFB=[
  [[7,8,9],'A moda é o valor que ocorre mais vezes, pode existir mais do que uma.',true,'Um conjunto pode ser bimodal.'],
  [[7,8,9],'A altura de uma pessoa é uma variável quantitativa discreta.',false,'A altura resulta de uma medição: é contínua.'],
  [[7,8,9],'A cor dos olhos é uma variável qualitativa.',true,'Os valores são categorias.'],
- [[8,9],'Entre Q₁ e Q₃ está, aproximadamente, 50 % dos dados.',true,'Cada quarto dos dados fica entre quartis consecutivos.'],
- [[8,9],'O segundo quartil coincide com a média.',false,'Q₂ coincide com a mediana, não com a média.'],
- [[8,9],'A amplitude interquartil é Q₃ + Q₁.',false,'AIQ = Q₃ − Q₁.'],
- [[8,9],'Num diagrama de extremos e quartis, a caixa vai de Q₁ a Q₃.',true,'A caixa tem comprimento igual à amplitude interquartil.'],
+ [[8],'Entre Q₁ e Q₃ estão, aproximadamente, 50 % dos dados.',true,'Cada quarto dos dados fica entre quartis consecutivos.'],
+ [[8],'O segundo quartil coincide com a média.',false,'Q₂ coincide com a mediana, não com a média.'],
+ [[8],'A amplitude interquartil é Q₃ + Q₁.',false,'AIQ = Q₃ − Q₁.'],
+ [[8],'Num diagrama de extremos e quartis, a caixa vai de Q₁ a Q₃.',true,'A caixa tem comprimento igual à amplitude interquartil.'],
  [[7,8,9],'A probabilidade de um acontecimento pode ser igual a 1,2.',false,'Uma probabilidade está sempre entre 0 e 1.'],
  [[7,8,9],'A probabilidade de um acontecimento impossível é 0.',true,'Nunca ocorre.'],
  [[7,8,9],'A soma das probabilidades de todos os resultados possíveis é 1.',true,'Algum resultado tem de ocorrer: probabilidade total 1 (100 %).'],
@@ -296,7 +296,7 @@ const TFB=[
  [[9],'Na regra de Laplace, os casos possíveis têm de ser equiprováveis.',true,'A regra só se aplica se todos os resultados tiverem a mesma probabilidade.']];
 function qTF(level){const [,s,t,e]=pick(TFB.filter(x=>x[0].includes(CURYEAR)));return choiceQ({level,training:'concepts',family:'tf',familyLabel:'Verdadeiro ou falso',prompt:'Indica se a afirmação é verdadeira ou falsa.',statementHtml:s,answer:t?'\\text{Verdadeira}':'\\text{Falsa}',answerText:t?'Verdadeira':'Falsa',steps:[{t:t?'Afirmação verdadeira':'Afirmação falsa',m:[],text:e}],helps:['Recorda as definições.'],mc:{options:['Verdadeira','Falsa'],correct:t?0:1,short:true},tf:{prompt:'A afirmação seguinte é verdadeira.',truth:t,explain:e,static:true,statement:s},meta:{kind:'tf'}})}
 function qError(level){
-  const kinds=['mean','median','range','mode'].concat(CURYEAR>=8?['aiq']:[]).concat(['prob']);const kind=pick(kinds);let stmt,diag,wr,steps,meta={kind:'err-'+kind};
+  const kinds=['mean','median','range','mode'].concat(CURYEAR===8?['aiq']:[]).concat(['prob']);const kind=pick(kinds);let stmt,diag,wr,steps,meta={kind:'err-'+kind};
   if(kind==='mean'){const a=dataset(5,4,18,{meanInt:1}),s=sum(a),m=s/5;stmt=`\\text{Dados: }${texList(a)}\\qquad \\bar{x}=\\frac{${s}}{${a.length+1}}`;diag=`A soma ${s} deve ser dividida por n = ${a.length} (número de dados), e não por ${a.length+1}: a média é ${fmt(m)}.`;wr=['A soma devia ser dividida por 2.','Devia calcular-se a mediana em vez da média.','Não há erro.'];steps=[{t:'Dividir pelo número de dados',m:[`\\bar x=\\frac{${s}}{${a.length}}=${fmtTex(m)}`]}];meta.data=a}
   else if(kind==='median'){const a=dataset(7,5,19,{distinct:1}),s=sorted(a);stmt=`\\text{Dados: }${texList(a)}\\qquad \\text{Mediana}=${fmtTex(a[3])}`;diag=`Antes de escolher o valor central é preciso ordenar os dados. Ordenados: ${list(s)}; a mediana é ${fmt(s[3])}.`;wr=['A mediana é a média dos dados.','A mediana é o valor que mais se repete.','Não há erro.'];steps=[{t:'Ordenar e escolher o valor central',m:[texList(s),`\\text{Mediana}=${fmtTex(s[3])}`]}];if(s[3]===a[3])return qError(level);meta.data=a}
   else if(kind==='range'){const a=dataset(6,3,19,{span:6});stmt=`\\text{Dados: }${texList(a)}\\qquad \\text{Amplitude}=${fmtTex(Math.max(...a))}+${fmtTex(Math.min(...a))}=${fmtTex(Math.max(...a)+Math.min(...a))}`;diag=`A amplitude é a diferença: ${fmt(Math.max(...a))} − ${fmt(Math.min(...a))} = ${fmt(Math.max(...a)-Math.min(...a))}.`;wr=['A amplitude é o valor central.','A amplitude é a soma de todos os dados.','Não há erro.'];steps=[{t:'Amplitude = máximo − mínimo',m:[`${fmtTex(Math.max(...a))}-${fmtTex(Math.min(...a))}=${fmtTex(Math.max(...a)-Math.min(...a))}`]}];meta.data=a}
@@ -415,7 +415,7 @@ function labFigP(pts,pT,nmax){const W=420,H=230,L=40,R=14,T=16,B=34,iw=W-L-R,ih=
 /* ═════════ REGISTO ═════════ */
 const FAM={ /* id: [gerador, anos, grupo] */
  vartype:[qVarType,[7,8,9],'data'],freq:[qFreq,[7,8,9],'data'],relfreq:[qRelFreq,[7,8,9],'data'],bar:[qBar,[7,8,9],'data'],line:[qLine,[7],'data'],classes:[qClasses,[7,8,9],'data'],hist:[qHist,[9],'data'],
- mean:[qMean,[7,8,9],'measures'],mode:[qMode,[7,8,9],'measures'],median:[qMedian,[7,8,9],'measures'],range:[qRange,[7,8,9],'measures'],meanfreq:[qMeanFreq,[8,9],'measures'],quart:[qQuart,[8,9],'measures'],aiq:[qAIQ,[8,9],'measures'],box:[qBox,[8,9],'measures'],boxcmp:[qBoxCmp,[9],'measures'],
+ mean:[qMean,[7,8,9],'measures'],mode:[qMode,[7,8,9],'measures'],median:[qMedian,[7,8,9],'measures'],range:[qRange,[7,8,9],'measures'],meanfreq:[qMeanFreq,[8,9],'measures'],quart:[qQuart,[8],'measures'],aiq:[qAIQ,[8],'measures'],box:[qBox,[8],'measures'],boxcmp:[qBoxCmp,[8],'measures'],
  pdie:[qPdie,[7,8,9],'prob'],pmodel:[qPmodel,[7,8,9],'prob'],pmiss:[qPmiss,[7,8,9],'prob'],purn:[qPurn,[8,9],'prob'],pcompl:[qPcompl,[8,9],'prob'],ptable:[qPtable,[8,9],'prob'],ptree:[qPtree,[8,9],'prob'],venn:[qVenn,[8,9],'prob'],pfreq:[qPfreq,[8,9],'prob'],ptype:[qPtype,[8,9],'prob'],pdisj:[qPdisj,[9],'prob'],plap:[qPlap,[9],'prob'],
  popamostra:[qPopAmostra,[7,8,9],'concepts'],critgraf:[qCritGraf,[7,8,9],'concepts'],tf:[qTF,[7,8,9],'concepts'],errors:[qError,[7,8,9],'concepts'],meanmiss:[qMeanMiss,[7,8,9],'concepts'],outlier:[qOutlier,[7,8,9],'concepts']};
 const familyGenerators={};Object.keys(FAM).forEach(k=>familyGenerators[k]=FAM[k][0]);
