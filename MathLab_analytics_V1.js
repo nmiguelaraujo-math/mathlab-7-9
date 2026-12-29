@@ -23,7 +23,8 @@
   [/Resumo deste tema/i,'resumo-abrir'],
   [/Teoria deste tema/i,'resumo-teoria-do-exercicio'],
   [/^Gerar ficha/i,'ficha-gerada'],
-  [/^(Come[çc]ar|Iniciar) teste/i,'teste-iniciado']
+  [/^(Come[çc]ar|Iniciar) teste/i,'teste-iniciado'],
+  [/^Entregar/i,'teste-entregue']
  ];
  document.addEventListener('click',ev=>{
   try{
@@ -32,6 +33,7 @@
    if(mod==='index'){
     if(el.classList.contains('year-tab')){send('ano-'+el.dataset.year,'Ano '+el.dataset.year+'.º');return}
     if(el.classList.contains('practice')){const h=slug((el.getAttribute('href')||'').split('/').pop().replace(/\.html?$/i,''));send('tema/'+h,'Tema '+h);return}
+    if(el.id==='testLink2'){send('teste-global','Teste global (a partir do índice)');return}
     if(el.classList.contains('globalBanner')){send('ficha-global','Ficha global (a partir do índice)');return}
     if(el.classList.contains('btn-main')){send('comecar-agora','Começar agora');return}
     if(el.classList.contains('back-years')){send('mudar-ano','Mudar de ano');return}

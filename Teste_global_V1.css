@@ -1,0 +1,24 @@
+/* Teste global V1 — complementa Ficha_global_V6.css */
+.tgNote{margin:14px 0 4px;font-size:.88rem}
+.timerBar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 14px;box-shadow:0 6px 18px #17345a14}
+.timerBar>div:first-child{display:flex;flex-direction:column;min-width:0}.timerBar .muted{font-size:.82rem}
+.timerBox{display:flex;align-items:center;gap:12px}#clock{font:800 1.5rem/1 ui-monospace,Menlo,Consolas,monospace;color:var(--blue);min-width:5.2ch;text-align:right}#clock.warn{color:#c2410c}#clock.crit{color:#b91c1c;animation:tgp 1s infinite}
+@keyframes tgp{50%{opacity:.45}}@media(prefers-reduced-motion:reduce){#clock.crit{animation:none}}
+.tgQ{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 14px;max-width:100%}
+.tgQ .exHead{display:flex;justify-content:space-between;gap:12px;font-weight:700;margin-bottom:8px}.tgQ .pts{color:var(--muted);font-weight:600;white-space:nowrap}
+.tgOpts{display:grid;gap:8px;margin-top:10px}.tgOpt{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;background:#fff;max-width:100%;overflow-x:auto}
+.tgOpt:hover{border-color:#9db4ee}.tgOpt input{margin-top:5px}.tgOpt.sel{border-color:var(--blue);background:var(--soft)}
+.tgOpt b{min-width:1.4em}.tgType{display:flex;gap:8px}.tgIn{width:100%;max-width:420px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;font:inherit;margin-top:10px}
+.tgQ .paperMath{overflow-x:auto;max-width:100%}
+.submitRow{display:flex;justify-content:center;margin:20px 0 40px}
+.resHead{background:linear-gradient(135deg,#eaf0ff,#fff);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 14px;text-align:center}
+.resHead .big{font-size:3rem;font-weight:900;color:var(--blue);line-height:1}.resHead .lvl{display:inline-block;margin-top:8px;background:var(--blue);color:#fff;border-radius:999px;padding:4px 14px;font-weight:800}
+.resHead .bd{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px;font-size:.9rem}.resHead .bd span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.resQ{border-left:6px solid #94a3b8}.resQ.ok{border-left-color:#16a34a}.resQ.bad{border-left-color:#dc2626}.resQ.blank{border-left-color:#f59e0b}.resQ.pend{border-left-color:#6366f1}
+.verdict{font-weight:800;margin:8px 0}.verdict.ok{color:#15803d}.verdict.bad{color:#b91c1c}.verdict.blank{color:#b45309}.verdict.pend{color:#4338ca}
+.tgOpt.right{border-color:#16a34a;background:#f0fdf4}.tgOpt.wrong{border-color:#dc2626;background:#fef2f2}
+.selfBtns{display:flex;gap:8px;margin-top:8px}.selfBtns button{border:2px solid var(--line);border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;background:#fff;cursor:pointer}.selfBtns button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+details.tgSteps{margin-top:10px}details.tgSteps summary{cursor:pointer;font-weight:700;color:var(--blue)}
+.resFilter{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:600px){.timerBar{padding:8px 10px}#clock{font-size:1.25rem}.tgQ{padding:14px}}
+@media print{.timerBar,.selfBtns,.resFilter,#resTools,.submitRow{display:none!important}.tgQ{break-inside:avoid;border:1px solid #999}details.tgSteps{display:block}details.tgSteps>*{display:block}#resScreen{display:block!important}#testScreen{display:none!important}}
