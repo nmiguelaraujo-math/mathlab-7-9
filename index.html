@@ -77,7 +77,7 @@ main[data-math-scene="9"] .math-symbols{color:#087b83}
 <script data-goatcounter="https://mathlabnuno.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>.globalBanner{display:flex;align-items:center;gap:16px;max-width:1040px;margin:22px auto 6px;padding:16px 20px;border-radius:16px;background:linear-gradient(110deg,#263c9c,#6255dc);color:#fff;text-decoration:none;box-shadow:0 8px 24px #263c9c33}.globalBanner:hover,.globalBanner:focus-visible{filter:brightness(1.08)}.globalBanner .gbIcon{font-size:2rem;line-height:1}.globalBanner strong{display:block;font-size:1.1rem}.globalBanner span.gbTxt{font-size:.92rem;opacity:.92}.globalBanner .gbNew{background:#ffd54a;color:#3a2d00;border-radius:99px;padding:2px 10px;font-size:.75rem;font-weight:700;margin-left:8px;vertical-align:middle}.globalBanner .gbGo{margin-left:auto;font-weight:700;white-space:nowrap}@media(max-width:640px){.globalBanner{margin:16px 14px 4px;padding:14px}.globalBanner .gbGo{display:none}}
 /* Entrada renovada */
-.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}.btn-main{background:#fff;color:#0e54b8;text-decoration:none;font-weight:850;border-radius:999px;padding:11px 20px;box-shadow:0 8px 20px #07172d38;transition:.18s}.btn-main:hover{transform:translateY(-2px)}.hero-note{font-size:.8rem;opacity:.9}
+.hero-actions[hidden],.community-section[hidden]{display:none!important}.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}.btn-main{background:#fff;color:#0e54b8;text-decoration:none;font-weight:850;border-radius:999px;padding:11px 20px;box-shadow:0 8px 20px #07172d38;transition:.18s}.btn-main:hover{transform:translateY(-2px)}.hero-note{font-size:.8rem;opacity:.9}
 .hero:after{content:"";}
 .year-tab{padding:20px 18px 40px!important}.yic{position:absolute;right:14px;top:12px;font-style:normal;font-size:1.7rem}.ydesc{font-size:.78rem!important;line-height:1.35;margin-top:8px!important;max-width:92%}.ycount{position:absolute;left:18px;bottom:12px;font-size:.74rem;background:color-mix(in srgb,var(--year-accent) 12%,white);color:var(--year-accent);border-radius:999px;padding:2px 10px}.year-tab.active .ycount{background:#ffffff33;color:#fff}.year-tab.active .ydesc{color:#ffffffe6}
 .start{background:linear-gradient(135deg,#fff 0%,#f7fbff 55%,#e8f2ff 100%)}
@@ -176,7 +176,7 @@ main[data-math-scene="9"] .math-symbols{color:#087b83}
   </section>
 
 </main>
-<footer><div class="footer-inner"><span>© 2026 — Nuno Araújo · MathLab 7–9</span><span>Aprender Matemática, um passo de cada vez.</span></div></footer>
+<footer><div class="footer-inner"><span>© 2026 — Nuno Araújo · MathLab 7–9</span><span>Aprender Matemática, um passo de cada vez.<span id="hitCount" hidden> · 👁 <b></b> visitas</span></span></div></footer>
 <script>
 (()=>{const tabs=[...document.querySelectorAll('.year-tab')],cards=[...document.querySelectorAll('.module')],yearScreen=document.querySelector('#yearScreen'),moduleScreen=document.querySelector('#moduleScreen'),back=document.querySelector('#backYears'),currentYear=document.querySelector('#currentYear'),title=document.querySelector('#yearTitle'),empty=document.querySelector('#empty'),search=document.querySelector('#moduleSearch'),domain=document.querySelector('#domainFilter'),count=document.querySelector('#moduleCount');let year=(location.hash.match(/ano-(7|8|9)/)||[])[1]||null;const DOM=[['Números','ℤ','Números e operações','Inteiros, racionais, potências, raízes e números reais.'],['Álgebra','x=','Álgebra','Expressões, equações, inequações, funções e sequências.'],['Geometria','△','Geometria e medida','Figuras, medidas, Pitágoras, trigonometria e transformações.'],['Estatística e Probabilidades','%','Organização e tratamento de dados','Estatística e probabilidades.']],host=document.querySelector('#modules'),chips=document.querySelector('#domainChips'),groups={};
 DOM.forEach(([k,ic,nm,ds])=>{const g=document.createElement('section');g.className='dgroup';g.dataset.d=k;g.innerHTML=`<div class="dhead"><span class="di">${ic}</span><div><h3>${nm}</h3><p>${ds}</p></div><span class="dn"></span></div><div class="grid"></div>`;host.appendChild(g);groups[k]=g});
@@ -217,6 +217,11 @@ function filterModules(){const query=normalize(search.value),selectedDomain=doma
 <script>
 (()=>{const c=[...document.querySelectorAll('.module')];document.querySelectorAll('.ycount').forEach(e=>{const n=c.filter(m=>m.dataset.years.split(' ').includes(e.dataset.y)).length;e.textContent=n+' temas'});
 const cy=document.getElementById('currentYear'),g=document.getElementById('gbYear');if(cy&&g){const u=()=>{const m=cy.textContent.match(/[789]/);g.textContent=m?m[0]+'.º ano':'teu ano'};new MutationObserver(u).observe(cy,{childList:true,characterData:true,subtree:true});u()}})();
+</script>
+<script>
+(()=>{const ms=document.getElementById('moduleScreen'),c=document.querySelector('.community-section'),a=document.querySelector('.hero-actions');
+if(ms){const u=()=>{const home=ms.hidden;if(c)c.hidden=!home;if(a)a.hidden=!home};new MutationObserver(u).observe(ms,{attributes:true,attributeFilter:['hidden']});u()}
+try{fetch('https://mathlabnuno.goatcounter.com/counter/TOTAL.json').then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.count)return;const n=parseInt(String(d.count).replace(/\D/g,''),10);if(n>=500){const s=document.getElementById('hitCount');s.querySelector('b').textContent=d.count;s.hidden=false}}).catch(()=>{})}catch(e){}})();
 </script>
 </body>
 </html>
