@@ -33,6 +33,7 @@
    if(mod==='index'){
     if(el.classList.contains('year-tab')){send('ano-'+el.dataset.year,'Ano '+el.dataset.year+'.º');return}
     if(el.classList.contains('practice')){const h=slug((el.getAttribute('href')||'').split('/').pop().replace(/\.html?$/i,''));send('tema/'+h,'Tema '+h);return}
+    if(el.id==='provaLink'){send('prova-final','Prova final (a partir do índice)');return}
     if(el.id==='testLink2'){send('teste-global','Teste global (a partir do índice)');return}
     if(el.classList.contains('globalBanner')){send('ficha-global','Ficha global (a partir do índice)');return}
     if(el.classList.contains('btn-main')){send('comecar-agora','Começar agora');return}
