@@ -12,6 +12,7 @@ const CSS=`
 .mlr-open:hover{background:#ffefb8}
 .mlr-strip{margin:0 0 16px;display:flex}
 .mlr-strip .mlr-open{width:100%;margin:0;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}
+.mlr-strip .mlr-open{white-space:normal}
 .mlr-strip .mlr-open small{font-weight:500;opacity:.8}
 .mlr-theory{font:inherit;font-weight:650;cursor:pointer;border:2px solid #f0b429;background:#fff8e1;color:#7a4b00;border-radius:10px;padding:10px 14px}
 .mlr-theory:hover{background:#ffefb8}
