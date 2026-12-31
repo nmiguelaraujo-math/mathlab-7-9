@@ -29,33 +29,36 @@ const dynFreq=()=>{const cats=['A','B','C','D'],f=cats.map(()=>ri(2,9)),n=f.redu
  return `<div>Tabela de frequências (total \\(${n}\\)):</div>`+H.table(cats.map((c,i)=>[c,f[i],'\\('+fr(f[i],n)+'\\)',dec(f[i]/n*100)+' %']),['Classe','Freq. absoluta','Freq. relativa','Percentagem'])};
 /* cartões */
 const cards=[
-{id:'dados',ic:'🗂️',t:'Organizar dados: variáveis e frequências (7.º ao 9.º ano)',short:'Dados e frequências',
+{id:'dados',ic:'🗂️',t:'Organizar dados: variáveis e frequências',short:'Dados e frequências',
  key:T`A <b>variável</b> pode ser <b>qualitativa</b> (cor, desporto) ou <b>quantitativa</b>: <b>discreta</b> (números inteiros, por contagem) ou <b>contínua</b> (medições, como a altura). A <b>frequência absoluta</b> é o número de vezes que um valor aparece; a <b>frequência relativa</b> é a fração do total.`,
  formula:H.formula(T`\(f_r=\dfrac{\text{frequência absoluta}}{\text{total de dados}}\)`,T`\(\text{soma das frequências relativas}=1\ (100\,\%)\)`),
  ex:H.ex(T`Em \(25\) alunos, \(10\) vão a pé. Qual é a frequência relativa em percentagem?`,[T`\(f_r=\dfrac{10}{25}=0{,}4\)`],T`\(40\,\%\)`),
  warn:T`Uma frequência relativa nunca é maior do que \(1\) (nem \(100\,\%\)).`,dyn:dynFreq},
 {id:'graf',ic:'📊',t:'Gráficos estatísticos e leitura crítica',short:'Gráficos',
+ by:{7:{key:T`<b>Gráfico de barras</b>: compara categorias ou valores discretos. <b>Gráfico de linhas</b>: mostra a evolução ao longo do tempo. <b>Gráfico circular</b>: cada setor representa a frequência relativa (a soma é \(100\,\%\)). Lê sempre o <b>título</b>, as <b>escalas</b> e as <b>unidades</b>.`},8:{key:T`<b>Gráfico de barras</b>: compara categorias ou valores discretos. <b>Gráfico circular</b>: cada setor representa a frequência relativa (a soma é \(100\,\%\)). Lê sempre o <b>título</b>, as <b>escalas</b> e as <b>unidades</b>.`}},
  key:T`<b>Gráfico de barras</b>: compara categorias ou valores discretos. <b>Gráfico de linhas</b> (7.º): mostra a evolução ao longo do tempo. <b>Gráfico circular</b>: cada setor representa a frequência relativa (a soma é \(100\,\%\)). <b>Histograma</b> (9.º): dados agrupados em classes, com barras juntas. Lê sempre o <b>título</b>, as <b>escalas</b> e as <b>unidades</b>.`,
  fig:H.fig(row(bars(['A','B','C','D'],[4,7,5,8],'Gráfico de barras'),pie([.4,.3,.2,.1],'Gráfico circular')),'Gráfico de barras · gráfico circular'),
  ex:H.ex(T`Num gráfico circular, o setor de uma categoria tem \(90^\circ\). Que percentagem representa?`,[T`\(\dfrac{90}{360}=0{,}25\)`],T`\(25\,\%\)`),
  warn:T`Um eixo que <b>não começa em zero</b> exagera as diferenças. Antes de concluir, compara os valores reais.`},
-{id:'medidas',ic:'🎯',t:'Média, moda, mediana e amplitude (7.º ao 9.º ano)',short:'Média, moda e mediana',
+{id:'medidas',ic:'🎯',t:'Média, moda, mediana e amplitude',short:'Média, moda e mediana',
+ by:{7:{formula:H.formula(T`\(\bar{x}=\dfrac{x_1+x_2+\cdots+x_n}{n}\)`)}},
  key:T`<b>Média</b>: soma dos valores a dividir pelo número de valores. <b>Moda</b>: valor mais frequente (pode não existir ou haver mais do que uma). <b>Mediana</b>: valor central dos dados <b>ordenados</b> (se o número de dados é par, é a média dos dois centrais). <b>Amplitude</b>: máximo menos mínimo. A média é sensível a <b>valores extremos</b>; a mediana não.`,
  formula:H.formula(T`\(\bar{x}=\dfrac{x_1+x_2+\cdots+x_n}{n}\)`,T`\(\text{média com frequências: }\bar{x}=\dfrac{\sum f_i\,x_i}{n}\ (8.^\circ\text{ e }9.^\circ)\)`),
  ex:H.ex(T`Calcula a média, a moda e a mediana de \(3,\,5,\,5,\,8,\,9\).`,[T`Média: \(\dfrac{3+5+5+8+9}{5}=6\)`,T`Moda: \(5\)`,T`Mediana (valor central): \(5\)`],T`Média \(6\), moda \(5\), mediana \(5\).`),
  warn:T`Antes de calcular a mediana, <b>ordena os dados</b>.`,dyn:dynMed},
-{id:'quartis',ic:'📦',t:'Quartis e diagrama de extremos e quartis (8.º ano; revisão no 9.º)',short:'Quartis e diagrama',
+{id:'quartis',ic:'📦',t:'Quartis e diagrama de extremos e quartis',short:'Quartis e diagrama',y:[8,9],by:{9:{t:'Quartis e diagrama de extremos e quartis (revisão)'}},
  key:T`Os <b>quartis</b> dividem os dados ordenados em quatro partes com o mesmo número de dados. \(Q_2\) é a mediana; \(Q_1\) é a mediana da metade inferior e \(Q_3\) a da metade superior. A <b>amplitude interquartil</b> é \(Q_3-Q_1\) e mede a dispersão de metade dos dados. O <b>diagrama de extremos e quartis</b> mostra o mínimo, \(Q_1\), \(Q_2\), \(Q_3\) e o máximo.`,
  formula:H.formula(T`\(\text{AIQ}=Q_3-Q_1\)`),
  fig:H.fig(box([12,20,26,34,45],10,50,'Diagrama de extremos e quartis'),'A caixa vai de \\(Q_1\\) a \\(Q_3\\); o traço vermelho é a mediana'),
  ex:H.ex(T`Determina os quartis de \(2,\,4,\,6,\,8,\,10,\,12,\,14\).`,[T`\(Q_2=8\)`,T`Metade inferior \(2,4,6\): \(Q_1=4\)`,T`Metade superior \(10,12,14\): \(Q_3=12\)`],T`\(Q_1=4\), \(Q_2=8\), \(Q_3=12\); AIQ \(=8\).`),
  warn:T`Com um número ímpar de dados, a mediana <b>não entra</b> em nenhuma das metades.`,dyn:dynQ},
-{id:'prob',ic:'🎲',t:'Probabilidade de um acontecimento (7.º ao 9.º ano)',short:'Probabilidade',
+{id:'prob',ic:'🎲',t:'Probabilidade de um acontecimento',short:'Probabilidade',
  key:T`Numa experiência aleatória com resultados <b>equiprováveis</b>, a <b>Lei de Laplace</b> dá a probabilidade de um acontecimento. A probabilidade está sempre entre \(0\) e \(1\): \(0\) para o acontecimento <b>impossível</b> e \(1\) para o <b>certo</b>. A frequência relativa, ao repetir muitas vezes a experiência, aproxima-se da probabilidade.`,
  formula:H.formula(T`\(P(A)=\dfrac{\text{casos favoráveis}}{\text{casos possíveis}}\)`,T`\(0\le P(A)\le1\)`),
  ex:H.ex(T`Lança-se um dado equilibrado. Qual é a probabilidade de sair um número maior do que \(4\)?`,[T`Favoráveis: \(5\) e \(6\) (2 casos)`,T`Possíveis: \(6\)`],T`\(P=\dfrac{2}{6}=\dfrac13\)`),
  warn:T`Os casos têm de ser <b>equiprováveis</b>. Numa roleta com setores diferentes, não basta contar os setores.`,dyn:dynP},
-{id:'complem',ic:'🔀',t:'Complementar, tabelas, árvores e diagramas (8.º e 9.º anos)',short:'Complementar e árvores',
+{id:'complem',ic:'🔀',t:'Complementar, tabelas, árvores e diagramas',short:'Complementar e árvores',y:[8,9],
+ by:{8:{key:T`<b>Acontecimento contrário</b>: \(P(\bar{A})=1-P(A)\). Em <b>tabelas de dupla entrada</b> e em <b>diagramas de árvore</b>, contam-se os casos de uma experiência com duas etapas; no <b>diagrama de Venn</b> representam-se acontecimentos como conjuntos.`,formula:H.formula(T`\(P(\bar{A})=1-P(A)\)`)}},
  key:T`<b>Acontecimento contrário</b>: \(P(\bar{A})=1-P(A)\). Em <b>tabelas de dupla entrada</b> e em <b>diagramas de árvore</b>, contam-se os casos de uma experiência com duas etapas; no <b>diagrama de Venn</b> representam-se acontecimentos como conjuntos. No 9.º ano, dois acontecimentos <b>disjuntos</b> (sem resultados comuns) verificam \(P(A\cup B)=P(A)+P(B)\).`,
  formula:H.formula(T`\(P(\bar{A})=1-P(A)\)`,T`\(A\cap B=\varnothing\ \Rightarrow\ P(A\cup B)=P(A)+P(B)\)`),
  ex:H.ex(T`Lançam-se duas moedas. Qual é a probabilidade de saírem duas faces diferentes?`,[T`Casos possíveis: \(FF,\,FC,\,CF,\,CC\) (4)`,T`Favoráveis: \(FC\) e \(CF\) (2)`],T`\(P=\dfrac24=\dfrac12\)`),
@@ -65,5 +68,5 @@ const cards=[
  ex:H.ex(T`Uma turma tem uma média de \(15\) € de mesada, mas um aluno recebe \(100\) €. A média descreve bem a turma?`,[T`O valor extremo \(100\) puxa a média para cima`,T`A mediana é mais representativa`],T`Não: a mediana descreve melhor o valor habitual.`),
  warn:T`Uma percentagem maior não significa um número maior: depende do total de cada grupo.`}
 ];
-RS.mount({title:'Estatística e Probabilidades',sub:'7.º, 8.º e 9.º anos · cartões de estudo',cards,bar:'.mode'});
+RS.mount({title:'Estatística e Probabilidades',sub:'cartões de estudo',subFor:y=>y+'.º ano · cartões de estudo',cards,bar:'.mode'});
 })();

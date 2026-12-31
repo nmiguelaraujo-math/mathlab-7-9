@@ -120,7 +120,7 @@ function mount(cfg){
  if(api._m)return;
  const run=()=>{
   if(!document.getElementById('mlr-css')){const st=document.createElement('style');st.id='mlr-css';st.textContent=CSS;document.head.appendChild(st)}
-  const cards=cfg.cards;
+  const allCards=cfg.cards;let cards=allCards;
   const wrap=document.createElement('div');wrap.className='mlr';wrap.hidden=true;wrap.id='mlr';
   wrap.innerHTML=`<div class="mlr-back" data-x="1"></div><aside class="mlr-panel" role="dialog" aria-modal="true" aria-label="Resumo — ${esc(cfg.title)}">
    <header class="mlr-head"><h2>📘 Resumo — ${esc(cfg.title)}${cfg.sub?`<small>${esc(cfg.sub)}</small>`:''}</h2><button type="button" data-print="1" title="Imprimir o resumo">🖨️ Imprimir</button><button type="button" data-x="1" aria-label="Fechar o resumo">✕ Fechar</button></header>
@@ -131,11 +131,20 @@ function mount(cfg){
      ${c.dyn?`<button type="button" class="mlr-dyn" data-dyn="${c.id}">🔄 Outro exemplo</button><div class="mlr-dynout" id="mlr-d-${c.id}" hidden></div>`:''}
    </div></details>`).join('')}<p class="mlr-foot">${cfg.foot||'Resumo de apoio ao estudo, de acordo com as Aprendizagens Essenciais. Os exemplos «Outro exemplo» são gerados pelo próprio módulo.'}</p></div></aside>`;
   document.body.appendChild(wrap);
-  let opener=null;const body=wrap.querySelector('.mlr-body'),chips=[...wrap.querySelectorAll('.mlr-chips button')];
+  let opener=null,body=wrap.querySelector('.mlr-body'),chips=[...wrap.querySelectorAll('.mlr-chips button')];
+  /* cartões por ano: c.y=[7,8,9] limita o cartão a esses anos; c.by={7:{...}} substitui campos num ano. Nunca se mostram aprendizagens de anos acima. */
+  function curYear(){try{if(cfg.year){const y=cfg.year();if(y)return +y}
+   for(const q of ['.yearBar [data-year].active','[data-year].active','[data-y].active','[data-year][aria-pressed="true"]']){const e=document.querySelector(q);if(e){const y=e.dataset.year||e.dataset.y;if(/^[789]$/.test(y))return +y}}
+   for(const id of ['year','ano','testYear','yearSelect']){const e=document.getElementById(id);if(e&&/^[789]$/.test(e.value))return +e.value}
+   const a=new URLSearchParams(location.search).get('ano');if(/^[789]$/.test(a||''))return +a}catch(e){}return cfg.yearDefault||null}
+  function render(year){cards=allCards.filter(c=>!c.y||year==null||c.y.includes(year)).map(c=>c.by&&year&&c.by[year]?Object.assign({},c,c.by[year]):c);
+   wrap.querySelector('.mlr-chips').innerHTML=cards.map(c=>`<button type="button" data-go="${c.id}">${c.ic||''} ${esc(c.short||c.t)}</button>`).join('');
+   body.innerHTML=cards.map((c,i)=>`<details class="mlr-card" id="mlr-c-${c.id}" style="--c:${COLORS[i%COLORS.length]}"><summary><span class="ic">${c.ic||'📌'}</span><span class="tt">${c.t}</span></summary><div class="mlr-in"><p class="mlr-key">${c.key}</p>${c.formula||''}${c.fig||''}${c.ex||''}${c.warn?warn(c.warn):''}${c.dyn?`<button type="button" class="mlr-dyn" data-dyn="${c.id}">🔄 Outro exemplo</button><div class="mlr-dynout" id="mlr-d-${c.id}" hidden></div>`:''}</div></details>`).join('')+`<p class="mlr-foot">${cfg.foot||'Resumo de apoio ao estudo, de acordo com as Aprendizagens Essenciais. Os exemplos «Outro exemplo» são gerados pelo próprio módulo.'}</p>`;
+   chips=[...wrap.querySelectorAll('.mlr-chips button')];const sm=wrap.querySelector('.mlr-head h2 small');if(sm&&cfg.subFor&&year)sm.textContent=cfg.subFor(year)}
   const det=id=>wrap.querySelector('#mlr-c-'+id);
   const dyn=id=>{const c=cards.find(x=>x.id===id);if(!c||!c.dyn)return;const out=wrap.querySelector('#mlr-d-'+id);let h='';try{h=c.dyn()}catch(e){h=''}
    out.hidden=false;out.innerHTML=h?`<span class="lab">Outro exemplo (gerado pelo módulo)</span>${h}`:'<span class="lab">Exemplo</span>Não foi possível gerar um exemplo agora. Tenta de novo.';typeset(out)};
-  function open(id){opener=document.activeElement;wrap.hidden=false;document.body.classList.add('mlr-lock');
+  function open(id){opener=document.activeElement;if(allCards.some(c=>c.y||c.by))render(curYear());wrap.hidden=false;document.body.classList.add('mlr-lock');
    const target=id&&det(id)?det(id):wrap.querySelector('.mlr-card');
    wrap.querySelectorAll('.mlr-card').forEach(d=>{if(d!==target&&!api._all)d.open=false});target.open=true;
    chips.forEach(b=>b.classList.toggle('on',b.dataset.go===(target.id.slice(6))));

@@ -16,25 +16,27 @@ const dynPol=()=>{const a=ri(1,4),b=ri(-5,5)||2,c=ri(1,4),d=ri(-5,5)||3;const s=
  return `<div>\\((${cf(a,'x')}${s(b)})(${cf(c,'x')}${s(d)})\\)</div><ol><li>Propriedade distributiva: \\(${a*c}x^2${s(a*d)}x${s(b*c)}x${s(b*d)}\\)</li><li>Termos semelhantes: \\(${a*c}x^2${s(a*d+b*c)}x${s(b*d)}\\)</li></ol><div class="mlr-ans">Resposta: \\(${a*c}x^2${s(a*d+b*c)}x${s(b*d)}\\)</div>`};
 const cards=[
 {id:'ling',ic:'🔤',t:'Linguagem algébrica, monómios e polinómios',short:'Monómios e polinómios',
+ by:{7:{t:'Linguagem algébrica, valor numérico e termos semelhantes',short:'Linguagem algébrica',key:T`Uma <b>expressão algébrica</b> usa números e letras (variáveis). O <b>valor numérico</b> obtém-se substituindo as letras por números. <b>Termos semelhantes</b> têm a mesma parte literal e podem ser reduzidos somando os coeficientes.`,formula:H.formula(T`\(3x+5x=8x\)`),ex:H.ex(T`Reduz \(2x+3-x+4\) e calcula o valor numérico para \(x=5\).`,[T`\(2x-x=x\) e \(3+4=7\)`,T`\(x+7\); com \(x=5\): \(5+7=12\)`],T`\(x+7\); valor numérico \(12\).`)}},
  key:T`Um <b>monómio</b> é um produto de um número (<b>coeficiente</b>) por variáveis (<b>parte literal</b>), como \(-3x^2y\). Um <b>polinómio</b> é uma soma de monómios. <b>Termos semelhantes</b> têm a mesma parte literal e podem ser reduzidos somando os coeficientes. O <b>grau</b> de um monómio é a soma dos expoentes da parte literal; o do polinómio é o maior dos graus dos termos.`,
  formula:H.formula(T`\(3x^2-5x^2+x^2=-x^2\)`),
  ex:H.ex(T`Reduz \(2x^2-3x+5-x^2+4x-1\) e indica o grau.`,[T`Termos em \(x^2\): \(2x^2-x^2=x^2\)`,T`Termos em \(x\): \(-3x+4x=x\)`,T`Termos independentes: \(5-1=4\)`],T`\(x^2+x+4\), de grau \(2\).`),
  warn:T`Só se somam termos <b>semelhantes</b>: \(3x+2x^2\) não se reduz.`},
 {id:'dist',ic:'✖️',t:'Propriedade distributiva e produto de polinómios',short:'Distributiva',
+ by:{7:{t:'Propriedade distributiva',key:T`Multiplica-se o fator por <b>cada termo</b> da soma (ou da diferença) e reduzem-se os termos semelhantes. O sinal \(-\) antes de um parêntese troca o sinal de todos os termos do seu interior.`,formula:H.formula(T`\(a(b+c)=ab+ac\)`),ex:H.ex(T`Desenvolve \(3(x+4)\) e \(-(x-2)\).`,[T`\(3x+12\)`,T`\(-x+2\)`],T`\(3x+12\) e \(-x+2\).`),dyn:null}},
  key:T`Multiplica-se <b>cada termo</b> de um polinómio por <b>cada termo</b> do outro e reduzem-se os termos semelhantes. O sinal \(-\) antes de um parêntese troca o sinal de todos os termos do seu interior.`,
  formula:H.formula(T`\((a+b)(c+d)=ac+ad+bc+bd\)`),
  ex:H.ex(T`Desenvolve \((x+3)(2x-1)\).`,[T`\(2x^2-x+6x-3\)`,T`\(2x^2+5x-3\)`],T`\(2x^2+5x-3\)`),
  warn:T`\(-(x-3)=-x+3\), e não \(-x-3\).`,dyn:dynPol},
-{id:'notaveis',ic:'⭐',t:'Casos notáveis da multiplicação (9.º ano)',short:'Casos notáveis',
+{id:'notaveis',ic:'⭐',t:'Casos notáveis da multiplicação',short:'Casos notáveis',y:[9],
  key:T`<b>Quadrado de uma soma</b>, <b>quadrado de uma diferença</b> e <b>diferença de quadrados</b>. São atalhos para desenvolver produtos que aparecem muitas vezes.`,
  formula:H.formula(T`\((a+b)^2=a^2+2ab+b^2\)`,T`\((a-b)^2=a^2-2ab+b^2\)`,T`\((a-b)(a+b)=a^2-b^2\)`),
  ex:H.ex(T`Desenvolve \((2x+3)^2\) e \((x-4)(x+4)\).`,[T`\((2x)^2+2\times2x\times3+3^2=4x^2+12x+9\)`,T`\(x^2-4^2=x^2-16\)`],T`\(4x^2+12x+9\) e \(x^2-16\).`),
  warn:T`\((a+b)^2\neq a^2+b^2\): falta o termo \(2ab\).`,dyn:dynCN},
-{id:'fat',ic:'🧩',t:'Fatorização (9.º ano)',short:'Fatorização',
+{id:'fat',ic:'🧩',t:'Fatorização',short:'Fatorização',y:[9],
  key:T`<b>Fatorizar</b> é escrever uma expressão como produto. Procura-se, por esta ordem: 1) <b>fator comum</b> (colocar em evidência); 2) <b>casos notáveis</b>, lidos ao contrário; 3) agrupamento de termos. Podes sempre confirmar desenvolvendo o produto.`,
  formula:H.formula(T`\(ax+ay=a(x+y)\)`,T`\(a^2-b^2=(a-b)(a+b)\)`,T`\(a^2\pm2ab+b^2=(a\pm b)^2\)`),
  ex:H.ex(T`Fatoriza \(4x^2-9\) e \(6x^2+9x\).`,[T`\(4x^2-9=(2x)^2-3^2=(2x-3)(2x+3)\)`,T`\(6x^2+9x=3x(2x+3)\)`],T`\((2x-3)(2x+3)\) e \(3x(2x+3)\).`),
  warn:T`A soma de quadrados \(x^2+9\) <b>não</b> se fatoriza em \(\mathbb{R}\) com estes processos.`,dyn:dynFat}
 ];
-RS.mount({title:'Expressões algébricas',sub:'cartões de estudo · casos notáveis e fatorização são do 9.º ano',cards,bar:'.mode-switch'});
+RS.mount({title:'Expressões algébricas',sub:'cartões de estudo',subFor:y=>y+'.º ano · cartões de estudo',cards,bar:'.mode-switch'});
 })();

@@ -27,5 +27,5 @@ const cards=[
  ex:H.ex(T`O Rui tem o triplo da idade da irmã. Daqui a \(4\) anos, a soma das idades será \(40\). Que idades têm hoje?`,[T`Idade da irmã: \(x\); idade do Rui: \(3x\)`,T`\((x+4)+(3x+4)=40\)`,T`\(4x=32\ \Rightarrow\ x=8\)`],T`A irmã tem \(8\) anos e o Rui tem \(24\).`),
  warn:T`Escreve sempre a resposta em palavras. Uma idade ou um comprimento não pode ser negativo.`}
 ];
-RS.mount({title:'Equações do 1.º grau',sub:'cartões de estudo',cards,bar:'.mode-switch'});
+RS.mount({title:'Equações do 1.º grau',sub:'cartões de estudo',subFor:y=>y+'.º ano · cartões de estudo',cards,bar:'.mode-switch'});
 })();
