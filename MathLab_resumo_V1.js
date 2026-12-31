@@ -143,7 +143,7 @@ function mount(cfg){
    body.innerHTML=cards.map((c,i)=>`<details class="mlr-card" id="mlr-c-${c.id}" style="--c:${COLORS[i%COLORS.length]}"><summary><span class="ic">${c.ic||'📌'}</span><span class="tt">${c.t}</span></summary><div class="mlr-in"><p class="mlr-key">${c.key}</p>${c.formula||''}${c.fig||''}${c.ex||''}${c.warn?warn(c.warn):''}${c.dyn?`<button type="button" class="mlr-dyn" data-dyn="${c.id}">🔄 Outro exemplo</button><div class="mlr-dynout" id="mlr-d-${c.id}" hidden></div>`:''}</div></details>`).join('')+`<p class="mlr-foot">${cfg.foot||'Resumo de apoio ao estudo, de acordo com as Aprendizagens Essenciais. Os exemplos «Outro exemplo» são gerados pelo próprio módulo.'}</p>`;
    chips=[...wrap.querySelectorAll('.mlr-chips button')];const sm=wrap.querySelector('.mlr-head h2 small');if(sm&&cfg.subFor&&year)sm.textContent=cfg.subFor(year)}
   const det=id=>wrap.querySelector('#mlr-c-'+id);
-  const dyn=id=>{const c=cards.find(x=>x.id===id);if(!c||!c.dyn)return;const out=wrap.querySelector('#mlr-d-'+id);let h='';try{h=c.dyn()}catch(e){h=''}
+  const dyn=id=>{const c=cards.find(x=>x.id===id);if(!c||!c.dyn)return;const out=wrap.querySelector('#mlr-d-'+id);let h='';try{h=c.dyn(curYear())}catch(e){h=''}
    out.hidden=false;out.innerHTML=h?`<span class="lab">Outro exemplo (gerado pelo módulo)</span>${h}`:'<span class="lab">Exemplo</span>Não foi possível gerar um exemplo agora. Tenta de novo.';typeset(out)};
   function open(id){opener=document.activeElement;if(allCards.some(c=>c.y||c.by))render(curYear());wrap.hidden=false;document.body.classList.add('mlr-lock');
    const target=id&&det(id)?det(id):wrap.querySelector('.mlr-card');

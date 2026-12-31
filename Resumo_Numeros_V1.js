@@ -21,6 +21,18 @@ const dynPot=()=>{const t=pick([0,1,2]),b=ri(2,5),m=ri(2,6),n=ri(2,5);if(t===0)r
  if(t===1)return `<div>\\(\\dfrac{${b}^{${m+n}}}{${b}^{${n}}}\\)</div><ol><li>Mesma base: subtraem-se os expoentes</li></ol><div class="mlr-ans">Resposta: \\(${b}^{${m}}\\)</div>`;
  return `<div>\\((${b}^{${m}})^{${n}}\\)</div><ol><li>Potência de potência: multiplicam-se os expoentes</li></ol><div class="mlr-ans">Resposta: \\(${b}^{${m*n}}\\)</div>`};
 const dynPotNeg=()=>{const b=ri(2,5),e=ri(1,3);return `<div>\\(${b}^{-${e}}\\)</div><ol><li>Expoente negativo: inverte-se a base</li></ol><div class="mlr-ans">Resposta: \\(\\dfrac{1}{${b}^{${e}}}=\\dfrac{1}{${b**e}}\\)</div>`};
+
+let ncOp=ri(0,3);
+const dynNCop=(year)=>{const neg=+year===8,k=ncOp;ncOp=(ncOp+1)%4;const sc=(a,e)=>dec(a)+'\\times10^{'+e+'}';
+ const norm=(v,e)=>{v=Math.round(v*1e6)/1e6;while(v>=10){v=Math.round(v/10*1e6)/1e6;e++}while(v<1){v=Math.round(v*10*1e6)/1e6;e--}return [v,e]};
+ const E=()=>neg?-ri(2,8):ri(3,9);
+ if(k<2){const a=ri(12,98)/10,b=ri(11,95)/10,e1=E(),e2=E();
+  if(k===0){const p=Math.round(a*b*100)/100,[v,e]=norm(p,e1+e2);return `<div><b>Produto:</b> \\((${sc(a,e1)})\\times(${sc(b,e2)})\\)</div><ol><li>\\(${dec(a)}\\times${dec(b)}=${dec(p)}\\) e \\(10^{${e1}+(${e2})}=10^{${e1+e2}}\\)</li><li>\\(${dec(p)}\\times10^{${e1+e2}}=${sc(v,e)}\\)</li></ol><div class="mlr-ans">Resposta: \\(${sc(v,e)}\\)</div>`}
+  const q=ri(11,30)/10,bb=ri(11,30)/10,ee2=neg?E():ri(2,4),ee1=neg?E():ri(5,9),A=Math.round(q*bb*100)/100,[v2,e3]=norm(q,ee1-ee2);
+  return `<div><b>Quociente:</b> \\((${sc(A,ee1)})\\div(${sc(bb,ee2)})\\)</div><ol><li>\\(${dec(A)}\\div${dec(bb)}=${dec(q)}\\) e \\(10^{${ee1}-(${ee2})}=10^{${ee1-ee2}}\\)</li><li>\\(${dec(q)}\\times10^{${ee1-ee2}}=${sc(v2,e3)}\\)</li></ol><div class="mlr-ans">Resposta: \\(${sc(v2,e3)}\\)</div>`}
+ const e=E(),m=ri(31,89)/10,d=ri(1,2),n=ri(11,95)/10,sm=k===2,s2=Math.round(n*10**-d*1e4)/1e4;
+ const r=sm?Math.round((m+s2)*1e4)/1e4:Math.round((m-s2)*1e4)/1e4,[v,ee]=norm(r,e);
+ return `<div><b>${sm?'Adição':'Subtração'}:</b> \\(${sc(m,e)}${sm?'+':'-'}${sc(n,e-d)}\\)</div><ol><li>Mesmo expoente: \\(${sc(n,e-d)}=${dec(s2)}\\times10^{${e}}\\)</li><li>\\((${dec(m)}${sm?'+':'-'}${dec(s2)})\\times10^{${e}}=${dec(r)}\\times10^{${e}}\\)</li>${ee!==e?`<li>Ajusta: \\(${sc(v,ee)}\\)</li>`:''}</ol><div class="mlr-ans">Resposta: \\(${sc(v,ee)}\\)</div>`};
 const dynSci=()=>{const neg=Math.random()<.5&&(function(){return true})(),y=(location.search.match(/ano=(\d)/)||[])[1];const e=ri(3,8),m=ri(11,98)/10;if(Math.random()<.5)return `<div>Escreve \\(${dec(m*10**e)}\\) em notação científica.</div><ol><li>Um só algarismo (não nulo) antes da vírgula: \\(${dec(m)}\\)</li><li>Contam-se as casas decimais deslocadas: \\(${e}\\)</li></ol><div class="mlr-ans">Resposta: \\(${dec(m)}\\times10^{${e}}\\)</div>`;
  const a=ri(11,49)/10,b=ri(2,9)/ (1),f=ri(2,6),g=ri(2,6);return `<div>\\(${dec(a)}\\times10^{${f}}\\times${b}\\times10^{${g}}\\)</div><ol><li>Multiplicam-se os números: \\(${dec(a)}\\times${b}=${dec(a*b)}\\)</li><li>Somam-se os expoentes: \\(10^{${f+g}}\\)</li><li>${a*b>=10?'Ajusta: \\('+dec(a*b/10)+'\\times10^{'+(f+g+1)+'}\\)':'Já está em notação científica'}</li></ol>`};
 const dynDiz=()=>{const t=pick([0,1]);if(t===0){const d=pick([2,4,5,8,10,20,25]),n=ri(1,d-1);return `<div>Escreve \\(\\dfrac{${n}}{${d}}\\) como dízima.</div><ol><li>\\(${n}\\div${d}=${dec(n/d)}\\)</li><li>O denominador (\\(${d}\\)) só tem os fatores 2 e 5: dízima finita</li></ol>`}
@@ -65,7 +77,7 @@ const NC=[
   H.ex(T`<b>Quociente:</b> \((9\times10^{-5})\div(3\times10^{-8})\)`,[T`\(9\div3=3\) e \(10^{-5-(-8)}=10^{3}\)`],T`\(3\times10^{3}\)`)+
   H.ex(T`<b>Adição:</b> \(5{,}2\times10^{-3}+3\times10^{-4}\)`,[T`Mesmo expoente: \(3\times10^{-4}=0{,}3\times10^{-3}\)`,T`\((5{,}2+0{,}3)\times10^{-3}\)`],T`\(5{,}5\times10^{-3}\)`)+
   H.ex(T`<b>Subtração:</b> \(8\times10^{-2}-6\times10^{-3}\)`,[T`Mesmo expoente: \(6\times10^{-3}=0{,}6\times10^{-2}\)`,T`\((8-0{,}6)\times10^{-2}\)`],T`\(7{,}4\times10^{-2}\)`)}},
- ex:'',
+ ex:'',dyn:dynNCop,
  warn:T`Na adição e na subtração <b>não</b> se somam os expoentes: primeiro igualam-se os expoentes.`},
 {id:'neg',ic:'🔹',t:'Números muito pequenos: expoente negativo',short:'Expoente negativo',y:[8],key:T`Para números pequenos, \(n\) é <b>negativo</b>: desloca-se a vírgula para a direita. \(0{,}00032=3{,}2\times10^{-4}\).`,ex:H.ex(T`Escreve \(0{,}0000075\) em notação científica.`,[T`Desloca-se a vírgula \(6\) casas para a direita`],T`\(7{,}5\times10^{-6}\)`)}
 ];
