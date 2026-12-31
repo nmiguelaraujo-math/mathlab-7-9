@@ -74,6 +74,8 @@ const CSS=`
 body.mlr-lock{overflow:hidden}
 @media (max-width:640px){.mlr-panel{width:100vw}.mlr-head{padding:12px}.mlr-in{padding:0 12px 14px}}
 @media print{
+ .mlr-strip,.mlr-open,.mlr-float,.mlr-theory{display:none!important}
+ body.mlr-printing .mlr-open{display:none!important}
  body.mlr-printing>*:not(.mlr){display:none!important}
  body.mlr-printing{overflow:visible!important;background:#fff!important}
  body.mlr-printing .mlr{position:static;display:block;background:#fff}

@@ -243,3 +243,5 @@ mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}
 .estFig{max-width:100%;height:auto}.labBtns{display:flex;flex-wrap:wrap;gap:8px}.labBtns button,.labSel{border:1px solid #b9c9dc;background:#fff;border-radius:10px;padding:9px 12px;font-size:.95rem;cursor:pointer;color:#253a60}.labBtns button.primary{background:#315ee7;color:#fff;border-color:#315ee7}.labSel{width:100%}
 @media(max-width:520px){.yearBar span{width:100%}}
 .labCheck{display:flex;gap:8px;align-items:center;margin:6px 0 10px;font-weight:600;color:#253a60}
+
+@media print{.yearBar{display:none!important}}

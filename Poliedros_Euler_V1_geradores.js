@@ -1,4 +1,5 @@
 /* MathLab 7–9 · Poliedros e fórmula de Euler (8.º ano) · V1 · geradores (sem DOM; testáveis em Node) */
+const Qn=w=>/^(aresta|face)/i.test(String(w))?'Quantas':'Quantos';
 (function(root){'use strict';
 const ri=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,pick=a=>a[ri(0,a.length-1)];
 const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=ri(0,i);[b[i],b[j]]=[b[j],b[i]]}return b};
@@ -121,10 +122,10 @@ function qCprism(level){const T0=T('cont','cprism','Vértices, arestas e faces',
   const mode=level===1?'fig':level===2?pick(['fig','form']):pick(['form','inv','inv']);
   if(mode==='fig'){const isPr=Math.random()<.55,n=pick(isPr?[3,4,5,6]:[3,4,5,6]),[V,A,F]=(isPr?VEF.prism:VEF.pyr)(n),what=pick(['V','A','F']),S=isPr?prismSolid(n):pyrSolid(n),f=solidFig(S,{th:pick([-28,-35,25,32]),tilt:pick([20,26,32]),label:(isPr?prismName(n):pyrName(n))});
     const ans={V,A,F}[what],nm={V:'vértices',A:'arestas',F:'faces'}[what];
-    return numC(ans,Object.assign(T0,{prompt:`Quantos ${nm} tem ${isPr?'o '+prismName(n):'a '+pyrName(n)} representad${isPr?'o':'a'}? (As arestas a tracejado estão escondidas.)`,figure:f,wrongs:[V,A,F,ans+1,ans-1,ans+2].filter(x=>x!==ans),
+    return numC(ans,Object.assign(T0,{prompt:`${Qn(nm)} ${nm} tem ${isPr?'o '+prismName(n):'a '+pyrName(n)} representad${isPr?'o':'a'}? (As arestas a tracejado estão escondidas.)`,figure:f,wrongs:[V,A,F,ans+1,ans-1,ans+2].filter(x=>x!==ans),
       steps:[{t:`Contar os ${nm}, incluindo os escondidos`,m:[],text:isPr?`O ${prismName(n)} tem duas bases com ${n} lados e ${n} faces laterais retangulares.`:`A ${pyrName(n)} tem uma base com ${n} lados e ${n} faces laterais triangulares.`},{t:'Resultado',m:what==='V'?[isPr?`V=2\\times${n}=${V}`:`V=${n}+1=${V}`]:what==='A'?[isPr?`A=3\\times${n}=${A}`:`A=2\\times${n}=${A}`]:[isPr?`F=${n}+2=${F}`:`F=${n}+1=${F}`]}],helps:['Conta primeiro a base e depois o resto.'],tfMake:t=>`Tem ${t} ${nm}.`,meta:{kind:'cprism-fig',isPr,n,what,ans:'num'}}))}
   if(mode==='form'){const isPr=Math.random()<.5,n=ri(5,12),[V,A,F]=(isPr?VEF.prism:VEF.pyr)(n),what=pick(['V','A','F']),ans={V,A,F}[what],nm={V:'vértices',A:'arestas',F:'faces'}[what];
-    return numC(ans,Object.assign(T0,{prompt:`Quantos ${nm} tem ${isPr?'um prisma':'uma pirâmide'} cuja base é um polígono com ${n} lados?`,wrongs:[V,A,F,ans+1,ans-1,2*n].filter(x=>x!==ans),
+    return numC(ans,Object.assign(T0,{prompt:`${Qn(nm)} ${nm} tem ${isPr?'um prisma':'uma pirâmide'} cuja base é um polígono com ${n} lados?`,wrongs:[V,A,F,ans+1,ans-1,2*n].filter(x=>x!==ans),
       steps:isPr?[{t:`Duas bases com ${n} vértices cada; ${n} arestas em cada base e ${n} laterais; ${n} faces laterais mais 2 bases`,m:[`V=2\\times${n}=${V},\\quad A=3\\times${n}=${A},\\quad F=${n}+2=${F}`]}]:[{t:`Base com ${n} vértices mais o vértice do topo; ${n} arestas na base e ${n} laterais; ${n} faces laterais mais a base`,m:[`V=${n}+1=${V},\\quad A=2\\times${n}=${A},\\quad F=${n}+1=${F}`]}],helps:[isPr?'V = 2n, A = 3n, F = n + 2':'V = n + 1, A = 2n, F = n + 1'],tfMake:t=>`Tem ${t} ${nm}.`,meta:{kind:'cprism-form',isPr,n,what,ans:'num'}}))}
   // inv: dado o número de arestas/vértices/faces, achar n
   const isPr=Math.random()<.5,n=ri(4,14),[V,A,F]=(isPr?VEF.prism:VEF.pyr)(n),what=pick(['V','A','F']),val={V,A,F}[what],nm={V:'vértices',A:'arestas',F:'faces'}[what];
@@ -161,19 +162,19 @@ function qEuler(level){const T0=T('euler','euler','Fórmula de Euler',level),mod
   // direct
   const [nm,V0,A0,F0]=pick([['prisma',...VEF.prism(ri(3,9))],['pirâmide',...VEF.pyr(ri(3,9))]]),what=pick(['V','A','F']),ans={V:V0,A:A0,F:F0}[what],lbl={V:'vértices',A:'arestas',F:'faces'},kn=['V','A','F'].filter(k=>k!==what);
   const know=Object.fromEntries(kn.map(k=>[k,{V:V0,A:A0,F:F0}[k]]));
-  return numC(ans,Object.assign(T0,{prompt:`Um poliedro convexo tem ${know[kn[0]]} ${lbl[kn[0]]} e ${know[kn[1]]} ${lbl[kn[1]]}. Quantos ${lbl[what]} tem?`,wrongs:[V0,A0,F0,ans+1,ans-1,ans+2].filter(x=>x!==ans&&x>0),
+  return numC(ans,Object.assign(T0,{prompt:`Um poliedro convexo tem ${know[kn[0]]} ${lbl[kn[0]]} e ${know[kn[1]]} ${lbl[kn[1]]}. ${Qn(lbl[what])} ${lbl[what]} tem?`,wrongs:[V0,A0,F0,ans+1,ans-1,ans+2].filter(x=>x!==ans&&x>0),
     steps:[eulerSt(),{t:'Substituir e resolver',m:what==='V'?[`V-${A0}+${F0}=2`,`V=2+${A0}-${F0}=${V0}`]:what==='A'?[`${V0}-A+${F0}=2`,`A=${V0}+${F0}-2=${A0}`]:[`${V0}-${A0}+F=2`,`F=2-${V0}+${A0}=${F0}`]}],helps:['V − A + F = 2'],tfMake:t=>`Tem ${t} ${lbl[what]}.`,meta:{kind:'euler-direct',V:V0,A:A0,F:F0,what,ans:'num'}}))}
 /* ───── contagem por tipo de faces ───── */
 function qEfaces(level){const T0=T('euler','efaces','Contar arestas e vértices pelas faces',level);let t,q,s;const opts=[];
   const REAL=[[2,3],[4,1],[4,3],[4,5],[6,3],[8,4]];
   [t,q]=pick(REAL);const A=(3*t+4*q)/2,F=t+q,V=2+A-F,ask=level===1?'A':pick(['A','V','V']);
-  return numC(ask==='A'?A:V,Object.assign(T0,{prompt:`Um poliedro convexo tem ${t} faces triangulares e ${q} faces quadrangulares (e nenhuma outra). Quantos ${ask==='A'?'arestas':'vértices'} tem?`,wrongs:[A,V,F,3*t+4*q,(ask==='A'?A:V)+1,(ask==='A'?A:V)-1].filter(x=>x!==(ask==='A'?A:V)&&x>0),
+  return numC(ask==='A'?A:V,Object.assign(T0,{prompt:`Um poliedro convexo tem ${t} faces triangulares e ${q} faces quadrangulares (e nenhuma outra). ${ask==='A'?'Quantas arestas':'Quantos vértices'} tem?`,wrongs:[A,V,F,3*t+4*q,(ask==='A'?A:V)+1,(ask==='A'?A:V)-1].filter(x=>x!==(ask==='A'?A:V)&&x>0),
     steps:[{t:'Cada aresta pertence a exatamente duas faces, por isso, somando os lados de todas as faces, cada aresta é contada duas vezes',m:[`2A=3\\times${t}+4\\times${q}=${3*t+4*q}`,`A=${A}`]},...(ask==='V'?[eulerSt(),{t:'Número de faces e aplicação da fórmula',m:[`F=${t}+${q}=${F}`,`V=2+A-F=2+${A}-${F}=${V}`]}]:[])],helps:['Soma os lados das faces: cada aresta conta duas vezes.'],tfMake:t2=>`A resposta é ${t2}.`,meta:{kind:'efaces',t,q,A,V,F,ask,ans:'num'}}))}
 /* ───── cortar cantos ───── */
 function qTrunc(level){const T0=T('euler','trunc','Cortar cantos',level),k=pick(Object.keys(REG)),R=REG[k],j=level===1?1:ri(1,Math.min(3,R.V-1)),what=pick(['V','A','F']),K=R.fv;
   // cortar um vértice por um plano que corta as K arestas que nele concorrem (em pontos interiores)
   const V2=R.V+j*(K-1),A2=R.A+j*K,F2=R.F+j,ans={V:V2,A:A2,F:F2}[what],nm={V:'vértices',A:'arestas',F:'faces'}[what];
-  return numC(ans,Object.assign(T0,{prompt:`Num ${k} cortam-se ${j===1?'um canto':j+' cantos'} (${j===1?'um plano corta':'planos que cortam'} as ${K} arestas que concorrem em ${j===1?'um vértice':'cada vértice'}, em pontos interiores, sem se cruzarem). Quantos ${nm} tem o novo poliedro?`,figure:solidFig(SOLIDS[R.key](),{th:-30,tilt:24}),wrongs:[R.V,R.A,R.F,V2,A2,F2,ans+1,ans-1].filter(x=>x!==ans&&x>0),
+  return numC(ans,Object.assign(T0,{prompt:`Num ${k} cortam-se ${j===1?'um canto':j+' cantos'} (${j===1?'um plano corta':'planos que cortam'} as ${K} arestas que concorrem em ${j===1?'um vértice':'cada vértice'}, em pontos interiores, sem se cruzarem). ${Qn(nm)} ${nm} tem o novo poliedro?`,figure:solidFig(SOLIDS[R.key](),{th:-30,tilt:24}),wrongs:[R.V,R.A,R.F,V2,A2,F2,ans+1,ans-1].filter(x=>x!==ans&&x>0),
     steps:[{t:`Em cada canto cortado: desaparece 1 vértice, surgem ${K} novos (um em cada aresta cortada), ${K} novas arestas (o contorno do corte) e 1 nova face`,m:[`V=${R.V}-${j}+${K*j}=${V2}`,`A=${R.A}+${K*j}=${A2}`,`F=${R.F}+${j}=${F2}`]},{t:'Verificação com a fórmula de Euler',m:[`${V2}-${A2}+${F2}=${V2-A2+F2}`]}],helps:['Conta o que desaparece e o que aparece em cada corte.'],tfMake:t=>`O novo poliedro tem ${t} ${nm}.`,meta:{kind:'trunc',k,j,K,V:R.V,A:R.A,F:R.F,V2,A2,F2,what,ans:'num'}}))}
 /* ───── poliedros regulares ───── */
 const RN=Object.keys(REG);
@@ -185,7 +186,7 @@ function qRname(level){const T0=T('reg','rname','Reconhecer poliedros regulares'
   return choiceQ(Object.assign(T0,{prompt:`Qual é o poliedro regular cujas faces são ${R.faceTxt} e em que em cada vértice concorrem ${R.fv} faces${R.faceN===3?'':''}?`,answer:`\\text{${k}}`,answerText:k,mc:chooseText(k,RN.filter(x=>x!==k),4),steps:[{t:'Comparar com a tabela dos poliedros regulares',m:[],text:`Faces: ${R.faceTxt}; ${R.fv} faces em cada vértice → ${k}.`}],helps:['Triângulos: 3 por vértice (tetraedro), 4 (octaedro), 5 (icosaedro).'],tf:null,meta:{kind:'rname-desc2',k,fv:R.fv,faceN:R.faceN,cand,ans:'choice'}}))}
 function qRcount(level){const T0=T('reg','rcount','Elementos dos poliedros regulares',level),k=pick(RN),R=REG[k],what=pick(['V','A','F','fv']),lbl={V:'vértices',A:'arestas',F:'faces',fv:'faces concorrem em cada vértice'}[what];
   const ans=R[what];
-  const prompt=what==='fv'?`Quantas faces concorrem em cada vértice do ${k}?`:`Quantos ${lbl} tem o ${k}?`;
+  const prompt=what==='fv'?`Quantas faces concorrem em cada vértice do ${k}?`:`${Qn(lbl)} ${lbl} tem o ${k}?`;
   const withFig=level<3;
   return numC(ans,Object.assign(T0,{prompt,figure:withFig?solidFig(SOLIDS[R.key](),{th:pick([-30,28]),tilt:24}):undefined,wrongs:[R.V,R.A,R.F,R.fv,ans+1,ans-1,ans+2].filter(x=>x!==ans&&x>0),
     steps:what==='A'?[{t:'Cada face tem '+R.faceN+' lados e cada aresta é comum a duas faces',m:[`A=\\dfrac{${R.F}\\times${R.faceN}}{2}=${R.A}`]}]:what==='V'?[{t:'Cada vértice pertence a '+R.fv+' faces. Somando os cantos de todas as faces, cada vértice conta '+R.fv+' vezes',m:[`V=\\dfrac{${R.F}\\times${R.faceN}}{${R.fv}}=${R.V}`]}]:[{t:`O ${k}`,m:[],text:`${R.F} faces (${R.faceTxt}), ${R.V} vértices, ${R.A} arestas, ${R.fv} faces em cada vértice. Confirma: ${R.V}−${R.A}+${R.F}=2.`}],helps:['Usa o número de faces e o tipo de face.'],tfMake:t=>`A resposta é ${t}.`,meta:{kind:'rcount',k,what,ans:'num'}}))}
@@ -194,7 +195,7 @@ function qRwhy(level){const T0=T('reg','rwhy','Porque só há cinco?',level),[nm
   const mode=level===1?'angle':pick(['angle','max','max']);
   if(mode==='angle'){const a=N===7?null:ang;if(a===null)return qRwhy(level);return numC(a,Object.assign(T0,{prompt:`Qual é a amplitude, em graus, de cada ângulo interno de um ${NS[N]} regular?`,unit:'°',answerTex:`${a}^\\circ`,wrongs:[180-a,a+10,a-10,360/N,2*a],steps:[{t:'Soma dos ângulos internos de um polígono de n lados: (n − 2) × 180°. No polígono regular dividem-se por n',m:[`\\dfrac{(${N}-2)\\times180^\\circ}{${N}}=${a}^\\circ`]}],helps:['(n − 2) × 180° ÷ n'],tfMake:t=>`Cada ângulo mede ${t}°.`,meta:{kind:'rwhy-angle',N,a,ans:'num'}}))}
   if(N===7)return qRwhy(level);
-  return numC(mx,Object.assign(T0,{prompt:`Num vértice de um poliedro, a soma dos ângulos das faces concorrentes tem de ser inferior a 360°. Quantos ${nm} (no máximo) podem concorrer num vértice?`,wrongs:[mx+1,mx-1,mx+2,3,4,6].filter(x=>x!==mx&&x>=0),
+  return numC(mx,Object.assign(T0,{prompt:`Num vértice de um poliedro, a soma dos ângulos das faces concorrentes tem de ser inferior a 360°. ${Qn(nm)} ${nm} (no máximo) podem concorrer num vértice?`,wrongs:[mx+1,mx-1,mx+2,3,4,6].filter(x=>x!==mx&&x>=0),
     steps:[{t:`Cada ângulo mede ${ang}°. Com k faces: k × ${ang}° < 360°`,m:[`k<\\dfrac{360}{${ang}}=${fmtTex(360/ang)}`]},{t:'Maior k inteiro',m:[`k=${mx}`]},{t:ok?'Como se precisam de pelo menos 3 faces por vértice, é possível formar poliedros regulares':'Como são precisas pelo menos 3 faces por vértice, não existe nenhum poliedro regular com estas faces',m:[],text:ok?`Com ${nm}: ${mx>=3?[...Array(mx-2)].map((_,i)=>i+3).join(', '):''} faces por vértice.`:undefined}],helps:['k × ângulo < 360°.'],tfMake:t=>`No máximo ${t}.`,meta:{kind:'rwhy-max',N,ang,mx,ans:'num'}}))}
 /* ───── V/F e erros ───── */
 const TFB=[
