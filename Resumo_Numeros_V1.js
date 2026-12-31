@@ -3,7 +3,7 @@
 (function(){'use strict';
 const T=String.raw,RS=window.MathLabResumo;if(!RS)return;const H=RS.h,S=RS.svg;
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[ri(0,a.length-1)],gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
-const dec=x=>String(+(+x).toFixed(4)).replace('.',',');
+const dec=x=>String(+(+x).toFixed(4)).replace('.','{,}');
 const fr=(n,d)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d)||1;n/=g;d/=g;return d===1?String(n):(n<0?'-':'')+'\\frac{'+Math.abs(n)+'}{'+d+'}'};
 const sg=n=>n<0?'('+n+')':String(n);
 const file=(location.pathname.split('/').pop()||'').toLowerCase();
@@ -52,7 +52,21 @@ const POT=[
 ];
 const NC=[
 {id:'nc',ic:'🔬',t:'Notação científica',short:'Notação científica',key:T`Um número está em <b>notação científica</b> se se escreve \(a\times10^n\), com \(1\leq a<10\) e \(n\) inteiro. Para números <b>grandes</b>, \(n\) é positivo (desloca-se a vírgula para a esquerda); para números <b>pequenos</b>, \(n\) é negativo.`,formula:H.formula(T`\(a\times10^n,\quad1\le a<10\)`),by:{7:{key:T`Um número está em <b>notação científica</b> se se escreve \(a\times10^n\), com \(1\leq a<10\) e \(n\) natural. Serve para escrever números <b>grandes</b>: desloca-se a vírgula para a esquerda tantas casas quantas as do expoente.`,formula:H.formula(T`\(a\times10^n,\quad1\le a<10,\ n\in\mathbb N\)`)}},ex:H.ex(T`Escreve \(45\,000\,000\) em notação científica.`,[T`\(4{,}5\) tem um só algarismo antes da vírgula`,T`Deslocam-se \(7\) casas`],T`\(4{,}5\times10^{7}\)`),warn:T`\(12\times10^5\) <b>não</b> está em notação científica (\(12\geq10\)).`,dyn:dynSci},
-{id:'op',ic:'🧮',t:'Operações em notação científica',short:'Operações',key:T`<b>Produto</b>: multiplicam-se os números e somam-se os expoentes. <b>Quociente</b>: dividem-se os números e subtraem-se os expoentes. Ajusta no fim para que \(1\le a<10\). Na <b>adição</b>, escreve primeiro as parcelas com o mesmo expoente.`,ex:H.ex(T`Calcula \((3\times10^4)\times(5\times10^3)\).`,[T`\(3\times5=15\); \(10^{4+3}=10^7\)`,T`\(15\times10^7=1{,}5\times10^8\)`],T`\(1{,}5\times10^{8}\)`)},
+{id:'op',ic:'🧮',t:'Operações em notação científica',short:'Operações',y:[7,8],
+ key:T`<b>Produto</b>: multiplicam-se os números e somam-se os expoentes. <b>Quociente</b>: dividem-se os números e subtraem-se os expoentes. <b>Adição e subtração</b>: só se fazem com o <b>mesmo expoente</b>; somam-se ou subtraem-se os números e mantém-se a potência de \(10\). No fim, ajusta para que \(1\le a<10\).`,
+ by:{
+ 7:{ex:
+  H.ex(T`<b>Produto:</b> \((3\times10^{4})\times(5\times10^{3})\)`,[T`\(3\times5=15\) e \(10^{4+3}=10^{7}\)`,T`\(15\times10^{7}=1{,}5\times10^{8}\)`],T`\(1{,}5\times10^{8}\)`)+
+  H.ex(T`<b>Quociente:</b> \((2{,}4\times10^{7})\div(3\times10^{3})\)`,[T`\(2{,}4\div3=0{,}8\) e \(10^{7-3}=10^{4}\)`,T`\(0{,}8\times10^{4}=8\times10^{3}\)`],T`\(8\times10^{3}\)`)+
+  H.ex(T`<b>Adição:</b> \(3{,}2\times10^{5}+4{,}5\times10^{4}\)`,[T`Mesmo expoente: \(4{,}5\times10^{4}=0{,}45\times10^{5}\)`,T`\((3{,}2+0{,}45)\times10^{5}\)`],T`\(3{,}65\times10^{5}\)`)+
+  H.ex(T`<b>Subtração:</b> \(7{,}1\times10^{6}-2{,}5\times10^{5}\)`,[T`Mesmo expoente: \(2{,}5\times10^{5}=0{,}25\times10^{6}\)`,T`\((7{,}1-0{,}25)\times10^{6}\)`],T`\(6{,}85\times10^{6}\)`)},
+ 8:{ex:
+  H.ex(T`<b>Produto:</b> \((4\times10^{-3})\times(2{,}5\times10^{-2})\)`,[T`\(4\times2{,}5=10\) e \(10^{-3+(-2)}=10^{-5}\)`,T`\(10\times10^{-5}=1\times10^{-4}\)`],T`\(1\times10^{-4}\)`)+
+  H.ex(T`<b>Quociente:</b> \((9\times10^{-5})\div(3\times10^{-8})\)`,[T`\(9\div3=3\) e \(10^{-5-(-8)}=10^{3}\)`],T`\(3\times10^{3}\)`)+
+  H.ex(T`<b>Adição:</b> \(5{,}2\times10^{-3}+3\times10^{-4}\)`,[T`Mesmo expoente: \(3\times10^{-4}=0{,}3\times10^{-3}\)`,T`\((5{,}2+0{,}3)\times10^{-3}\)`],T`\(5{,}5\times10^{-3}\)`)+
+  H.ex(T`<b>Subtração:</b> \(8\times10^{-2}-6\times10^{-3}\)`,[T`Mesmo expoente: \(6\times10^{-3}=0{,}6\times10^{-2}\)`,T`\((8-0{,}6)\times10^{-2}\)`],T`\(7{,}4\times10^{-2}\)`)}},
+ ex:'',
+ warn:T`Na adição e na subtração <b>não</b> se somam os expoentes: primeiro igualam-se os expoentes.`},
 {id:'neg',ic:'🔹',t:'Números muito pequenos: expoente negativo',short:'Expoente negativo',y:[8],key:T`Para números pequenos, \(n\) é <b>negativo</b>: desloca-se a vírgula para a direita. \(0{,}00032=3{,}2\times10^{-4}\).`,ex:H.ex(T`Escreve \(0{,}0000075\) em notação científica.`,[T`Desloca-se a vírgula \(6\) casas para a direita`],T`\(7{,}5\times10^{-6}\)`)}
 ];
 const DIZ=[

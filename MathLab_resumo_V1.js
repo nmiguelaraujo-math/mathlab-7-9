@@ -24,6 +24,7 @@ const CSS=`
 .mlr-head{background:linear-gradient(125deg,#263f9e,#5b54d8 68%,#7568e8);color:#fff;padding:14px 16px;display:flex;gap:10px;align-items:flex-start}
 .mlr-head h2{margin:0;font-size:1.15rem;line-height:1.3;flex:1}.mlr-head h2 small{display:block;font-weight:400;opacity:.85;font-size:.82rem;margin-top:2px}
 .mlr-head button{font:inherit;font-weight:650;cursor:pointer;border:1px solid #ffffff88;background:#ffffff22;color:#fff;border-radius:9px;padding:7px 11px}
+.mlr-head button{flex:0 0 auto!important;width:auto!important;min-width:0!important;white-space:nowrap}
 .mlr-head button:hover{background:#ffffff40}
 .mlr-chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px;background:#fff;border-bottom:1px solid #d8e2ef}
 .mlr-chips button{font:inherit;font-size:.82rem;cursor:pointer;border:1px solid #cbd9ee;background:#f7faff;color:#2448ad;border-radius:99px;padding:4px 10px}
