@@ -1,0 +1,35 @@
+/* MathLab 7–9 · tema comum V1 · alinha os módulos antigos com o padrão (Equações do 2.º grau) */
+html{background:#f3f6fb}
+body{font-family:Aptos,Arial,Helvetica,sans-serif!important;background:#f3f6fb!important;color:#172b46;line-height:1.5;margin:0}
+body>header.moduleHero{background:linear-gradient(110deg,#263c9c,#6255dc)!important;color:#fff!important;padding:23px 18px 30px!important;margin:0!important;border-radius:0!important;box-shadow:none!important;max-width:none!important;width:auto!important;display:block!important;text-align:left}
+.moduleHero .heroInner{max-width:1024px;margin:0 auto}
+.moduleHero h1{margin:0!important;font-size:2.6rem!important;line-height:1.5;font-weight:700;color:#fff!important;letter-spacing:0!important;text-shadow:none}
+.moduleHero p{margin:.3rem 0!important;font-size:1rem!important;color:#fff!important;opacity:1!important}
+.platform-nav{max-width:1060px;margin:16px auto 0!important;padding:0 18px!important}
+.platform-nav a{display:inline-block;border:1px solid #cbd9ee;border-radius:10px;background:#fff;padding:10px 16px;font-weight:500;font-size:1rem;color:#315ee7!important;text-decoration:none;position:static!important}
+.platform-nav a:hover{text-decoration:underline}
+main,main.wrap,.wrap{max-width:1060px!important;margin:24px auto!important;padding:0 18px!important;background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+main>.content{padding:0!important;margin:0!important;max-width:none!important}
+footer{text-align:center;padding:24px;color:#66758a;background:transparent!important;font-size:1rem;margin:0}
+/* barra de modos */
+.mode-switch,.modes,.tabs,.mode{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;background:#e9eefb!important;padding:8px!important;border-radius:17px!important;margin:14px 0 22px!important;border:0!important;box-shadow:none!important}
+.mode-switch button,.modes button,.tabs button,.mode button{font-family:Arial,Helvetica,sans-serif;font-size:1.02rem!important;font-weight:700!important;color:#253a60!important;background:transparent!important;border:0!important;border-radius:10px!important;padding:14px 10px!important;cursor:pointer;text-align:center;box-shadow:none!important}
+.mode-switch button.active,.modes button.active,.tabs button.active,.mode button.active{background:#315ee7!important;color:#fff!important}
+/* botões principais */
+#new,#gerar,#generateSheet,#makeSheet,#wsGenerate,#next,#make,#teststart,button.primary{font-family:Arial,Helvetica,sans-serif;border:0!important;background:#315ee7!important;color:#fff!important;border-radius:12px!important;font-weight:800;font-size:1rem}
+#new,#gerar,#next{padding:15px!important;width:100%}
+/* cartões e painéis */
+.card:not(.mode-switch),.panel,.card-box{background:#fff!important;border:1px solid #d8e1ef!important;border-radius:18px!important;box-shadow:0 8px 30px #183c7610!important}
+.choice,.ml-choice,.choice-card{border-radius:12px!important}
+select,input[type=number],input[type=text]{font-family:inherit;border:1px solid #c9d5ee;border-radius:8px;background:#fff}
+@media(max-width:720px){.moduleHero h1{font-size:1.9rem!important}body>header.moduleHero{padding:20px 16px 24px!important}}
+@media print{.platform-nav,.moduleHero{display:none!important}}
+
+body{padding:0!important}
+.container{max-width:1060px!important;margin:24px auto!important;padding:0 18px!important;background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+.container>h2:first-child{display:none}
+body>.platform-nav{width:auto}
+.platform-nav .platform-nav-inner{display:block}
+.platform-nav{display:block!important;text-align:left!important}
+.year-choice{color:#2448ad!important;background:#fff!important;border:1px solid #cbd9ee!important;font-family:Arial,Helvetica,sans-serif}
+.year-choice.active{background:#315ee7!important;color:#fff!important;border-color:#315ee7!important}
