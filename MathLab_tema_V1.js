@@ -66,11 +66,25 @@ function sheetText(){
    var kind=/^tipos? de exercício$/i.test(t)?'Tipos de exercício':/^(número de (questões|exercícios)( por (tipo|conteúdo))?|quantidades?( de cada grupo)?)$/i.test(t)?'Número de questões':null;
    if(kind){n++;var v=n+'. '+kind;if(e.textContent!==v)e.textContent=v;e.classList.add('mltSheetSec')}
   })})}
+
+/* ===== fase 3: rótulos iguais nos botões de apoio ===== */
+var LAB=[[/^solução$/i,'Ver resposta'],[/^(ver (apenas )?solução)$/i,'Ver resposta'],[/^(ocultar|esconder) solução$/i,'Ocultar resposta'],
+ [/^resolução$/i,'Ver resolução'],[/^ver passos da resolução$/i,'Ver resolução'],[/^(ocultar|esconder) (resolução|passos( da resolução)?)$/i,'Ocultar resolução'],
+ [/^regras$/i,'Ver regras'],[/^consultar regras$/i,'Ver regras'],[/^(ocultar|esconder) regras$/i,'Ocultar regras'],
+ [/^preciso de ajuda$/i,'Ajuda'],[/^(começar|iniciar) teste$/i,'Começar teste de 10 questões']];
+function labelsNorm(){
+ [].forEach.call(document.querySelectorAll('button,.btn-solucao,.btn-passos,.btn-teoria'),function(b){
+  if(b.children.length||b.closest('.paper,#wsPaper,#paper,.mlr,.mlt-setup'))return;
+  var t=b.textContent.trim();if(!t||t.length>40)return;
+  for(var i=0;i<LAB.length;i++)if(LAB[i][0].test(t)){if(t!==LAB[i][1])b.textContent=LAB[i][1];return}
+ });
+ [].forEach.call(document.querySelectorAll('#answerPanel > h2'),function(h){if(/^solução$/i.test(h.textContent.trim()))h.textContent='Resposta'});
+}
 var FOOT='MathLab — Pratica hoje. Supera-te amanhã.';
 function body0(){return document.body}
 function $(s,r){return (r||document).querySelector(s)}
 function init(){
- if(HAS_HERO_ALREADY[F]){var ft0=$('body > footer, footer')||body0().appendChild(document.createElement('footer'));ft0.textContent=FOOT;try{headings();sheetText()}catch(e){}var t0;try{new MutationObserver(function(){clearTimeout(t0);t0=setTimeout(function(){try{sheetText()}catch(e){}},200)}).observe(document.body,{childList:true,subtree:true})}catch(e){}return}
+ if(HAS_HERO_ALREADY[F]){var ft0=$('body > footer, footer')||body0().appendChild(document.createElement('footer'));ft0.textContent=FOOT;try{headings();sheetText();labelsNorm()}catch(e){}var t0;try{new MutationObserver(function(){clearTimeout(t0);t0=setTimeout(function(){try{sheetText();labelsNorm()}catch(e){}},120)}).observe(document.body,{childList:true,subtree:true})}catch(e){}return}
 
  var body=document.body;if(body.dataset.mlTema)return;body.dataset.mlTema='1';
  var md=$('.modes');if(md&&md.parentNode&&md.parentNode.classList.contains('card')&&md.parentNode.children.length===1){md.parentNode.replaceWith(md)}
@@ -110,8 +124,8 @@ function init(){
  if(!ft){ft=document.createElement('footer');body.appendChild(ft)}
  ft.textContent=FOOT;
  try{cardify()}catch(e){}
- try{headings();labels();sheetText()}catch(e){}
- var tmr;try{new MutationObserver(function(){clearTimeout(tmr);tmr=setTimeout(function(){try{sheetText()}catch(e){}},200)}).observe(body,{childList:true,subtree:true})}catch(e){}
+ try{headings();labels();sheetText();labelsNorm()}catch(e){}
+ var tmr;try{new MutationObserver(function(){clearTimeout(tmr);tmr=setTimeout(function(){try{sheetText();labelsNorm()}catch(e){}},120)}).observe(body,{childList:true,subtree:true})}catch(e){}
 }
 function run(){try{init()}catch(e){if(window.console)console.warn('tema',e)}
  setTimeout(function(){try{headings();labels()}catch(e){}},500);setTimeout(function(){try{headings()}catch(e){}},1500);
