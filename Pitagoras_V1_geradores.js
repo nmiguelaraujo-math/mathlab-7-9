@@ -10,7 +10,7 @@ function simp(n){let k=1,m=n;for(let f=2;f*f<=m;f++)while(m%(f*f)===0){m/=f*f;k*
 function radTex(n){if(isSq(n))return String(Math.sqrt(n));const {k,m}=simp(n);return (k===1?'':k)+`\\sqrt{${m}}`}
 const TRI=[[3,4,5],[5,12,13],[6,8,10],[8,15,17],[9,12,15],[12,16,20],[7,24,25],[15,20,25],[20,21,29],[9,40,41],[10,24,26],[12,35,37],[16,30,34],[18,24,30],[21,28,35]];
 const UNITS=['cm','m','dm','mm'];
-const LV=['','Principiante','Intermédio','Especialista'];
+const LV=['','Base','Consolidação','Desafio'];
 let uid=0;
 function base(o){return Object.assign({id:'PIT-'+(++uid)+'-'+Math.random().toString(36).slice(2,6),level:1,helps:[],steps:[],figure:null,solutionFigure:null},o)}
 const ucm=u=>`\\text{ ${u}}`;

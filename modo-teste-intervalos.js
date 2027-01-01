@@ -2,7 +2,7 @@
 const api=window.__intervals;if(!api)return;
 const $=s=>document.querySelector(s),ri=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,pick=a=>a[ri(0,a.length-1)],shuffle=a=>{const b=[...a];for(let i=b.length-1;i;i--){const j=ri(0,i);[b[i],b[j]]=[b[j],b[i]]}return b};
 const {I,ep,NEG,POS,notation,condition,contains,intersection,union,setTex,integerList,graph}=api;
-const levelName=['','Principiante','Intermédio','Especialista'],storeKey='mathlab-intervalos-teste-v1';let state=null;
+const levelName=['','Base','Consolidação','Desafio'],storeKey='mathlab-intervalos-teste-v1';let state=null;
 const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),math=s=>esc(s),fmt=n=>String(n).replace('.',',');
 function typeset(){if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise()}
 function right(text,visual=''){return{text,visual,correct:true,feedback:''}}

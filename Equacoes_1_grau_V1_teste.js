@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const $=s=>document.querySelector(s),ri=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,pick=a=>a[ri(0,a.length-1)],shuffle=a=>{const b=[...a];for(let i=b.length-1;i;i--){const j=ri(0,i);[b[i],b[j]]=[b[j],b[i]]}return b};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const levels=['','Principiante','Intermédio','Especialista'],storeKey='mathlab-equacoes-teste-v2';let state=null;
+const levels=['','Base','Consolidação','Desafio'],storeKey='mathlab-equacoes-teste-v2';let state=null;
 const optionQuestion=(topic,prompt,statement,correct,wrong,steps,generator,isText=false)=>{const raw=[{text:correct,ok:true,feedback:''},...wrong.map((text,i)=>({text,ok:false,feedback:['Confirma a operação inversa e os sinais.','Substitui o valor na equação inicial para verificares.','Revê a propriedade aplicada neste passo.'][i%3]}))],options=shuffle(raw);return{type:'choice',topic,prompt,statement,options,correct:options.findIndex(o=>o.ok),answerTex:correct,steps,generator,isText}};
 const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
 function ratTex(v){

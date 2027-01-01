@@ -2,7 +2,7 @@
 const G=window.MathLabPitagoras;if(!G)return;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const ri=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=ri(0,i);[b[i],b[j]]=[b[j],b[i]]}return b};
-const LV=['','Principiante','Intermédio','Especialista'];
+const LV=['','Base','Consolidação','Desafio'];
 const TR={calc:'Calcular lados',recip:'Reconhecer e conceitos',geom:'Figuras e distâncias',problems:'Problemas'};
 function typeset(){try{window.MathJax?.typesetPromise?.()}catch(e){console.warn(e)}}
 const tex=(s,d=false)=>d?'\\['+s+'\\]':'\\('+s+'\\)';
@@ -69,7 +69,7 @@ labBuild();
 /* ───── modo teste ───── */
 const testState={items:[],answers:[],index:0,review:false},testConfig={level:2,types:['calc','recip','geom','problems']};
 function renderTestConfig(){
- $('#testBody').innerHTML=`<div class="testConfig"><h2>Configurar modo teste</h2><p>Escolhe a dificuldade e os conteúdos. O teste terá 10 questões.</p><div class="testConfigGrid"><label>Dificuldade<select id="testLevel"><option value="1">Principiante</option><option value="2">Intermédio</option><option value="3">Especialista</option></select></label></div><h3>Tipos de questões</h3><div class="testCheckGrid">${Object.entries(TR).map(([k,l])=>`<label><input type="checkbox" data-test-type="${k}"> ${l}</label>`).join('')}</div><p id="testConfigWarning" class="testConfigWarning" aria-live="polite"></p><button id="beginTest" class="primary testStart">Começar teste de 10 questões</button></div>`;
+ $('#testBody').innerHTML=`<div class="testConfig"><h2>Configurar modo teste</h2><p>Escolhe a dificuldade e os conteúdos. O teste terá 10 questões.</p><div class="testConfigGrid"><label>Dificuldade<select id="testLevel"><option value="1">Base</option><option value="2">Consolidação</option><option value="3">Desafio</option></select></label></div><h3>Tipos de questões</h3><div class="testCheckGrid">${Object.entries(TR).map(([k,l])=>`<label><input type="checkbox" data-test-type="${k}"> ${l}</label>`).join('')}</div><p id="testConfigWarning" class="testConfigWarning" aria-live="polite"></p><button id="beginTest" class="primary testStart">Começar teste de 10 questões</button></div>`;
  $('#testLevel').value=String(testConfig.level);
  $$('[data-test-type]').forEach(x=>{x.checked=testConfig.types.includes(x.dataset.testType);x.onchange=()=>{testConfig.types=$$('[data-test-type]:checked').map(y=>y.dataset.testType)}});
  $('#testLevel').onchange=e=>testConfig.level=+e.target.value;

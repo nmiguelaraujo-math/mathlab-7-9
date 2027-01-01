@@ -3,7 +3,7 @@
    Cada questão devolvida pelo gerador do módulo tem: type, prompt, statement, options|cards|expected, answerTex, steps, topic.
    Tipos de questão suportados: choice, representation, membership, sign, truefalse, fill, numeric, order. */
 (()=>{'use strict';
-const $=s=>document.querySelector(s),levels=['','Principiante','Intermédio','Especialista'];
+const $=s=>document.querySelector(s),levels=['','Base','Consolidação','Desafio'];
 const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const dec=t=>esc(t).replace(/(\d),(\d)/g,'$1{,}$2');
 /* Uma opção que é só \text{frase} escreve-se como texto normal (quebra linha); o resto, como fórmula. */
@@ -18,7 +18,7 @@ function init(cfg){
  const mode=$('#worksheetMode');if(!mode)return;
  const free=$('#freeMode'),test=$('#testMode'),bFree=$('#freeModeBtn'),bSheet=$('#worksheetModeBtn'),bTest=$('#testModeBtn');
  mode.innerHTML=`<section class="ws-card ws-builder"><h2>Criar ficha de trabalho</h2><p>Define a composição da ficha. Os exercícios usam os mesmos geradores do treino livre e do modo teste.</p>
-<div class="ws-grid"><label>Ano<select id="wsYear">${cfg.anos.map(a=>`<option value="${a.v}">${a.l}</option>`).join('')}</select></label><label>Grau de dificuldade<select id="wsLevel"><option value="1">Principiante</option><option value="2">Intermédio</option><option value="3">Especialista</option></select></label><label>Organização<select id="wsOrder"><option value="grouped">Agrupar por tipo</option><option value="mixed">Misturar exercícios</option></select></label></div>
+<div class="ws-grid"><label>Ano<select id="wsYear">${cfg.anos.map(a=>`<option value="${a.v}">${a.l}</option>`).join('')}</select></label><label>Grau de dificuldade<select id="wsLevel"><option value="1">Base</option><option value="2">Consolidação</option><option value="3">Desafio</option></select></label><label>Organização<select id="wsOrder"><option value="grouped">Agrupar por tipo</option><option value="mixed">Misturar exercícios</option></select></label></div>
 <h3>Número de questões por tipo</h3><div id="wsQuantities"></div><div class="ws-total"><span id="wsWarning"></span><strong>Total: <b id="wsTotal">0</b> questões</strong></div><button id="wsGenerate" class="primary">Gerar ficha</button></section>
 <section id="wsPreview" class="ws-card hidden-mode"><div class="ws-toolbar"><button id="wsBack">Alterar configuração</button><button id="wsRegenerate">Gerar outra ficha</button><button id="wsSolutions">Ver soluções</button><button id="wsPrint" class="primary">Imprimir / Guardar PDF</button></div><article id="wsPaper" class="ws-paper"></article></section>`;
  document.head.insertAdjacentHTML('beforeend',`<style>

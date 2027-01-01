@@ -61,7 +61,7 @@ const SB=root.MathLabSandbox.make();const A=root.MathLabAdapt;
 
 const groups={concept:['understand','compare'],calc:['operations','expressions'],problems:['problems']};
 const labels={concept:'Compreender e representar',calc:'Operações e expressões',problems:'Problemas e aplicações'};
-const levels=['','Principiante','Intermédio','Especialista'];
+const levels=['','Base','Consolidação','Desafio'];
 const state={mode:'free',group:'concept',level:1,sheetLevel:2,testGroups:Object.keys(groups),sheetGroups:Object.keys(groups),testLevel:2,testCount:10,counts:{understand:0,compare:0,operations:0,expressions:0,problems:0},history:[],current:null,test:[],index:0,responses:[],showSolutions:false};
 const categoryNames={understand:'Compreender e representar',compare:'Comparar e ordenar',operations:'Adicionar e subtrair',expressions:'Expressões e estratégias',problems:'Problemas'};
 const typeset=()=>{if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise().catch(()=>{});};

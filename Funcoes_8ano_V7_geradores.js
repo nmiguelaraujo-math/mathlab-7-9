@@ -24,7 +24,7 @@ function kindsFor(family,skill='todas'){
 }
 function updateSkills(id,family){const el=$(id);if(!el)return;const keys=Object.keys(targeted[family]||{});el.innerHTML='<option value="todas">Todas as competências</option>'+keys.map(k=>`<option value="${k}">${skillLabels[k]}</option>`).join('');el.disabled=family==='misto';}
 const ri=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,pick=a=>a[ri(0,a.length-1)],fmt=n=>Number.isInteger(n)?String(n):String(+n.toFixed(5)).replace('.',','),num=v=>{let t=cleanInput(v).replace(',','.');if(/^[-+]?\d+(?:\.\d+)?\/[-+]?\d+(?:\.\d+)?$/.test(t)){let [a,b]=t.split('/').map(Number);return b?a/b:NaN}return Number(t)},eq=(a,b)=>Number.isFinite(a)&&Math.abs(a-b)<1e-4;
-const levels=['','Principiante','Intermédio','Especialista'];
+const levels=['','Base','Consolidação','Desafio'];
 const math=x=>'\\('+x+'\\)',sg=n=>n<0?'-'+Math.abs(n):'+'+n;
 const coef=()=>pick(level===1?[1,2,3,4]:level===2?[-4,-3,-2,2,3,4]:[-4,-3,-2,-1.5,-0.5,0.5,1.5,2,2.5,3,4]);
 const nonzero=(a,b)=>{let n=ri(a,b);while(!n)n=ri(a,b);return n};

@@ -2,7 +2,7 @@
 window.createMathLabTest=function(config){
  const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
  const shuffle=a=>{const b=[...a];for(let i=b.length-1;i;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
- const levelName=['','Principiante','Intermédio','Especialista'];let state=null;
+ const levelName=['','Base','Consolidação','Desafio'];let state=null;
  const opt=x=>{const m=/^\\text\{([^{}]*)\}$/.exec(String(x).trim());return m?esc(m[1]):`\\(${esc(x)}\\)`};
  function stepBlock(s){const x=String(s),p=x.replace(/\\text\{[^}]*\}/g,'').replace(/\\[a-zA-Z]+/g,'');return(/[A-Za-zÀ-ÿ]{4,}/.test(p)&&!/\\text\{/.test(x))?`<div class="reason">${esc(x)}</div>`:`<div class="step"><div class="math">\\[${esc(x)}\\]</div></div>`}
  function typeset(){if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise()}

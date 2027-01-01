@@ -10,7 +10,7 @@ const SB=root.MathLabSandbox.make();const A=root.MathLabAdapt;
   const $ = id => document.getElementById(id);
   const rnd = (min,max) => Math.floor(Math.random()*(max-min+1))+min;
   const pick = list => list[rnd(0,list.length-1)];
-  const levelNames = {1:'Principiante',2:'Intermédio',3:'Especialista'};
+  const levelNames = {1:'Base',2:'Consolidação',3:'Desafio'};
   const typeNames = {calcular:'Cálculo estratégico',unica:'Uma única potência',completar:'Completar',comparar:'Comparar e ordenar',positivo:'Expoentes positivos',selecao:'Seleção e análise de erros',problema:'Problemas e desafios'};
   let atual = null;
 
@@ -275,7 +275,7 @@ const SB=root.MathLabSandbox.make();const A=root.MathLabAdapt;
       return result({category:c,instruction:'Escreve na forma de uma única potência.',question:q,answer:powerLatex(b,final),steps:[{t:product?'Mantemos a base e adicionamos os expoentes.':'Mantemos a base e subtraímos os expoentes.',m:product?q+'='+baseLatex(b)+'^{'+expText(m)+'+'+expText(n)+'}':q+'='+baseLatex(b)+'^{'+expText(m)+'-'+expText(n)+'}'},{t:'Reduzimos o expoente.',m:powerLatex(b,final)}],rule:'Produto ou quociente de potências com a mesma base racional não nula.'});
     }
 
-    // Especialista: duas ou três operações numa única expressão.
+    // Desafio: duas ou três operações numa única expressão.
     const b=randomRationalBase(3),kind=rnd(1,2);
     if(kind===1){
       const m=pick([-4,-3,-2,2,3,4]),n=pick([-4,-3,-2,2,3,4]),d=pick([-3,-2,-1,1,2,3]),final=m+n-d;

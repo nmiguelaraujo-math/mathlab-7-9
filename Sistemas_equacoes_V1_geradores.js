@@ -15,7 +15,7 @@ const fracTex=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;if(d<0){n=-n;d=-d}return d===1?
 const pairTex=(x,y)=>`(${x},\\,${y})`;
 const setTex=(x,y)=>`S=\\left\\{${pairTex(x,y)}\\right\\}`;
 const cases=(e1,e2)=>`\\begin{cases}${e1}\\\\${e2}\\end{cases}`;
-const levelName=['','Principiante','Intermédio','Especialista'];
+const levelName=['','Base','Consolidação','Desafio'];
 
 /* ───────── formas de apresentação de uma equação ───────── */
 /* devolve {tex,canon:{a,b,c},style} */

@@ -35,7 +35,7 @@
       <div id="freeMode">
       <div class="controls">
         <div class="field"><label for="ano">Ano</label><select id="ano"><option value="7">7.º ano</option><option value="8">8.º ano</option></select></div>
-        <div class="field"><label for="nivel">Dificuldade</label><select id="nivel"><option value="1">Principiante</option><option value="2">Intermédio</option><option value="3">Especialista</option></select></div>
+        <div class="field"><label for="nivel">Dificuldade</label><select id="nivel"><option value="1">Base</option><option value="2">Consolidação</option><option value="3">Desafio</option></select></div>
         <div class="field"><label for="categoria">Tipo de exercício</label><select id="categoria"><option value="misto">Treino misto</option><option value="calcular">Calcular estrategicamente</option><option value="unica">Uma única potência</option><option value="completar">Completar base ou expoente</option><option value="comparar">Comparar e ordenar</option><option value="positivo" data-only8>Expoentes positivos</option><option value="selecao">Seleção e análise de erros</option><option value="problema">Problemas e desafios</option></select></div>
       </div>
       <button class="primary" id="gerar">Gerar novo exercício</button>
@@ -55,7 +55,7 @@
       </section>
       </div>
       <div id="testMode" class="hidden-mode">
-        <section id="testSetup" class="test-card"><h2>Modo teste</h2><div class="test-setup"><div class="field"><label for="testYear">Ano</label><select id="testYear"><option value="7">7.º ano</option><option value="8">8.º ano</option></select></div><div class="field"><label for="testLevel">Dificuldade</label><select id="testLevel"><option value="1">Principiante</option><option value="2">Intermédio</option><option value="3">Especialista</option></select></div></div><p class="test-note">10 questões · correção automática · sem calculadora. Podes avançar, recuar e alterar respostas.</p><button id="startTest" class="primary">Começar teste</button><button id="resumeTest" class="theory-toggle hidden-mode">Retomar teste guardado</button></section>
+        <section id="testSetup" class="test-card"><h2>Modo teste</h2><div class="test-setup"><div class="field"><label for="testYear">Ano</label><select id="testYear"><option value="7">7.º ano</option><option value="8">8.º ano</option></select></div><div class="field"><label for="testLevel">Dificuldade</label><select id="testLevel"><option value="1">Base</option><option value="2">Consolidação</option><option value="3">Desafio</option></select></div></div><p class="test-note">10 questões · correção automática · sem calculadora. Podes avançar, recuar e alterar respostas.</p><button id="startTest" class="primary">Começar teste</button><button id="resumeTest" class="theory-toggle hidden-mode">Retomar teste guardado</button></section>
         <section id="testRunner" class="test-card hidden-mode"><div class="progress-head"><span id="testTags" class="test-badge"></span><span id="testProgress"></span></div><div class="progress-track"><div id="progressFill" class="progress-fill"></div></div><p id="testPrompt" class="prompt"></p><div id="testStatement" class="test-statement"></div><div id="testResponse"></div><div id="questionDots" class="question-dots"></div><div class="test-nav"><button id="previousQuestion">Anterior</button><button id="nextQuestion" class="primary" style="margin:0">Seguinte</button><button id="finishTest">Terminar teste</button></div></section>
         <section id="testResult" class="test-card hidden-mode"><h2 id="resultTitle">Resultado do teste</h2><div id="resultScore" class="result-score"></div><div id="resultMessage" class="result-message"></div><div class="test-actions"><button id="reviewTest" class="primary" style="margin:0">Rever respostas</button><button id="trainErrors">Treinar os meus erros</button><button id="newTest">Fazer novo teste</button></div></section>
         <section id="testReview" class="test-card hidden-mode"><div class="progress-head"><h2>Revisão do teste</h2><button id="closeReview" style="width:auto">Voltar ao resultado</button></div><div id="reviewList"></div></section>
@@ -71,7 +71,7 @@
   const $ = id => document.getElementById(id);
   const rnd = (min,max) => Math.floor(Math.random()*(max-min+1))+min;
   const pick = list => list[rnd(0,list.length-1)];
-  const levelNames = {1:'Principiante',2:'Intermédio',3:'Especialista'};
+  const levelNames = {1:'Base',2:'Consolidação',3:'Desafio'};
   const typeNames = {calcular:'Cálculo estratégico',unica:'Uma única potência',completar:'Completar',comparar:'Comparar e ordenar',positivo:'Expoentes positivos',selecao:'Seleção e análise de erros',problema:'Problemas e desafios'};
   let atual = null;
 
@@ -336,7 +336,7 @@
       return result({category:c,instruction:'Escreve na forma de uma única potência.',question:q,answer:powerLatex(b,final),steps:[{t:product?'Mantemos a base e adicionamos os expoentes.':'Mantemos a base e subtraímos os expoentes.',m:product?q+'='+baseLatex(b)+'^{'+expText(m)+'+'+expText(n)+'}':q+'='+baseLatex(b)+'^{'+expText(m)+'-'+expText(n)+'}'},{t:'Reduzimos o expoente.',m:powerLatex(b,final)}],rule:'Produto ou quociente de potências com a mesma base racional não nula.'});
     }
 
-    // Especialista: duas ou três operações numa única expressão.
+    // Desafio: duas ou três operações numa única expressão.
     const b=randomRationalBase(3),kind=rnd(1,2);
     if(kind===1){
       const m=pick([-4,-3,-2,2,3,4]),n=pick([-4,-3,-2,2,3,4]),d=pick([-3,-2,-1,1,2,3]),final=m+n-d;

@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const $=s=>document.querySelector(s),ri=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,pick=a=>a[ri(0,a.length-1)],shuffle=a=>{const b=[...a];for(let i=b.length-1;i;i--){const j=ri(0,i);[b[i],b[j]]=[b[j],b[i]]}return b};
-const levelName=['','Principiante','Intermédio','Especialista'],storeKey='mathlab-potencias-teste-v1';let state=null;
+const levelName=['','Base','Consolidação','Desafio'],storeKey='mathlab-potencias-teste-v1';let state=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pow=(a,n)=>Math.pow(a,n),frac=(n,d)=>d===1?String(n):`\\frac{${n}}{${d}}`,exp=n=>n<0?`(${n})`:String(n);
 function make(topic,prompt,statement,correctText,wrong,steps,generator,feedback=[]){

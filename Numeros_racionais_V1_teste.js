@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s),ri=(a,b)=>Math.floor(Math.random()*(b-a+1))
 const shuffle=a=>{const b=[...a];for(let i=b.length-1;i;i--){const j=ri(0,i);[b[i],b[j]]=[b[j],b[i]]}return b};
 const {Q,add,sub,mul,div,tex}=api,neg=q=>Q(-q.n,q.d),val=q=>q.n/q.d,eq=(a,b)=>a.n===b.n&&a.d===b.d;
 const par=q=>q.n<0?`\\left(${tex(q)}\\right)`:tex(q),fmt=n=>String(+Number(n).toFixed(8)).replace('.',','),esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const levelName=['','Principiante','Intermédio','Especialista'],storeKey='mathlab-racionais-teste-v2';
+const levelName=['','Base','Consolidação','Desafio'],storeKey='mathlab-racionais-teste-v2';
 let state=null;
 
 function stepBlock(s){const x=String(s),p=x.replace(/\\text\{[^}]*\}/g,'').replace(/\\[a-zA-Z]+/g,'');return(/[A-Za-zÀ-ÿ]{4,}/.test(p)&&!/\\text\{/.test(x))?`<div class="reason">${esc(x)}</div>`:`<div class="step"><div class="math">\\[${esc(x)}\\]</div></div>`}
