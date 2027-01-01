@@ -83,7 +83,7 @@ labPBuild();labPUpdate();
 function showLab(){const t=state.training;$('#lab').classList.toggle('hidden',t==='prob');$('#labP').classList.toggle('hidden',!(t==='prob'&&state.year>=8))}
 function setYear(y){state.year=y;$$('.yearBar [data-year]').forEach(b=>{const on=+b.dataset.year===y;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
  const bl=$('#backLink');bl.href='index.html#ano-'+y;bl.textContent='← Regressar ao MathLab · '+y+'.º ano';
- try{history.replaceState(null,'',location.pathname.split('/').pop()+'?ano='+y)}catch(e){}
+ try{history.replaceState(null,'',location.pathname.split('/').pop()+'?ano='+y+(new URLSearchParams(location.search).get('resumo')==='1'?'&resumo=1':''))}catch(e){}
  $('#exercise').classList.add('hidden');$('#lab').classList.add('hidden');$('#labP').classList.add('hidden');
  if(state.mode==='sheet')renderSheetConfig();if(state.mode==='test')renderTestConfig();labUpdate();labPUpdate()}
 $$('.yearBar [data-year]').forEach(b=>b.onclick=()=>setYear(+b.dataset.year));

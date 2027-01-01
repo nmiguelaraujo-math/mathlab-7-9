@@ -169,6 +169,8 @@ function mount(cfg){
   /* ligação «teoria deste tema» nos botões de ação */
   (cfg.theory||[]).forEach(sel=>document.querySelectorAll(sel).forEach(row=>{const b=document.createElement('button');b.type='button';b.className='mlr-theory';b.textContent='📘 Teoria deste tema';b.addEventListener('click',()=>{api._all=false;let id=null;try{id=cfg.topicOf&&cfg.topicOf()}catch(e){}open(id)});row.appendChild(b)}));
   api._m={open,close};
+  /* ligação direta a partir da página de resumos: ?resumo=1 abre o painel */
+  try{if(new URLSearchParams(location.search).get('resumo')==='1')setTimeout(()=>{api._all=false;open()},500)}catch(e){}
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 }

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resumos — MathLab 7–9</title>
+<meta name="description" content="Resumos em cartões de estudo de Matemática para o 7.º, 8.º e 9.º anos: ideias-chave, fórmulas, exemplos resolvidos e erros comuns.">
+<link rel="canonical" href="https://nmiguelaraujo-math.github.io/mathlab-7-9/Resumos.html">
+<script data-goatcounter="https://mathlabnuno.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+:root{--ink:#17243b;--muted:#5d6c80;--line:#d9e3ef;--bg:#f3f6fb;--blue:#315ee7;--num:#0b7285;--alg:#6b46c1;--geo:#c25a12;--data:#0f7b4d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Aptos,"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+button,input{font:inherit}a{color:inherit}
+.platform-nav{max-width:1120px;margin:0 auto;padding:12px 20px 0}
+.platform-nav a{display:inline-block;font-weight:650;color:#2448ad;text-decoration:none;padding:6px 2px}
+.platform-nav a:hover{text-decoration:underline}
+.moduleHero{background:linear-gradient(110deg,#263c9c,#6255dc);color:#fff;margin-top:8px}
+.heroInner{max-width:1120px;margin:auto;padding:30px 20px 32px}
+.moduleHero h1{margin:0 0 6px;font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.1;letter-spacing:-.02em}
+.moduleHero p{margin:0;max-width:720px;opacity:.95}
+main{max-width:1120px;margin:auto;padding:22px 20px 50px}
+.years{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.years button{border:2px solid #c9d6ee;background:#fff;color:#2448ad;border-radius:99px;padding:8px 18px;font-weight:750;cursor:pointer}
+.years button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end;margin-bottom:10px}
+.field label{display:block;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:4px}
+.field input{width:100%;border:1px solid #b9c9dc;border-radius:12px;padding:10px 12px;background:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid #cbd9ee;background:#fff;color:#2448ad;border-radius:99px;padding:7px 13px;cursor:pointer;font-weight:650}
+.chip[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.note{color:var(--muted);font-size:.92rem;margin:4px 0 14px}
+.dgroup{margin:22px 0 6px}.dgroup h2{margin:0 0 10px;font-size:1.25rem;display:flex;align-items:center;gap:8px}
+.dgroup h2:before{content:"";width:10px;height:22px;border-radius:4px;background:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-top:5px solid var(--ac);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 16px #17345a0c}
+.card .ic{font-weight:800;color:var(--ac);font-size:1.3rem;min-height:1.6em}
+.card h3{margin:0;font-size:1.08rem;line-height:1.25}.card p{margin:0;color:var(--muted);font-size:.92rem;flex:1}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:11px;padding:9px 13px;border:2px solid #f0b429;background:#fff8e1;color:#7a4b00}
+.btn:hover{background:#ffefb8}
+.btn.sec{border-color:#c9d6ee;background:#fff;color:#2448ad}.btn.sec:hover{background:#eef3ff}
+.vid{display:none}
+.empty{padding:26px;text-align:center;color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:26px 20px 40px;font-size:.92rem}
+.num{--ac:var(--num)}.alg{--ac:var(--alg)}.geo{--ac:var(--geo)}.dat{--ac:var(--data)}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.tools{grid-template-columns:1fr}main{padding:18px 16px 40px}.platform-nav{padding:12px 16px 0}.heroInner{padding:24px 16px}}
+@media print{.platform-nav,.moduleHero,.years,.tools,.acts{display:none!important}}
+</style>
+</head>
+<body>
+<nav class="platform-nav"><a id="backLink" href="index.html">← Regressar ao MathLab</a></nav>
+<header class="moduleHero"><div class="heroInner"><h1>Resumos</h1><p>Cartões de estudo com as ideias-chave, fórmulas, exemplos resolvidos e erros comuns. Escolhe o teu ano e o tema.</p></div></header>
+<main>
+ <div class="years" id="years" role="group" aria-label="Escolher ano"><button type="button" data-y="7" aria-pressed="false">7.º ano</button><button type="button" data-y="8" aria-pressed="false">8.º ano</button><button type="button" data-y="9" aria-pressed="false">9.º ano</button></div>
+ <div class="tools"><div class="field"><label for="q">Procurar um tema</label><input id="q" type="search" placeholder="Ex.: frações, equações, raízes…" autocomplete="off"></div>
+ <div class="field"><label>Domínio</label><div class="chips" id="chips" role="group" aria-label="Filtrar por domínio"></div></div></div>
+ <p class="note" id="note"></p>
+ <div id="list"></div>
+</main>
+<footer>MathLab — Pratica hoje. Supera-te amanhã.</footer>
+<script>
+(()=>{
+const MODS=[{"y": [7], "d": "Números", "ic": "ℤ", "n": "Números inteiros", "p": "Representação, comparação, operações, expressões e problemas.", "f": "Numeros_inteiros_V3.html"}, {"y": [7, 8], "d": "Números", "ic": "ℚ", "n": "Números racionais", "p": "Frações, dízimas, comparação, operações e treino dos erros.", "f": "Numeros_racionais_V3.html"}, {"y": [7, 8], "d": "Números", "ic": "aⁿ", "n": "Potências", "p": "Regras operatórias, expressões, problemas e treino dos erros.", "f": "Potencias_V3.html"}, {"y": [7, 8], "d": "Números", "ic": "10ⁿ", "n": "Notação científica", "p": "Conversões, operações, problemas e treino dos erros.", "f": "Notacao_cientifica_V4.html"}, {"y": [8], "d": "Números", "ic": "0,(3)", "n": "Dízimas", "p": "Dízimas finitas e periódicas, conversão em fração e problemas.", "f": "Dizimas_V2.html"}, {"y": [8], "d": "Números", "ic": "√ ∛", "n": "Raízes quadradas e cúbicas", "p": "Quadrados e cubos perfeitos, cálculo, aproximações e problemas.", "f": "Raizes_V2.html"}, {"y": [7, 8, 9], "d": "Álgebra", "ic": "x=", "n": "Equações do 1.º grau", "p": "Equações, parênteses, problemas e prática orientada pelos erros.", "f": "Equacoes_1_grau_V2.html"}, {"y": [8], "d": "Álgebra", "ic": "{x,y}", "n": "Sistemas de equações", "p": "Resolução por substituição, interpretação gráfica, problemas e treino dos erros.", "f": "Sistemas_equacoes_V1.html"}, {"y": [8], "d": "Geometria", "ic": "πr²h", "n": "Áreas e volumes de sólidos", "p": "Prismas, pirâmides, cilindros, cones e esferas: áreas, volumes, sólidos compostos e planificações.", "f": "Areas_volumes_V1.html"}, {"y": [7], "d": "Geometria", "ic": "△▱", "n": "Triângulos e quadriláteros", "p": "Congruência e construção de triângulos, classificação e diagonais de quadriláteros, áreas do paralelogramo, losango e trapézio.", "f": "Triangulos_quadrilateros_V1.html"}, {"y": [8], "d": "Álgebra", "ic": "x=", "n": "Equações literais", "p": "Isolar variáveis em fórmulas de geometria e de ciências, equações com parâmetros e problemas.", "f": "Equacoes_literais_V1.html"}, {"y": [8], "d": "Geometria", "ic": "⬡", "n": "Poliedros e fórmula de Euler", "p": "Vértices, arestas e faces, prismas e pirâmides, planificações, fórmula de Euler e poliedros regulares.", "f": "Poliedros_Euler_V1.html"}, {"y": [8], "d": "Geometria", "ic": "→u", "n": "Vetores, translações e simetrias", "p": "Vetores e translações, soma de vetores, reflexão deslizante, simetrias de figuras e frisos.", "f": "Vetores_translacoes_V1.html"}, {"y": [8], "d": "Geometria", "ic": "a²+b²", "n": "Teorema de Pitágoras", "p": "Hipotenusa e catetos, recíproco, diagonais, distâncias e problemas.", "f": "Pitagoras_V1.html"}, {"y": [7], "d": "Álgebra", "ic": "f(x)", "n": "Funções — 7.º ano", "p": "Conceito de função, representações, proporcionalidade direta e problemas.", "f": "MathLab_Funcoes_7ano_V20.html"}, {"y": [7], "d": "Geometria", "ic": "∠", "n": "Ângulos e polígonos", "p": "Ângulos e retas, retas paralelas e secante, triângulos, polígonos e problemas.", "f": "Angulos_poligonos_V1.html"}, {"y": [7], "d": "Álgebra", "ic": "aₙ", "n": "Sequências e sucessões", "p": "Termos, termo geral, padrões em figuras e problemas com sequências.", "f": "Sequencias_sucessoes_V1.html"}, {"y": [8], "d": "Álgebra", "ic": "mx+b", "n": "Funções — 8.º ano", "p": "Funções afins, imagens e objetos, representações gráficas e aplicações.", "f": "MathLab_Funcoes_8ano_V7.html"}, {"y": [7, 8, 9], "d": "Estatística e Probabilidades", "ic": "x̄", "n": "Estatística e Probabilidades", "p": "Tabelas e gráficos, média, mediana, quartis, diagramas de extremos e quartis, probabilidades. Abre já no teu ano.", "f": "Estatistica_probabilidades_V1.html"}, {"y": [9], "d": "Geometria", "ic": "⬢", "n": "Pavimentações e polígonos regulares", "p": "Ângulos de polígonos regulares, vértices, pavimentações regulares e arquimedianas.", "f": "Pavimentacoes_V1.html"}, {"y": [9], "d": "Geometria", "ic": "∠○", "n": "Circunferência", "p": "Ângulo ao centro e inscrito, tangente, quadriláteros inscritos, polígonos regulares e lugares geométricos.", "f": "Circunferencia_V1.html"}, {"y": [7, 9], "d": "Geometria", "ic": "∼", "n": "Semelhança de triângulos", "p": "Razão de semelhança, critérios AA, LLL e LAL, perímetros e áreas de figuras semelhantes.", "f": "Semelhanca_V2.html"}, {"y": [9], "d": "Geometria", "ic": "sen", "n": "Trigonometria", "p": "Seno, cosseno e tangente: calcular lados e ângulos e resolver problemas.", "f": "Trigonometria_V1.html"}, {"y": [9], "d": "Álgebra", "ic": "ax²", "n": "Função quadrática e proporcionalidade inversa", "p": "f(x) = ax² e y = k/x: imagens, objetos, gráficos, propriedades e problemas.", "f": "Funcoes_quadratica_inversa_V1.html"}, {"y": [9], "d": "Álgebra", "ic": "x²", "n": "Equações do 2.º grau", "p": "Equações completas e incompletas, casos notáveis e completamento do quadrado.", "f": "Equacoes_2_grau_V5.html"}, {"y": [7, 8, 9], "d": "Álgebra", "ic": "2x+3", "n": "Expressões algébricas", "p": "Linguagem algébrica, polinómios, casos notáveis e fatorização.", "f": "Expressoes_algebricas_V3.html"}, {"y": [9], "d": "Números", "ic": "≈", "n": "Aproximações e erros", "p": "Arredondamentos, defeito e excesso, erro absoluto e operações com valores aproximados.", "f": "Aproximacoes_erros_V1.html"}, {"y": [9], "d": "Números", "ic": "ℝ", "n": "Operações com números reais", "p": "Radicais, valores exatos, simplificação, aproximações e problemas.", "f": "Operacoes_reais_V3.html"}, {"y": [9], "d": "Números", "ic": "[a;b]", "n": "Intervalos de números reais", "p": "Intervalos, semirretas, representação e treino dos erros.", "f": "Intervalos_V2.html"}, {"y": [9], "d": "Álgebra", "ic": "x≤", "n": "Inequações do 1.º grau", "p": "Inequações, intervalos, parâmetros, problemas e treino dos erros.", "f": "Inequacoes_V2.html"}];
+const ADESC={"Estatística e Probabilidades": {"7": "Tabelas e gráficos, média, moda, mediana, amplitude e probabilidades.", "8": "Tabelas e gráficos, média, mediana, quartis, diagramas de extremos e quartis e probabilidades.", "9": "Tabelas e gráficos, medidas estatísticas, revisão de quartis e diagramas de extremos e quartis, e probabilidades."}, "Expressões algébricas": {"7": "Linguagem algébrica, valor numérico, termos semelhantes, propriedade distributiva e problemas.", "8": "Monómios e polinómios: adição, subtração e multiplicação, demonstrações e problemas.", "9": "Casos notáveis, fatorização, expressões equivalentes e problemas."}, "Semelhança de triângulos": {"7": "Razão de semelhança, ampliações e reduções, escalas e mapas.", "9": "Razão de semelhança, critérios AA, LLL e LAL, perímetros e áreas de figuras semelhantes."}};
+const DOMS=[['Números','num'],['Álgebra','alg'],['Geometria','geo'],['Estatística e Probabilidades','dat']];
+const $=s=>document.querySelector(s);
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let year=+((new URLSearchParams(location.search).get('ano')||(location.hash.match(/ano-(\d)/)||[])[1])||0);if(![7,8,9].includes(year))year=7;
+let dom='all';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function href(m,resumo){const u=m.f+'?ano='+year+(resumo?'&resumo=1':'');return u}
+function render(){
+ document.querySelectorAll('#years button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.y===year)));
+ $('#backLink').href='index.html#ano-'+year;$('#backLink').textContent='← Regressar ao MathLab · '+year+'.º ano';
+ const q=norm($('#q').value);
+ const ms=MODS.filter(m=>m.y.includes(year));
+ const per={};ms.forEach(m=>per[m.d]=(per[m.d]||0)+1);
+ $('#chips').innerHTML=[['all','Todos',ms.length],...DOMS.map(d=>[d[0],d[0]==='Estatística e Probabilidades'?'Dados':d[0],per[d[0]]||0])].filter(x=>x[0]==='all'||x[2]).map(([k,l,n])=>`<button type="button" class="chip" data-d="${esc(k)}" aria-pressed="${dom===k}">${esc(l)} ${n}</button>`).join('');
+ let out='',tot=0;
+ DOMS.forEach(([d,cl])=>{
+  if(dom!=='all'&&dom!==d)return;
+  const items=ms.filter(m=>m.d===d&&(!q||norm(m.n+' '+m.p).includes(q)));
+  if(!items.length)return;tot+=items.length;
+  out+=`<section class="dgroup ${cl}"><h2>${esc(d)}</h2><div class="grid">`+items.map(m=>{
+   const p=(ADESC[m.n]&&ADESC[m.n][year])||m.p;
+   return `<article class="card ${cl}"><div class="ic" aria-hidden="true">${m.ic}</div><h3>${esc(m.n)}</h3><p>${p}</p><div class="acts"><a class="btn" href="${href(m,true)}">📘 Abrir resumo</a><a class="btn sec" href="${href(m,false)}">Treinar →</a></div><div class="vid" data-video="${esc(m.f)}"></div></article>`}).join('')+`</div></section>`});
+ $('#list').innerHTML=out||'<p class="empty">Nenhum tema encontrado. Experimenta outra palavra.</p>';
+ $('#note').textContent=tot+(tot===1?' resumo disponível':' resumos disponíveis')+' para o '+year+'.º ano. Cada resumo só inclui matéria até ao teu ano.';
+}
+$('#years').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;year=+b.dataset.y;history.replaceState(null,'','#ano-'+year);render()});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dom=b.dataset.d;render()});
+$('#q').addEventListener('input',render);
+render();
+})();
+</script>
+</body>
+</html>
