@@ -147,8 +147,9 @@ function mount(cfg){
   const det=id=>wrap.querySelector('#mlr-c-'+id);
   const dyn=id=>{const c=cards.find(x=>x.id===id);if(!c||!c.dyn)return;const out=wrap.querySelector('#mlr-d-'+id);let h='';try{h=c.dyn(curYear())}catch(e){h=''}
    out.hidden=false;out.innerHTML=h?`<span class="lab">Outro exemplo (gerado pelo módulo)</span>${h}`:'<span class="lab">Exemplo</span>Não foi possível gerar um exemplo agora. Tenta de novo.';typeset(out)};
-  function open(id){opener=document.activeElement;if(allCards.some(c=>c.y||c.by))render(curYear());wrap.hidden=false;document.body.classList.add('mlr-lock');
-   const target=id&&det(id)?det(id):wrap.querySelector('.mlr-card');
+  function vids(){try{const o=body.querySelector('.mlv');if(o)o.remove();const MV=window.MathLabVideos;if(!MV)return;const h=MV.html(null,curYear());if(h){body.insertAdjacentHTML('afterbegin',h);MV.bind(body)}}catch(e){}}
+  function open(id){opener=document.activeElement;if(allCards.some(c=>c.y||c.by))render(curYear());vids();wrap.hidden=false;document.body.classList.add('mlr-lock');
+   const target=id&&det(id)?det(id):(wrap.querySelector('.mlv')||wrap.querySelector('.mlr-card'));
    wrap.querySelectorAll('.mlr-card').forEach(d=>{if(d!==target&&!api._all)d.open=false});target.open=true;
    chips.forEach(b=>b.classList.toggle('on',b.dataset.go===(target.id.slice(6))));
    typeset(wrap);
